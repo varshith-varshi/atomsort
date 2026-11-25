@@ -185,3 +185,204 @@ row/column tone ramps to its own frequency, order preserved).
    step; we batch rows (or columns) whose required displacements are compatible.
 4. **Honest bounds.** We report gaps to EMD (total displacement), bottleneck (time) and
    handoff-count (loss) lower bounds, plus exhaustive optimum on tiny grids.
+
+---
+
+# Part 2 (v2 literature push) — added sources
+
+Same rules as Part 1: *Read status* says what was actually read; [S] = from an
+automated summary of an unread section (unverified); numbers quoted only when they
+appeared in the read text. **Transfer** lines are our own analysis.
+
+## D. Large arrays, reservoirs, continuous reloading
+
+### D1. Lim et al. 2026 — defect-free arrays at the thousand-atom scale at 4 K (Pasqal/IOGS; arXiv 2604.07205; PRX Quantum 7, 033032)
+- **Read:** full main text; appendix A [S].
+- **Moves:** 2070 SLM traps → 1024-trap target. One moving tweezer (crossed AODs, FPGA); LSAP2 move list. "The mean number of moves is 1014 during the first rearrangement step and decreases to 135 during the second step."
+- **Loss numbers:** p_move = (99.05±0.05)%; transfer of moved atoms p_t = (98.70±0.02)%; fixed atoms (99.75±0.03)%; τ ≃ 2000 s; detection loss (0.15±0.03)% per image.
+- **Results:** defect-free 1024-atom arrays in >10% of realisations; mean defect rate 0.3%.
+- **Transfer:** a measured per-moved-atom loss of ~1.3% (vs our 1.0% + 0.1%/site) confirms that **pick-ups dominate**; a second sorting stage only touches residual defects.
+
+### D2. Sturm, Mittenbühler, Gollerthan, Schlosser, Birkl 2026 — 1024-qubit register (TU Darmstadt; arXiv 2608.12021)
+- **Read:** partial (to mid Sec. III.2; rest [S]).
+- **Moves:** two interleaved microlens arrays (43×43 each); one crossed-AOD transport tweezer grid; "deterministic, alternating passes" of parallel 1D transport along rows and columns; per pass "a greedy nearest-assignment algorithm maps available atoms to empty target sites ... while preserving order"; trajectories stretched to the longest path; reservoir bands around the target; up to 12 repeated sequences at 1024 sites.
+- **Numbers:** transported-atom survival per sequence 98.5(3)%; transport efficiency ≥ 99.3(3)%; τ_static = 10(1) s; median parallel rearrangement 9.6 ms vs sequential 88.1 ms (1024 sites); single-pitch transport 478 µs total, 128 µs of motion; constant-jerk profile, max velocity 81.8 µm/ms; fill 99.3(0.2)%.
+- **Transfer:** this is the hardware-validated version of our two-phase P model (order-preserving per-line passes, parallel lines). Repeating cheap passes is an alternative to one perfect plan.
+
+### D3. Chiu, ..., Bluvstein, ..., Lukin 2025 — continuous operation of a coherent 3000-qubit system (arXiv 2506.20660; Nature 646, 1075)
+- **Read:** main text full; Methods [S].
+- **Moves:** lattice conveyor reservoir → 120×12 AOD extraction (<2.5 ms) → SLM preparation zone (1440 sites) → storage (3240 sites), refilled per subarray every ~80 ms; [S] "Each row takes about 700 μs to sort".
+- **Numbers:** >30,000 qubits/s without sorting, 15,000 qubits/s sorted into defect-free batches of 600; storage 98.5% filled on average; tweezer lifetime "~60 s".
+- **Transfer:** sorting time is on the critical path (it halves the flux), so time matters even when loss is small.
+
+### D4. Gyger et al. 2024 — continuous operation in optical lattices (MPQ; arXiv 2402.04994; PRR 6, 033104)
+- **Read:** full main text.
+- **Moves:** Sr-88 lattice; one moving tweezer from crossed AODs; **"moves favor corridors between lattice sites"**; minimum clearance from a stored atom ≈ 1 µm; peak velocity 54 µm/ms; 400 µs ramps.
+- **Numbers:** >1000 atoms stored (up to 1247); resorting ≈700 ms per cycle; cycle loss ≈10%.
+- **Transfer:** hardware evidence for **routing between sites (corridors)**, with a ~1 µm clearance.
+
+### D5. Li, Bao, Peper, Li, Thompson 2025 — fast continuous atom replacement (Princeton; arXiv 2506.15633; Science)
+- **Read:** main text + part of App. A. No rearrangement performed; extraction at up to 500 cycles/s; 2.5% loss per reuse. Transfer: reservoir extraction rate independent of array size.
+
+### D6. Norcia et al. 2024 — iterative assembly of 171Yb arrays with cavity-enhanced lattices (Atom Computing; arXiv 2401.16177)
+- **Read:** main text; appendices [S].
+- **Moves:** a single mobile tweezer drags atoms from reservoir to target; 1225-site target; ~45 atoms added per cycle; 300 ms cycle. The largest loss is vacuum loss in the 300 ms between images (≈30 s lifetime).
+- **Transfer:** shorter sorting reduces vacuum loss directly. A second rearrangement into a slightly smaller sub-array is suggested.
+
+### D7. Ohmori group (IMS) poster on 1024-atom rearrangement — **NOT READ** (PDF had no extractable text).
+
+## E. Theory transferable to move planning
+
+### E1. Okumura et al. — PIBT (arXiv 1901.11282)
+- **Read:** partial.
+- **Content:** a per-timestep greedy with priority inheritance and backtracking. Reachability guaranteed on graphs where adjacent nodes lie on cycles; not complete or optimal for one-shot MAPF; "in at most 5 seconds" for 1000 agents.
+- **Transfer:** a reservation + backtracking ordering of candidate moves; no move-count results.
+
+### E2. Okumura — LaCAM (arXiv 2211.13432, AAAI-23)
+- **Read:** partial.
+- **Content:** two-level lazy search over configurations with PIBT as the successor generator; complete, sub-optimal.
+- **Transfer:** a configuration-level search template; its state space is too large for 1000 atoms within 10 ms.
+
+### E3. Bansal, Günlük, Shapley — parallel token swapping (arXiv 2411.18581)
+- **Read:** partial.
+- **Content:** odd–even transposition on lines; constant-factor approximations on cycles, stars and grids ("2OPT+2h" for h×n grids). The distance lower bound can have unbounded stretch.
+- **Transfer:** row/column/row phase structure for grids, analogous to our two-phase plan. A third phase is the standard way to make the decomposition always feasible.
+
+### E4. Banerjee, Richards — routing via matchings (arXiv 1706.09355)
+- **Read:** partial. Computing the routing number is NP-complete for k ≥ 3; cut-style lower bounds Ω(n/h).
+
+### E5. McManamon, Yu — makespan bounds for synchronous pebble motion (arXiv 2611.05839)
+- **Read:** partial.
+- **Content:** "A path shift is one round regardless of its length". Distance, cut and counting lower bounds.
+- **Transfer:** a cut bound template for parallel steps.
+
+### E6. Not accessible in Part 2
+CBS AIJ 2015 (author PDF 404). Mesh routing technical reports (UT Austin TR94-29, Suel/NYU): PDFs without a text layer.
+
+## F. Rearrangement algorithms (Part 2)
+
+### F1. Savola & Paler 2025 — ATLAS: rearrangement under transport loss (arXiv 2511.16303)
+- **Read:** full HTML (figures unread).
+- **Move model:** crossed AODs, rows/columns keep order; 60 µs pick + trapezoidal transport (a_max = 2750 m/s², v_max = 0.13 m/s, 5 µm pitch) + 60 µs drop. Batch duration = longest move. Six pairwise batching rules (static-atom blocking, no crossing, unique endpoints, no path intersection, order within and across lines).
+- **Loss model:** per-move loss p_loss (an L-path costs two). **The planner itself is not loss-aware** (plans on a lossless copy); loss only enters target sizing.
+- **Algorithm:** row-wise centring → column-wise centring → spread-and-squeeze (≈4×) → corner blocks → second spread-and-squeeze → defect repair (direct / L-shaped / A* single moves).
+- **Results:** "fill rates above 99% within six iterations"; parallel move scaling ≈N^0.472 (lossless); 100×100 at p_occ 0.7, p_loss 0.05: fill 0.998. Absolute batch counts and planning times: figures only.
+- **Transfer:** pairwise batch-compatibility rules; loss charged per segment ⇒ minimise segments per atom. ATLAS does not optimise this; we do.
+
+### F2. Sheng et al. 2021 — HCA, near-fewest sorting-atom moves (arXiv 2011.10390; PRR 2021)
+- **Read:** full main text.
+- **Move model:** single mobile tweezer that "moves at the speed of 1 ms/grid ... across void tweezers to the target site". One pick-up per filled defect; obstacles are moved into closed regions to "convert the close-regions to open-regions".
+- **Algorithm:** classify empty target sites as open/closed; fill "the site with the longest distance from the outside-region filled first"; obstacle search around open regions. Variants: ASA (A*-like), HPFA.
+- **Results:** "N_m ≈ N" (moves ≈ defects); 5×6 defect-free 98.4(7)% filling; "less than 80 ms" for 5×6; 30×30 simulations take ASA/HCA/HPFA 6.7/8.2/9.6 s.
+- **Transfer:** (i) farthest-first filling keeps the empty network open; (ii) evidence that one pick-up per defect is achievable when one pick-up may follow a path through empty traps (extended model in our terms).
+
+### F3. Tao et al. 2022 — HCOA, dual species (arXiv 2203.11890)
+- **Read:** full main text.
+- **Content:** empty-site graph; partition numbers and articulation points to choose moves that keep empty regions connected; "approximate O(N²)"; "less than 1 ms for ... N<700 and around 60ms for 100×100" (C++).
+- **Transfer:** connectivity-preserving choice of which hole to fill next.
+
+### F4. Lee & Chae 2024 — RL (PPO) rearrangement (arXiv 2401.04893)
+- **Read:** full text.
+- **Content:** 1D unit-step moves; PPO matches greedy A* (e.g. 287±84 vs 284±79 moves at size 100); no loss model.
+- **Transfer:** little; RL did not beat the greedy baseline.
+
+### F5. Constantinides et al. 2024 — optimal routing protocols for reconfigurable atom arrays (arXiv 2411.05061)
+- **Read:** main text.
+- **Content:** a grid step = in-order swap of two rectangles; O(√N log N) steps with grid transfers, O(log N) with selective transfers; worst-case permutations, no occupancy/loss.
+- **Transfer:** rectangle-swap view of AOD steps (matches our rank-1 view).
+
+### F6. Not accessible: MDPI Photonics 12(2):117 (HTTP 403); inspirehep "A Fast Rearrangement Method for Defect-Free Atom Arrays" (PDF without text layer).
+
+## G. Neutral-atom compilers (AOD movement packing)
+
+| source (read status) | AOD model | packing method | reported effect |
+|---|---|---|---|
+| Enola, Tan/Lin/Cong, arXiv 2405.15095 (§1–5 verbatim) | pairwise rules: shared source row ⇒ shared destination row; order preserved | greedy maximal independent set of the move-conflict graph, peeled repeatedly; sortIS: longest move sets time | 3.7× fewer stages, 5.9× fidelity vs OLSQ-DPQA |
+| OLSQ-DPQA, arXiv 2306.03487 (partial) | SMT; rows/cols keep order | exact SMT, iterate stage count | 90 qubits/day; exact only small |
+| ZAC, arXiv 2411.11784 (algorithmic sections) | multiple AODs, min_sep, non-stacking | Enola MIS for jobs; longest job → earliest free AOD | 2nd AOD +10% fidelity, 3rd/4th +2% |
+| Stade et al., routing-aware placement, arXiv 2505.22715 (full) | ghost spots, row/col preservation | O(log n) compatibility test with two ordered maps; A* placement with cost Σ√d_max | "number of rearrangement steps is reduced by 17%" |
+| Stade et al., IDS, arXiv 2512.13790 (full) | non-crossing, no split/merge, ghost spots | iterative diving search; relaxed routing | −28.1% rearrangement overhead |
+| NALAC, arXiv 2405.08068 (full) | 4 constraints incl. ghost spots | degree-ordered greedy MIS + order-preserving edge colouring | ms runtime; ~4× routing time cut |
+| Hybrid mapping, arXiv 2311.14164 (partial) | ghost spots avoided by offset moves | time-aware greedy (free if loaded in parallel) | qualitative |
+| ARGON, arXiv 2607.21216 (§1–4) | rows/cols move in tandem, never cross | greedy colouring of trajectory-intersection graph | fidelity only |
+
+**Transfer:** two cheap packing loops (MIS peeling, greedy colouring) plus a pairwise / O(log n)
+compatibility oracle. Our rank-1 rectangle cover is the same problem with displacement
+labels and clearance; their reported step reductions (≈17–28%) are for circuit routing,
+not for rearrangement.
+
+## H. Transport physics and timing
+
+| source (read status) | key measured / simulated numbers | transfer |
+|---|---|---|
+| **Hwang et al. (KAIST) 2024, "Fast and reliable atom transport by optical tweezers", arXiv 2410.22627** (partial, main results verbatim) | AOD (AA DTSXY-400-820) + SLM. STA quintic profile: 12.6 µm in 58.5 µs P = 0.98(1) vs 0.80(2) constant speed; **concatenated segments** (12.6 µm each, 31.5 µs) P = 0.99(1); **90° rotation** R = 25.2 µm in 93.7 µs P = 0.98(1); **S-shape** P = 0.99(1); shuttle 51.7 µm P_s(n) = 0.984(4)^n; AOD trap velocity ≤ 66 m/s | **evidence that one pick-up can follow multi-segment / curved paths** at ≈1–2% loss, i.e. comparable to a straight move |
+| Pagano et al., arXiv 2402.17831 (full) | optimal control: 3 µm in t_min ≈ 11 µs vs 20 µs piecewise quadratic; AOD raise time 6 µs | transport time per segment can be ~µs-scale; our 50 µs/site is conservative |
+| Morandi et al., arXiv 2501.10494 (main sections) | 10 µm in 7.36 µs; bound t_lim = 2√((d/2)/a_M); final T 0.64 mK vs 0.1 mK at longer t | time–heating trade-off |
+| Samoylenko et al., arXiv 2001.02979 (full) | SLM steps < 1.6 µm without excess loss; 120 ms switching | SLM-specific |
+| Stuart & Kuhn, arXiv 1708.06672 (full) | DMD flicker heating 44 µK per settling event | avoid switching transients |
+| Schymik et al., arXiv 2106.07414 (main text) | lifetime 6050 s at 4 K; footnote: N-atom configuration lifetime τ/N | vacuum loss becomes negligible at 4 K |
+| Zhang et al. (Regal), arXiv 2412.09780 (partial) | 3000 s lifetime; imaging loss 3.8(4)×10⁻⁴ per image; "1 ms rearrangement per row" in their assembly simulation | at cryogenic lifetimes, handoffs dominate even more |
+
+## I. Holographic / mixed species (context)
+
+- **Engel et al. 2026, arXiv 2610.27053 (partial):** SLM omnidirectional, 2071/2078 kagome
+  (99.7%), ~56 ms total; step-size onset of loss (0.3 µm/step ⇒ ~9% loss over 2000 steps).
+- **Hoare et al. 2026, arXiv 2610.21609 (partial):** SLM, "rearrangement survival
+  probability of 99.31(12)% per atom", 100 atoms in under 20 ms, bottleneck-aware
+  Jonker–Volgenant assignment.
+- **Sheng et al. 2022, arXiv 2106.06144 (full):** dual-species AOD sorting; moves
+  "along the path between adjacent atom rows" [S]; transport efficiency "typically about
+  98%"; innermost-first filling.
+- **Barredo et al. 2018, arXiv 1712.02727 (full):** 3D assembly; moving tweezer effect
+  negligible beyond ~17 µm axially; ~50 ms sorting per plane.
+- **Anand et al. 2024, arXiv 2401.10325 (partial):** dual-species Rydberg array; no
+  rearrangement content.
+- **Lin et al. 2025, arXiv 2412.14647:** abstract only (PDF exceeded the size limit):
+  SLM, 2024 atoms, constant 60 ms.
+- **JST Moonshot (Ohmori) pages:** no rearrangement numbers; the IMS posters are unreadable.
+
+## J. Move-type physics (realism evidence for v2 move types)
+
+| source (read status) | what was found | bearing on v2 |
+|---|---|---|
+| Rines et al. (Infleqtion) 2026, arXiv 2509.13247 (partial) | "translating and stretching a 6-qubit block through interstitial lanes"; spacing "6μm, allowing qubits to be moved between sites"; **no transport cost numbers** | lanes used qualitatively at 6 µm pitch; no cost model |
+| PSCA (Tian et al.), arXiv 2209.08038 (full incl. App. A) | mobile tweezers "traverse the static tweezers" along rows/columns; constant jerk while passing other traps gave "a lower rearrangement fidelity ... parametric heating"; heating 0.9(1) Hz for a mobile tweezer crossing one site at 130 µm/ms; atom next to a column with a moving tweezer: "no statistical increase in the atom temperature"; DOP optimum 7 (more tones ⇒ shallower traps ⇒ more loss) | passing EMPTY static traps on grid lines is fine; passing occupied ones is unmeasured; tone budgets matter |
+| Cicali et al. 2024, arXiv 2412.15173 (partial) | simulation: capture/transport/release between traps 7 µm apart; STA reaches infidelity 10⁻⁴ fastest; "5 μm ... in 160 μs" | per-move overhead model |
+| Lu et al. (Stamper-Kurn) 2026, arXiv 2510.11451 (partial; Optica Quantum 4, 241) | 3D-AOD; demo of an **L-shaped path of a 4×4 array (three 160 μs segments)**; "velocities exceeding 4.2 m/s"; atom results Monte Carlo only | multi-segment AOD paths are hardware-feasible |
+| Wang et al. 2026 (fiber array), arXiv 2604.07862 (partial) | inter-site transfer fidelity 0.9998(1), 120 µs; residual static potential is the main heating source during extraction | handoff cost ≪ our 0.5% assumption on best hardware |
+| Spence et al., arXiv 2205.09457 (partial) | single merge; hybrid min-jerk profiles [S] | low relevance |
+| Liu et al. (Ni), arXiv 1902.03935 (partial) | 2.95 µm in 7.6 ms; hybrid min-jerk/constant-velocity "is more robust against parametric heating" | trajectory shaping |
+| Bluvstein et al. 2022, arXiv 2112.03923 (partial; Nature 604, 451) | AOD rows/cols never cross; positions at successive gate sites with **cubic interpolation (multi-waypoint paths)**; loss onset at 55 µm in 200 µs; ΔN ∝ 1/T⁴ | multi-segment trajectories with one AOD load are standard in this architecture |
+
+### Realism verdict used in IDEAS.md / Phase 2
+- **Multi-segment single-pick-up trajectories through empty space** (stop at each corner):
+  SUPPORTED by KAIST 2410.22627 (concatenated, 90°, S-shape at P = 0.98–0.99),
+  Bluvstein 2112.03923 (multi-waypoint cubic paths), Lu 2510.11451 (L-shaped AOD path),
+  HCA 2011.10390 ("across void tweezers").
+- **Half-pitch / interstitial lanes at our 4 µm pitch:** NOT SUPPORTED. Only qualitative
+  mentions at 6 µm pitch, no cost numbers, and Barredo 2016 needed ≥ 5 µm pitch.
+- **Flying over occupied static traps:** NOT SUPPORTED. No measurement; PSCA reports
+  heating when passing traps at speed.
+- **3D overhead transport:** NOT SUPPORTED for our hardware (Monte Carlo only, special optics).
+
+## K. Synthesis (Part 2)
+
+1. **State of the art (2025–2026).** Experiments at ~1000 atoms use either
+   - (a) parallel row/column passes repeated many times (Darmstadt 1024-qubit:
+     9.6 ms median rearrangement; Harvard 3000-qubit: rows sorted in ~700 µs), or
+   - (b) single-tweezer LSAP with ~1 move per defect (Pasqal 4 K, 1014 moves).
+
+   Every measured number says **each moved atom costs ~1–2% survival** (Pasqal 1.3%,
+   Darmstadt 1.5%, KAIST 1–2%, Sheng ~2%). **Fewer pick-ups** is therefore the dominant
+   lever, as v1 found.
+2. **Best ideas.**
+   - one pick-up per defect via paths through empty traps (HCA), physically supported
+     as multi-segment trajectories (KAIST, Bluvstein, Lu);
+   - farthest-first / connectivity-preserving fill order (HCA, HCOA);
+   - MIS / colouring packing with cheap pairwise tests (Enola, ZAC, Stade);
+   - order-preserving parallel line passes (Darmstadt, PSCA, Tetris);
+   - loss charged per segment (ATLAS).
+3. **Gaps.**
+   - No published planner combines parallel AOD batching with explicit per-pick-up loss
+     minimisation; ATLAS plans on a lossless copy.
+   - No source quantifies the cost of interstitial lanes or of fly-over.

@@ -1,2 +1,5 @@
 suite=large: 1200 instances, 14 processes
   60/1200 instances  (663s)
+  120/1200 instances  (1239s)
+  180/1200 instances  (1816s)
+  240/1200 instances  (2431s)

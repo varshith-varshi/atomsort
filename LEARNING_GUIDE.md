@@ -310,3 +310,128 @@ only rule that can flip; the simulator then executes an empty move.)
     every atom is picked up once per shift it takes part in: tens of pick-ups per atom.
 15. Choosing designs and parameters while looking at the reporting data inflates
     results (overfitting). Held-out seeds give an unbiased final estimate.
+
+---
+
+# Part 2 — Version 2 techniques (read after Part 1)
+
+## 9. What v2 tried to fix, in one paragraph
+v1's planner (lr1) moves ≈1.35 atoms per target site. Each move costs ≈1.15% survival
+(0.5% pick + 0.5% drop + 0.1%/site). The unavoidable minimum is one move per *hole*
+(≈0.47 per target site). So most of v1's loss comes from moves that a cleverer plan
+might avoid. v2 looked for those savings in the literature (LITERATURE §D–K), and found
+two things:
+1. you can save many pick-ups by routing atoms **through empty space** and pushing
+   obstacles along (*path-domino*);
+2. but under the AOD's rank-1 rule those routes are hard to run in parallel. With a
+   30 s vacuum lifetime, the extra time eats most of the saving.
+
+## 10. Percolation: why "just fly through the gaps" stops working
+Think of the empty sites as a maze. At p ≈ 0.55 about 45% of sites are empty.
+- If an atom may only step up/down/left/right (4-connectivity), empty sites must exceed
+  ≈59% to form one connected maze (the site-percolation threshold). So at 45% most
+  holes are cut off (we measured 37–57% reachable).
+- Our clearance rule also allows **diagonal squeezes** between two occupied
+  neighbours (they are 0.707 sites away, more than the 0.5 clearance). With 8 step
+  directions the threshold drops to ≈41%, so at 45% almost every hole is reachable
+  (90–99% measured).
+
+The catch: every hole you fill removes one empty site from the maze. Soon the empty
+fraction drops below 41% and the maze falls apart; after ~half the holes nothing is
+reachable. *Learn more:* site percolation on the square lattice (any statistical
+physics textbook; Stauffer & Aharony, "Introduction to Percolation Theory").
+
+## 11. Path-domino (relay) — the main v2 algorithm
+Instead of insisting on an empty path, allow the path to go *through* occupied sites
+and pay for it. If the path from a spare atom S to hole H passes atoms O1, O2, then:
+- O2 (nearest the hole) moves along the empty stretch into H,
+- O1 moves into O2's old site,
+- S moves into O1's old site.
+
+That costs 3 pick-ups instead of the long straight-line chain of Barredo's domino rule.
+Finding the cheapest such path is a **shortest-path problem**:
+- the graph's nodes are (site, direction) pairs; direction matters because in the
+  original model every turn is a new move;
+- the edge costs are 1 pick-up per occupied site entered, 1 per turn (original model
+  only), and ≈0.1 per site travelled (one pick-up ≈ 10 sites of transport loss, from
+  the loss model: 2 ln 0.995 / ln 0.999);
+- Dijkstra's algorithm on ~17k states takes ~1 ms in numba.
+
+Holes are filled **farthest from the edge first** (HCA, Sheng 2021), so the corridors
+to the deep holes are still open when they are needed.
+Code: `planners/v2_paths.py` (`_dijkstra`, `relay_moves`, `route_relay`).
+
+## 12. The extended hardware model X1 and the realism gate
+In the original model one move is a straight translation. Real AODs can also follow
+several straight segments without dropping the atom (KAIST 2410.22627: concatenated,
+90° and S-shaped paths at 98–99% survival; Bluvstein 2022: multi-waypoint paths).
+X1 allows this: one pick-up per relay hop, whatever its shape, stopping at each corner.
+Every new move type passed a gate:
+1. a published experiment shows it;
+2. its time and loss are modelled (stops at corners, plus a 0.999 per-corner survival
+   factor as a safety margin);
+3. its checker is validated against an independent brute-force geometric checker on
+   25,000 random moves.
+
+Half-pitch lanes and flying over occupied traps **failed** the gate (no measured cost;
+our 4 µm pitch is below the ≥5 µm used for between-row moves). So they were not used.
+
+## 13. Why relays don't parallelise (the rank-1 obstacle again)
+One AOD move = all atoms at (row set × column set), shifted together. Relay hops are
+short and scattered: hop 1 is in row 12, column 30; hop 2 in row 31, column 9. Putting
+both in one move would also grab whatever sits at (12, 9) and (31, 30): spectators.
+Only hops that share a row or a column (or happen to line up in a rectangle with
+empty cross cells) can share a move. We tried:
+- v1's rectangle batching;
+- "wave" scheduling (all relays of one round advance together, grouped by row and
+  column).
+
+Neither shortened execution: ~850 AOD moves, ~105 ms vs Tetris's 60 ms (U) or 9 ms
+(P). That is the trade-off in one line: **parallel line moves are fast but move
+atoms twice; relays move atoms once but one at a time.**
+
+## 14. Lifetime decides the winner
+Loss = pick-ups·(~1%) + distance·(0.1%/site) + atoms·time/τ.
+- With τ = 30 s, 100 ms of sorting costs 1150 × 0.1/30 ≈ 3.8 atoms: as much as ~330
+  pick-ups. At that lifetime relays only tie or modestly beat Tetris.
+- With a 4 K cryogenic vacuum (τ ≈ 2000 s, Pasqal 2026), time is almost free, and
+  relays cut expected loss by ~23% (original model) or ~28% (X1) on development seeds.
+
+The right planner therefore depends on the hardware's vacuum lifetime, and a planner
+should optimise the *physical* objective, not "moves" or "time" alone.
+
+## 15. New exercises (v2)
+1. Rerun `scratchpad`-style comparisons with τ = 30, 100, 300, 2000 s. Plot the τ at
+   which relay overtakes Tetris.
+2. Give the relay Dijkstra a cost for *time* (vacuum) per move and see whether it
+   chooses fewer, longer hops.
+3. Implement HCOA's articulation-point rule: never fill a hole whose removal
+   disconnects other holes from the supply. Measure the routed fraction in X1 before
+   relays are needed.
+4. Try to find relays that share rows: e.g. restrict hops to vertical moves and batch
+   them like the column phase (a "relay-flavoured" compaction).
+
+## 16. Self-check questions (v2) — answers below
+16. Why does 8-connectivity matter so much more than 4-connectivity at p = 0.55?
+17. What does one relay with two obstacles cost in pick-ups in X1, and in the original
+    model if its path has one turn between the spare and the first obstacle?
+18. Why can't two relay hops in different rows and columns usually share an AOD move?
+19. Why did the X1 relay not reach the 15% target at τ = 30 s even though it needs
+    ~40% fewer pick-ups?
+20. What evidence is required before a new move type may be used?
+
+### Answers (v2)
+16. The empty fraction (≈0.45) is below the 4-connected percolation threshold (≈0.59)
+    but above the 8-connected one (≈0.41). With diagonals the empty sites form one big
+    connected maze; without them they form small islands.
+17. X1: 3 pick-ups (the spare and two obstacles each move once). Original model:
+    3 + 1 = 4, because the turn splits the spare's trip into two straight moves.
+18. A move picks every atom at the intersections of its rows and columns. The two
+    extra intersections usually hold atoms (spectators) or would sweep an empty
+    tweezer over an atom.
+19. Its hops run almost sequentially: ~150 ms of sorting, which at τ = 30 s costs about
+    as many atoms as the saved pick-ups.
+20. (i) An experimental paper or hardware source showing it; (ii) its time and loss
+    modelled in the cost functions; (iii) the strict checker extended and validated
+    against brute-force geometry on ≥20,000 random moves; (iv) results reported
+    separately as an "extended hardware model".
