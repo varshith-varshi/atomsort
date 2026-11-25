@@ -1,0 +1,6 @@
+.venv/
+external/
+__pycache__/
+*.pyc
+.pytest_cache/
+results/*_raw.csv

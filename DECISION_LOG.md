@@ -1,0 +1,233 @@
+# DECISION_LOG
+
+Each entry records: **choice** · alternatives · why · what changes if the assumption is wrong.
+Physical constraints were never relaxed silently. Where the spec was ambiguous, the
+conservative reading was taken. Iteration entries (I-…) record benchmark-driven changes.
+
+## Model assumptions
+
+**D1 Geometry: square SLM lattice, pitch 4 µm.** Alt.: triangular / arbitrary trap
+positions (Schymik 2020). Why: the spec's default. If wrong: legality (path_offsets)
+works on any integer lattice. Non-lattice geometries need a geometric checker
+(trap coordinates instead of indices).
+
+**D2 Move model: U (uniform displacement) as the default, P (per-tone) as an option.**
+The spec says all picked atoms translate "by the same displacement". The literature
+review showed that Endres 2016, Tetris, PSCA and Bluvstein 2024 drive each AOD tone
+independently ("rows and columns never cross"). So the strongest baselines need the P
+model. We implement both, keep U as the default (spec) and report both.
+Alternative: U only. That would cripple the line-based baselines; Tetris would need
+several moves per row. If hardware supports P (most AOD systems do), the P results are
+the relevant ones.
+
+**D3 Empty tweezers must also keep clearance (`empty_tweezer_clearance=True`).** A
+row × column AOD creates tweezers at every intersection, including empty sites. A
+deep moving tweezer sweeping over a trapped atom can drag or heat it (the spectator
+problem). Conservative: forbid it. Alternative: ignore empty tweezers (as atommovr's
+parallel-equals-sequential criterion and HiPARS' "do not cross occupied sites" seem
+to). If wrong (empty tweezers harmless), more rectangles become legal. Every
+rank-1 planner gains; the flag exists to quantify it.
+
+**D4 Path clearance 0.5 sites from stationary atoms, straight-line moves only.** No
+fly-over along a row or column; the (1,1) diagonal squeezes between sites. Alt.:
+multi-segment trajectories or half-pitch lanes (Barredo "type 1" moves need ≥5 µm
+pitch). Conservative because we use one straight segment per pick/drop. If wrong
+(curved / half-pitch lanes allowed): far fewer domino pushes, so Hungarian-type plans
+gain the most.
+
+**D5 Time model: t = 15 µs + 2·sqrt(d/a_max) + 15 µs, a_max = 6400 m/s².** "1-site move
+≈ 50 µs" was read as the *transport* part. This is the slower, conservative reading;
+the total is 80 µs. Alternative reading: a total of 50 µs, giving a_max = 40000 m/s².
+If wrong: transport becomes cheaper relative to pick/drop, which favours plans with
+fewer moves even more. Pluggable (`ConstantVelocityTime` provided).
+
+**D6 Loss model: independent per-atom events, 0.995 per pick and per drop,
+0.999 per site, τ = 30 s.** As specified. Consequence found in testing: at ≥1000 atoms
+handoff loss dominates success (a 900-site target with ~1000 pick-ups has
+P ≈ e^{−10}). So single-shot success is ~0 for every method, and feedback rounds
+decide the fill probability. If hardware handoff survival is 0.999+ (Manetsch 2025
+report 99.81% one-way, i.e. ≈0.998), the conclusions shift towards time-optimal
+methods.
+
+**D7 Imaging 20 ms per round, max 3 rounds.** The spec's value; rounds = 3 is our choice
+(Lee 2017 used up to 9; PSCA up to 10). If more rounds are allowed, success rises for
+all methods; relative order is mostly preserved.
+
+**D8 Atoms already in the target are fixed in the Hungarian baselines.** Lee 2017 and
+atommovr ParHungarian assign spares → holes only. This also minimises pick-ups. For the
+EMD bound this restriction is provably without loss (see bounds/lower.py).
+
+## Algorithm design
+
+**D9 My method = loss-aware balanced two-phase planning + displacement-labelled rank-1
+batching + batched repair (lr1).** Alternatives considered: (a) a fitness-driven greedy
+over all 2D moves (HiPARS): no loss model, and its own paper reports planning time
+exceeding execution time above ~700 qubits. (b) unit-step lattice shuttling (Aoyama
+2026): O(√N) time but each atom is moved O(n) times; implemented as a baseline, and
+its expected losses are 10–30× the others. (c) a pure Hungarian + batching
+("hung-batch"): fewest pick-ups at small N, but domino chains explode with N. Kept as a
+portfolio member at small hole counts. Why (lr1): each atom moves at most twice in the
+line phases, long moves amortise the fixed 30 µs pick/drop, and the row structure
+lets the rank-1 cover put many rows in one move.
+
+**D10 Rank-1 cover heuristic: seed row + all compatible rows + one column-extension
+round.** AOD-Cover is NP-complete (Decataldo 2026) and biclique cover is hard to
+approximate. Exact SMT/ASP (Tan 2024; Decataldo 2026) is far too slow for the 10 ms
+budget. Greedy seeding by the largest ready set is the row-packing idea of Tan 2024.
+
+**D11 Portfolio selection by analytic P_success.** P_success already prices time
+through vacuum loss (exp(−m·T/τ)) and handling through the handoff factors, so one
+scalar covers both objectives in physical units. Ties are broken by shorter time.
+hung-batch is only tried when holes ≤ 120 (above that it never won in development
+runs and costs >100 ms).
+
+**D12 Water-filling (least-supplied column first) row assignment, rows nearest the
+target first.** From Tetris/PSCA. It gives every target column ≥ H atoms when
+achievable. The loss-aware variant prefers columns where the row already has an atom
+(zero-cost "stay") and leaves rows untouched once all columns are saturated.
+
+**D13 Exact search only up to 6×6.** The U-model move set has ~(2^N)²(2N−1)² members
+(5,928 for 5×5) and the reachable state space explodes. A time-indexed ILP for 8×8
+would need ~10⁷ move variables per step. Not attempted; stated as an open item.
+
+**D14 atommovr integrated by running its code, not re-implementing it.** Cloned from
+github.com/bernienlab/atommovr (v0.2.0, MIT). Plans are translated step-by-step into our
+move model and re-checked by our legality checker (atomsort/external). Where a step is
+not a single legal move in our physics, it is split into legal pieces, never relaxed.
+ParallelLBAP builds its bundled C library (needs setuptools). ParallelLBAP and
+ParallelHungarian are skipped above N = 30 / 50 respectively because their planning
+takes tens of seconds.
+
+**D15 numba fast path.** The readable numpy implementation (lines.py) remains the
+reference. The compiled twin (lines_nb.py) is tested to produce identical plans
+(tests/test_fastpath.py). It is needed for the < 10 ms target; numpy alone was
+≈60 ms at 1000 atoms because of per-call overhead.
+
+**D16 Held-out seeds.** All development used seeds < 1000. Final RESULTS use
+seeds ≥ 100000 (`--heldout`), never looked at before the final run.
+
+## Iterations (benchmark-driven)
+
+(appended below as they happen)
+
+**I-1 Literature-driven move model change (P model added).** After reading
+Tetris/PSCA/Endres, re-implementing their per-tone moves required D2. Without it the
+"strongest published baselines" would have been strawmen.
+
+**I-2 Planning time 0.5 s → ~60 ms (numpy) → ~8 ms (numba) at ~1000 atoms.**
+Diagnosis (cProfile): ~1.6 ms of numpy call overhead per AOD move with ~12 candidate
+evaluations each. Fixes: (a) round-based executor that covers a whole equal-delta
+snapshot with rectangles (one validity evaluation per move; a proof that same-delta
+rectangles of one snapshot cannot block each other is in LEARNING_GUIDE §4); (b) numba
+twin of the executor + `line_map` (identical output, tested); (c) a trusted
+`Move.fast` constructor; (d) prefix-sum vectorisation of the contiguous-window
+search; (e) numba plan scorer for the portfolio.
+
+**I-3 Bug found by the benchmark: U-model executor stuck.** It only tried the 4 most
+frequent displacements, which can all be blocked. Fix: keep scanning until 4
+*ready* displacement classes are found. The front-most mover of every line is always
+ready, which guarantees progress.
+
+**I-4 Tone-separation > 1 was violated by line phases** (test caught it). Fix: greedy
+front-first column filter (`_col_filter`). The shuttle baseline is declared
+inapplicable when tone gaps > 1 are required (it needs every tone).
+
+**I-5 EMD bound 12 s → 0.03 s (N = 50)** by an exact reduction (atoms already on target
+sites can stay in an optimal assignment; triangle-inequality exchange argument).
+
+**I-6 Loss improvement attempt 1: reservoir rows first in the row phase.** Hypothesis:
+target-row atoms are moved twice (row phase + column phase), so let reservoir rows
+supply the columns. Result (dev seeds, N = 46–50, U): handoffs 1132 → 1450 (worse).
+Reason: reservoir atoms then move twice, and target atoms still move in the column
+phase. Rejected (planner `lr1-res` kept for reference).
+
+**I-7 Loss attempt 2: minimal-move column balancing (single transfers).** Fill only
+the real column deficits with one-atom moves. Result: only 26 transfers were
+possible, because inside the band the nearest atom is always in another deficit
+column. The column phase + repair then exploded (1270 handoffs). Rejected.
+
+**I-8 Loss attempt 3: minimal-move balancing with chain transfers (`lr1-min`).**
+Row-phase pick-ups fell 737 → 466, but column-phase pick-ups rose 352 → 740. Reason:
+row compaction of the target rows does most of the hole filling; leaving atoms
+scattered vertically forces long vertical chains. Net 1132 → 1234 (worse). Kept as a
+variant, not in the portfolio.
+
+**I-9 Loss attempt 4: penalty weights** (moved-atom weight 2–20 in both phases):
+≤ 1% change. Kept the defaults (no tuning on test data).
+
+**I-10 Time attempt: phase-order choice (transpose: columns first).** Symmetric on
+average (+3–6% time). Rejected and removed.
+
+**I-11 Feasibility check for merging double moves into one diagonal move.** Tetris
+moves 496 atoms in both phases and lr1-contig 302. But only 12–40 of those have a
+clear straight diagonal path (no-fly-over rule), so the idea cannot give the ≥15%
+gain. It is listed as an open problem (it needs multi-segment trajectories, D4).
+
+**I-12 Evidence on reachability (tiny grids, exact Dijkstra on pick-ups).** At 5×5 the
+optimal pick-up count equals the number of holes (2.50 vs 2.44). Hungarian reaches
+2.78 there, while every two-phase planner needs ~4. At ≥1000 atoms, Hungarian's
+domino chains need 1814 pick-ups for 370 holes, and the two-phase planners need
+~1060–1280. So the two-phase family is ~2.9× above the trivial bound h, but the
+true optimum under the no-fly-over rule is unknown at that size.
+
+**I-13 Time attempt (P model): bottleneck window objective (LBAP idea from atommovr).**
+In the P model a line's move lasts as long as its longest shift. Choosing windows
+by min-max displacement: −0.5% to −1.7% time, +1% handoffs. Proximity-first
+slot choice ("near"): +4% time. Both reverted. The slot choice forced by column
+balancing, not the window, sets the longest shift.
+
+**I-14 Fill-success attempt: edge-chain repair (cheapest axis chain to a spare)** —
+on round-2 states (≈17 holes) it needed 101–157 pick-ups vs 62–134 for batched
+Hungarian + domino (which exploits diagonal gaps). Rejected. The Hungarian cost
+exponent α ∈ {0.5…3} (Lee 2017 use 1.5) had no effect (106.5 vs 106.3 pick-ups).
+
+**I-15 Final configuration of lr1 (frozen before any held-out run).** Dev data
+(8 seeds) showed the 3-variant portfolio planning in 17–23 ms (U, 1000 atoms) and the
+two-phase variants doing poorly in feedback rounds. They re-plan nearly full grids
+with 160–260 pick-ups, where batched Hungarian needs ~120. Rule: holes > 120 →
+lr1-loss alone; holes ≤ 120 → best of {lr1-loss, hung-batch} by analytic
+P_success. Dev check (30 seeds, N = 46, 50): fill success U 0.50 (Tetris 0.50),
+P 0.59 (Tetris 0.53); planning 7.6 ms (U, under 14-process load) / 2.8 ms (P). The
+old portfolio is kept as the ablation `lr1-portfolio3`.
+
+**I-16 Independent audit (fresh agent) and responses.** The audit verified the
+legality checker against an independent brute-force geometric checker (≈22k random
+cases, 0 mismatches). It also verified analytic loss vs Monte Carlo (within 2σ), the
+bounds, and the bitmask exact search (0 mismatches on 4×4). Major findings and fixes:
+1. *Feedback-round planning time was not recorded* (lr1 round 2 takes 20–65 ms,
+   because batched Hungarian dominates). Fix: per-round planning time and cycle time
+   (planning + moves + image) are now recorded. The < 10 ms claim is stated for
+   round 1 only.
+2. *atommovr unit-step translation is pessimistic under our √d time model.* Fix: added
+   "+m" variants that merge consecutive single-atom unit steps into one straight
+   legal move. Both raw and merged versions are reported, and the reference set uses
+   whichever is better.
+3. *Slow references silently excluded from "best reference".* Fix: the acceptance
+   report lists them per group.
+4. *Weak statistics for fill success.* Fix: exact McNemar test on discordant pairs,
+   Wilcoxon for continuous metrics, Holm correction over all tests, and an explicit
+   statement that the best reference is a post-hoc maximum (biased against us).
+Minor fixes: `lr1-portfolio3` counted as ours; cached `path_offsets` read-only;
+atommovr planning time = their algorithm time only; exact-search docstring and
+time ratios only for exactly solved instances. Added `tetris-repair` (Tetris + our
+repair stage) to separate assignment/batching gains from repair gains. Also:
+`_rect_for` safety is now evaluated lazily per candidate column (identical output).
+
+**I-17 Scaling suite.** Our Python Hungarian baseline needs minutes per plan at
+N = 100 (~1800 holes). In the scaling suite it is run only up to N = 50; its trend is
+clear there.
+
+**I-18 Bottleneck bound performance bug.** The binary search started at radius² = 2N²
+(neighbour lists of ~10⁷ pairs). Also, scipy's Hopcroft–Karp
+`maximum_bipartite_matching` took seconds on nearly-feasible graphs. Fix: exponential
+search upward from 1, and the feasibility test as unit-capacity max-flow (Dinic).
+N = 50: 14.6 s → 0.09 s; N = 100: 2 s. Still exact against brute force (6×6).
+
+**I-19 Compute budget for the held-out runs.** With ~25 planners (incl. 12 atommovr
+variants), 3 Monte Carlo feedback rounds each and full legality replay of every plan,
+an N = 70 instance costs ~150 CPU-s. The ≥ 1000-atom acceptance set therefore uses
+N = 46 (≈1060–1270 atoms) with 200 held-out seeds per (model, p). N = 70
+(≈2450–2940 atoms) is a supplementary set with 50 held-out seeds, labelled as such.
+atommovr's ParallelLBAP (≈27 s/plan at N = 30) runs only for N ≤ 20, and
+ParallelHungarian (≈40 s/plan at N = 46) for N ≤ 46. Each acceptance-report group
+lists them when excluded.

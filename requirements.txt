@@ -1,0 +1,10 @@
+numpy<2.1
+scipy
+matplotlib
+pillow
+pytest
+pandas
+xarray
+imageio==2.36.1
+numba
+setuptools
