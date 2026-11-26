@@ -4,7 +4,7 @@ v2 acceptance report (wraps v1 eval/report.py without modifying it).
     python -m atomsort.eval.v2_report --raw results/v2_dev_raw.csv [--extra results/large_heldout_raw.csv]
         [--methods v2o-relay-b,v2o-port,v2x-relay]
 
-Everything named lr1* or v2* counts as OURS (never a reference).  With --extra,
+Everything named lr1*, v2* or v3* counts as OURS (never a reference).  With --extra,
 v1 rows (same instances / seeds, e.g. the v1 held-out acceptance set including
 atommovr) are merged so that every reference of v1 competes too.
 """
@@ -18,7 +18,7 @@ from .table import read_csv, write_csv
 
 
 def is_ours(name):
-    return name in R.OURS or name.startswith("v2") or name.startswith("lr1")
+    return name in R.OURS or name.startswith("v2") or name.startswith("v3") or name.startswith("lr1")
 
 
 def summary_table(rows, methods):

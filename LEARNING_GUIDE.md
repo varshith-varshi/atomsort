@@ -435,3 +435,83 @@ should optimise the *physical* objective, not "moves" or "time" alone.
     modelled in the cost functions; (iii) the strict checker extended and validated
     against brute-force geometry on ≥20,000 random moves; (iv) results reported
     separately as an "extended hardware model".
+
+---
+
+# Part 3 — Version 3 (read after Part 2)
+
+## 17. The v3 idea in one paragraph
+v2 showed a trade-off: parallel line moves are fast but move target atoms twice, and
+relays move atoms once but one at a time. v3 asks **which atoms actually need the
+expensive treatment**:
+
+- **Target-row atoms** only need a vertical shift (the column phase), so they should
+  never be moved sideways.
+- **Column deficits** (columns with fewer than H atoms) are fixed from the **reservoir
+  rows** (rows above and below the target). There, short horizontal chain transfers can
+  run all at once: one parallel AOD move per row in the P model.
+- **The few holes left** (typically 25–75 of ~360) are fixed by relays.
+
+Result: ~800–960 pick-ups (vs ~1200–1340 for Tetris), while keeping most of the
+parallelism.
+
+## 18. Chain transfers, again
+To give deficit column c one more atom using reservoir row r: take the nearest "donor"
+atom a in that row (one outside the target band, or in a column with surplus). The
+atoms between a and c each slide one slot toward c, and the last one lands in column c.
+Every intermediate column keeps its count, c gains one, and a's column loses one. With
+k atoms in between the cost is k+1 pick-ups, so v3 caps k (the dev sweep chose ≤2 atoms
+per chain). All transfers in one row preserve order, so v1's line executor runs them
+as one move (P model) or a few rank-1 rectangles (U model). Code:
+`planners/v3_fast.py::_supply_nb`.
+
+## 19. Two Dijkstras: exact vs fast
+The relay search needs to know when a path turns, because in the original move model a
+turn means a new move (one more pick-up).
+- **Exact:** states are (site, incoming direction): 8× more states, exact turn costs.
+- **Fast:** states are sites only; a turn is charged against the direction of the label
+  that settled the site. It is a heuristic: a slightly worse path can block a better
+  one. It is ~8× smaller and gave only ~1% more loss.
+
+Both stop as soon as every hole is settled. In one round many holes would like the same
+nearest spare; v3 records each path's source and skips holes whose spare was just used,
+leaving them for the next round. Code: `_dijkstra_cells`, `cell_relay_repair`.
+
+## 20. Planning time is loss, too (the v2 audit's lesson)
+While the computer plans, every atom sits in a trap with lifetime τ. Planning for t
+seconds loses about atoms·t/τ atoms: 1150·0.003/30 ≈ 0.1 atoms for 3 ms, but ≈ 100
+atoms for 3 s. v2 forgot to charge this, which made its relay planners look better
+than they are. v3 reports both:
+- execution-only loss (the v1 definition, fair to slow Python baselines);
+- execution + planning loss, measured on an idle machine.
+
+## 21. Exercises (v3)
+1. Change the chain cap in `_supply_nb` (1, 2, 3, 5). Plot pick-ups and repair holes
+   against it.
+2. Make the repair P-model aware: group relay hops that share a row into one per-tone
+   move (see `_group_heads` in v2) and measure the time saved.
+3. Replace farthest-first ordering in `cell_relay_repair` by "fewest alternatives
+   first" (holes with only one reachable spare go first).
+4. Use the RL idea from your background: learn which hole to repair next with reward
+   −(pick-ups + vacuum cost). The fast cell Dijkstra can serve as the environment's
+   transition function.
+
+## 22. Self-check (v3) — answers below
+21. Why does v3 never move target-row atoms horizontally?
+22. What does a chain transfer with 2 atoms in between cost, and which column counts
+    change?
+23. Why can the fast cell-level Dijkstra miss the best path?
+24. Why must planning time be counted as loss, and why do we still report the
+    execution-only loss as the primary metric?
+
+### Answers (v3)
+21. Every target atom has to be compacted vertically anyway. A horizontal move first
+    would cost a second pick-up. Supply can come from the reservoir rows instead.
+22. 3 pick-ups. The receiving column gains one atom, the donor's column loses one, and
+    the columns in between are unchanged.
+23. Each site keeps one label (one incoming direction). A path that arrives at slightly
+    higher cost but in a better direction, avoiding a later turn, is discarded.
+24. Atoms decay during planning exactly as during moves. But the reference
+    implementations are unoptimised Python, so charging their planning time would be
+    unfair to them. We report both and only claim the planning-charged result for
+    planners that really plan in real time.

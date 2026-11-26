@@ -462,3 +462,28 @@ P −13.5%.
 Both are reported, with planning time charged as vacuum loss.
 Fixed a fairness bug: `tetris-rr3` replayed Tetris's plan through the full validator
 to get the final grid (≈100 ms of planning); it now applies moves unchecked.
+
+**V3-7 Held-out result (frozen v3; 200 held-out seeds per configuration, N = 46,
+`results/v3_large_heldout_raw.csv`, paired statistics in
+`results/v3_acceptance_prelim.md`; references so far only those computed in the same
+harness: tetris, tetris-rr3, lr1).** Expected loss (execution, v1 definition) vs the
+best reference (Tetris; tetris-rr3 is identical in round 1), with 95% CI:
+
+| planner | model | p = 0.5 | p = 0.55 | p = 0.6 |
+|---|---|---|---|---|
+| v3b-x | U | −15.0% [−15.6, −14.5] | −18.4% | −15.6% |
+| v3b-x | P | −11.7% | −16.7% | −14.5% |
+| v3b | U | −14.3% | −16.8% | −15.2% |
+| v3b | P | −10.9% | −14.8% | −14.0% |
+
+Fill success ≤ 3 rounds, v3b-x vs the best reference (tetris-rr3):
+- U: +0.07, +0.06, +0.09 (none significant after Holm);
+- P: +0.035, +0.05, and **−0.105** at p = 0.6 (not significant after Holm, Holm p =
+  0.24; the point estimate is lower).
+
+→ v3b-x meets "≥ 15% lower loss at equal-or-better fill success" in the **U model at
+all three p** (p = 0.5 right at the edge), and in the P model only at p = 0.55.
+
+**Pending:**
+- merge of the v1 held-out references (atommovr etc.) once that run finishes;
+- the idle-machine planning-time charge.
