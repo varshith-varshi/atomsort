@@ -1,0 +1,13 @@
+DEV seeds 0-29, N=46 p=0.55, spec_default profile; P=true success, fd=false-declared rate, T=mean cycle time ms; rate objective t_load=200ms
+('tetris-rr3', 0.001, 'bayes') best k 12 k3:P=0.07/fd0.00/T=184 k4:P=0.17/fd0.00/T=204 k6:P=0.37/fd0.00/T=241 k8:P=0.47/fd0.00/T=271 k12:P=0.60/fd0.00/T=320 coll/swept@k8 [0.3 0.9]
+('tetris-rr3', 0.001, 'single') best k 12 k3:P=0.20/fd0.00/T=189 k4:P=0.37/fd0.00/T=204 k6:P=0.50/fd0.00/T=238 k8:P=0.47/fd0.00/T=272 k12:P=0.77/fd0.00/T=304 coll/swept@k8 [9.1 1.1]
+('v4-rt', 0.001, 'bayes') best k 12 k3:P=0.23/fd0.00/T=163 k4:P=0.10/fd0.00/T=180 k6:P=0.33/fd0.00/T=217 k8:P=0.50/fd0.00/T=239 k12:P=0.73/fd0.00/T=289 coll/swept@k8 [0.4 0.7]
+('v4-rt', 0.001, 'single') best k 8 k3:P=0.17/fd0.00/T=166 k4:P=0.33/fd0.00/T=185 k6:P=0.43/fd0.03/T=220 k8:P=0.63/fd0.00/T=240 k12:P=0.53/fd0.00/T=331 coll/swept@k8 [7.7 1.2]
+('tetris-rr3', 0.003, 'bayes') best k 12 k3:P=0.07/fd0.00/T=183 k4:P=0.20/fd0.00/T=199 k6:P=0.40/fd0.00/T=242 k8:P=0.20/fd0.00/T=281 k12:P=0.57/fd0.03/T=343 coll/swept@k8 [0.9 2.4]
+('tetris-rr3', 0.003, 'single') best k 8 k3:P=0.00/fd0.00/T=193 k4:P=0.03/fd0.00/T=217 k6:P=0.07/fd0.00/T=267 k8:P=0.10/fd0.00/T=316 k12:P=0.07/fd0.00/T=416 coll/swept@k8 [27.5  4.1]
+('v4-rt', 0.003, 'bayes') best k 12 k3:P=0.13/fd0.00/T=161 k4:P=0.03/fd0.00/T=182 k6:P=0.20/fd0.00/T=224 k8:P=0.37/fd0.00/T=265 k12:P=0.50/fd0.00/T=324 coll/swept@k8 [1.3 2.1]
+('v4-rt', 0.003, 'single') best k 12 k3:P=0.03/fd0.00/T=169 k4:P=0.00/fd0.00/T=200 k6:P=0.03/fd0.00/T=256 k8:P=0.07/fd0.00/T=299 k12:P=0.10/fd0.00/T=397 coll/swept@k8 [26.5  4.6]
+('tetris-rr3', 0.01, 'bayes') best k 8 k3:P=0.00/fd0.00/T=186 k4:P=0.00/fd0.00/T=204 k6:P=0.10/fd0.00/T=247 k8:P=0.17/fd0.00/T=290 k12:P=0.13/fd0.00/T=373 coll/swept@k8 [2.3 7.3]
+('tetris-rr3', 0.01, 'single') best k 3 k3:P=0.00/fd0.00/T=205 k4:P=0.00/fd0.00/T=240 k6:P=0.00/fd0.00/T=311 k8:P=0.00/fd0.00/T=378 k12:P=0.00/fd0.00/T=529 coll/swept@k8 [80.5 18.8]
+('v4-rt', 0.01, 'bayes') best k 6 k3:P=0.00/fd0.00/T=164 k4:P=0.03/fd0.00/T=185 k6:P=0.20/fd0.00/T=229 k8:P=0.10/fd0.00/T=272 k12:P=0.13/fd0.00/T=353 coll/swept@k8 [3.6 6.5]
+('v4-rt', 0.01, 'single') best k 3 k3:P=0.00/fd0.00/T=183 k4:P=0.00/fd0.00/T=220 k6:P=0.00/fd0.00/T=291 k8:P=0.00/fd0.00/T=360 k12:P=0.00/fd0.00/T=514 coll/swept@k8 [74.7 22.4]

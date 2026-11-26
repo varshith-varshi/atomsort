@@ -515,3 +515,71 @@ than they are. v3 reports both:
     implementations are unoptimised Python, so charging their planning time would be
     unfair to them. We report both and only claim the planning-charged result for
     planners that really plan in real time.
+
+---
+
+# Part 4 — Version 4: from algorithm to engine (read after Part 3)
+
+## 23. What changed in one paragraph
+v3 had good plans but slow planning. And once you count planning time as loss, a slow good plan is a bad plan:
+v3b-x's −15% shrinks to roughly 0% at p = 0.5. v4 keeps the v3 algorithm but makes it fast:
+- an A\* relay repair, compiled end to end;
+- a faster but output-identical line-phase kernel.
+
+It then wraps the planner in what a lab needs:
+- hardware profiles;
+- an anytime/portfolio mode that only spends time when it pays;
+- a closed loop that survives imaging errors;
+- an RF exporter whose output is re-checked;
+- an API, a CLI and tests.
+
+## 24. A\*: why a good heuristic makes 50 searches cheap
+After the line phases, ~50 holes remain. v3 ran a full multi-source Dijkstra about 13 times.
+v4 runs one turn-free "distance from any spare" map, then for each hole an A\* search backwards from the hole that stops at the first spare.
+- **The heuristic is close to exact.** The map is computed on the starting grid, and costs only go up as spares get used.
+- **Ties matter.** On a grid many paths have equal cost, so ties are broken towards the deeper search node.
+- **Lesson:** measure before optimising. The first version spent 80 µs per hole exploring ~350 cells, and profiling showed why.
+
+## 25. Value of computation
+An anytime planner is only useful if thinking longer is worth it. With 1100 atoms and τ = 30 s, every extra millisecond
+of planning costs 1100·(1 ms/30 s) ≈ 0.037 atoms.
+- v4-x saves ~1% of ~15 atoms, i.e. ≈ 0.17 atoms, but needs ~25 ms more (≈ 0.9 atoms). It is not worth running.
+- On a 4 K machine (τ = 2000 s) the same 25 ms costs only 0.014 atoms, so it *is* worth it.
+- The rule "run a candidate only if expected gain > vacuum cost of its runtime" makes the planner adapt to the machine automatically. The expected gain comes from development seeds, never from held-out data.
+
+## 26. Imaging errors and the Bayes filter
+A false negative (an atom you did not see) is dangerous: the planner thinks that site is a hole and drops another atom
+onto it, and both are lost. With 0.3% read errors there are a few such sites per image, so a naive loop keeps creating new holes.
+
+The fix is to keep a probability b = P(atom) per site and update it two ways:
+- **Predict:** apply the executed moves to b, multiply by survival, and decay for vacuum.
+- **Update:** apply Bayes' rule with the imaging likelihoods.
+
+Fill a target site only if b < 2%. Declare success only if b > 99% everywhere.
+A first version declared success at b > 50%. That was wrong: a long-confirmed atom that is then lost reads as "50/50" after one empty image.
+
+## 27. Exercises (v4)
+1. Re-run `python -m atomsort.v4.calibrate cryo_pasqal_2026` and explain which candidates the anytime planner now runs.
+2. Set `img_false_neg` to 0.01 but keep `img_false_pos` at 0.0001. Does the Bayes tracker still help? Why is the asymmetry important?
+3. Export a schedule, swap two column-tone start frequencies by hand, and see which check catches it.
+4. Find the atom count above which v4-rt loses to Tetris in the P model on your machine. Which part of the planner dominates the time?
+5. Write a profile for a machine with 8 row tones and 8 column tones. Check that `_tone_split` keeps plans legal, and measure the loss cost of the budget.
+
+## 28. Self-check (v4) — answers below
+25. Why is the U-model phase rewrite allowed to be called "bit-identical", and how is that checked?
+26. Why can splitting a horizontal move's *rows* never create an illegal move, while splitting its *columns* can?
+27. Why does a bigger anytime budget make the planning-charged loss worse?
+28. What is the difference between "declared" and "true" success, and why does the confirmation threshold matter?
+29. Which v4 numbers would you NOT trust on your own hardware without re-measuring?
+
+### Answers (v4)
+25. Only the bookkeeping changed (counters, which rows get recomputed, the order of cheap rejects). Every
+    decision and tie-break is the same. `test_phase_kernel_identical_to_frozen` compares the move lists exactly.
+26. With clearance < 1, an atom moving horizontally only interacts with its own row, so any subset of rows behaves
+    exactly as before. Splitting columns would leave some atoms of a moving chain behind as stationary obstacles in
+    the path of the others.
+27. Atoms decay while you think. The extra planning time costs more atoms than the better plan saves, unless τ is long.
+28. "Declared" is what the last image (or the belief) says. "True" is the real grid in the simulator. With a 0.5
+    threshold, an atom lost after many confirmations still looks likely present, so the run stops early with a hole.
+29. Planning time (laptop under load, numba JIT), the frequency map and band, imaging error rates, the
+    loss-on-collision and loss-on-sweep assumptions, and every profile value marked ASSUMPTION.

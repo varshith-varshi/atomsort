@@ -1,5 +1,12 @@
 # atomsort — atom rearrangement planner for neutral-atom tweezer arrays
 
+> **v4 (hardware-ready engine, simulation-validated only):** `pip install -e .`, then
+> `atomsort plan --grid random:46,0.55,1 --target center:28 --json s.json`, or in Python
+> `from atomsort.v4 import plan; plan(occ, "center:28", profile="spec_default")`.
+> Start with [LAB_SUMMARY.md](LAB_SUMMARY.md), then [INTEGRATION.md](INTEGRATION.md), [API.md](API.md),
+> [RESULTS.md](RESULTS.md) and `examples/*.ipynb`. Hardware profiles live in `atomsort/v4/profiles/`;
+> v4 tests are in `tests/test_v4.py`. v1–v3 below are unchanged.
+
 Plans legal parallel AOD moves that turn a randomly loaded tweezer array into a
 defect-free target. It also simulates the plans with stochastic loss and benchmarks
 them against published methods (including the atommovr library) and against lower

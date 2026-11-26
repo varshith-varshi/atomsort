@@ -209,6 +209,11 @@ appeared in the read text. **Transfer** lines are our own analysis.
 - **Numbers:** transported-atom survival per sequence 98.5(3)%; transport efficiency ≥ 99.3(3)%; τ_static = 10(1) s; median parallel rearrangement 9.6 ms vs sequential 88.1 ms (1024 sites); single-pitch transport 478 µs total, 128 µs of motion; constant-jerk profile, max velocity 81.8 µm/ms; fill 99.3(0.2)%.
 - **Transfer:** this is the hardware-validated version of our two-phase P model (order-preserving per-line passes, parallel lines). Repeating cheap passes is an alternative to one perfect plan.
 
+### D1/D2 addendum (v4, verbatim re-check of the HTML full texts, Nov 2026)
+- **2608.12021 (Sturm et al.):** "more than 3500 trap sites with 3.65(3) µm spacing" (Sec. II.1); MLA pitch 5.16(3) µm; constant-jerk transport, "maximum acceleration to 5.45×10^3 µm ms^-2 and the maximum velocity to 81.8 µm ms^-1" (Sec. III.1); "Within the initial and the final 180 µs" ramps; "t0 = 78.6(1) ms phase of atom detection (50 ms), image readout, data processing and experimental waits"; detection "average fidelity of 99.8(2) %"; abstract: "up to 50 parallelized transport tweezers"; Sec. III.2: "up to 38 tweezers for all target pattern sizes". No AOD MHz calibration stated.
+- **2604.07205 (Lim et al.):** "46×45 traps with a spacing of 4.5 µm" (Sec. II.2); vacuum-limited lifetimes "around 5000 s" (abstract), τ ≃ 2000 s used in the loss model; p_det-loss = (0.15 ± 0.03)% between two images; transport speed, ramp time, imaging time and AOD calibration not stated. Appendix A only partly read.
+- Used for the v4 hardware profiles (atomsort/v4/profiles/*.json); every unstated value is marked ASSUMPTION there.
+
 ### D3. Chiu, ..., Bluvstein, ..., Lukin 2025 — continuous operation of a coherent 3000-qubit system (arXiv 2506.20660; Nature 646, 1075)
 - **Read:** main text full; Methods [S].
 - **Moves:** lattice conveyor reservoir → 120×12 AOD extraction (<2.5 ms) → SLM preparation zone (1440 sites) → storage (3240 sites), refilled per subarray every ~80 ms; [S] "Each row takes about 700 μs to sort".

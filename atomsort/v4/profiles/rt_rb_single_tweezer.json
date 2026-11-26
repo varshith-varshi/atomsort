@@ -1,0 +1,78 @@
+{
+ "name": "rt_rb_single_tweezer",
+ "description": "Room-temperature SLM array + one moving AOD tweezer, Barredo et al. 2016 (LITERATURE A2) numbers.",
+ "params": {
+  "spacing_um": {
+   "value": 5.0,
+   "source": "Barredo 2016: moves between rows need spacing >= 5 um"
+  },
+  "t_pick_us": {
+   "value": 300,
+   "source": "Barredo 2016: ramp ~0.3 ms"
+  },
+  "t_drop_us": {
+   "value": 300,
+   "source": "Barredo 2016: ramp ~0.3 ms"
+  },
+  "a_max_m_s2": {
+   "value": 6400,
+   "source": "ASSUMPTION (Barredo 2016 quotes ~10 nm/us transport speed; we keep the bang-bang model with the spec a_max)"
+  },
+  "s_handoff": {
+   "value": 0.99649,
+   "source": "Barredo 2016: transfer success 0.993(1) per move; sqrt split (our choice)"
+  },
+  "s_transport_per_site": {
+   "value": 1.0,
+   "source": "per-move figure folded into s_handoff (our choice)"
+  },
+  "tau_vacuum_s": {
+   "value": 10.0,
+   "source": "Barredo 2016: tau_vac ~ 10 s"
+  },
+  "t_image_ms": {
+   "value": 20,
+   "source": "ASSUMPTION"
+  },
+  "uniform_displacement": {
+   "value": true,
+   "source": "single tweezer"
+  },
+  "min_tone_sep_sites": {
+   "value": 1,
+   "source": "ASSUMPTION"
+  },
+  "max_row_tones": {
+   "value": 1,
+   "source": "Barredo 2016: one moving tweezer"
+  },
+  "max_col_tones": {
+   "value": 1,
+   "source": "Barredo 2016: one moving tweezer"
+  },
+  "img_false_pos": {
+   "value": 0.001,
+   "source": "ASSUMPTION"
+  },
+  "img_false_neg": {
+   "value": 0.001,
+   "source": "ASSUMPTION"
+  },
+  "img_loss": {
+   "value": 0.0,
+   "source": "ASSUMPTION"
+  },
+  "um_per_MHz": {
+   "value": 3.0,
+   "source": "ASSUMPTION (AOD-specific; must be calibrated on the machine)"
+  },
+  "f_center_MHz": {
+   "value": 75.0,
+   "source": "ASSUMPTION (typical TeO2 AOD centre; machine-specific)"
+  },
+  "f_bandwidth_MHz": {
+   "value": 200.0,
+   "source": "ASSUMPTION (machine-specific; with um_per_MHz=3 this spans 600 um). The RF validator flags any tone outside the window"
+  }
+ }
+}

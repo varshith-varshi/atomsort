@@ -1,0 +1,78 @@
+{
+ "name": "spec_default",
+ "description": "The project's default ASSUMPTIONS (PROBLEM_SPEC.md / config.py). Not a real machine.",
+ "params": {
+  "spacing_um": {
+   "value": 4.0,
+   "source": "ASSUMPTION (problem spec, DECISION_LOG D1)"
+  },
+  "t_pick_us": {
+   "value": 15,
+   "source": "ASSUMPTION (problem spec)"
+  },
+  "t_drop_us": {
+   "value": 15,
+   "source": "ASSUMPTION (problem spec)"
+  },
+  "a_max_m_s2": {
+   "value": 6400,
+   "source": "ASSUMPTION: 1-site transport = 50 us (DECISION_LOG D5)"
+  },
+  "s_handoff": {
+   "value": 0.995,
+   "source": "ASSUMPTION (problem spec)"
+  },
+  "s_transport_per_site": {
+   "value": 0.999,
+   "source": "ASSUMPTION (problem spec)"
+  },
+  "tau_vacuum_s": {
+   "value": 30.0,
+   "source": "ASSUMPTION (problem spec)"
+  },
+  "t_image_ms": {
+   "value": 20,
+   "source": "ASSUMPTION (problem spec)"
+  },
+  "uniform_displacement": {
+   "value": true,
+   "source": "problem spec (U model)"
+  },
+  "min_tone_sep_sites": {
+   "value": 1,
+   "source": "ASSUMPTION"
+  },
+  "max_row_tones": {
+   "value": null,
+   "source": "ASSUMPTION (unlimited)"
+  },
+  "max_col_tones": {
+   "value": null,
+   "source": "ASSUMPTION (unlimited)"
+  },
+  "img_false_pos": {
+   "value": 0.001,
+   "source": "ASSUMPTION"
+  },
+  "img_false_neg": {
+   "value": 0.001,
+   "source": "ASSUMPTION"
+  },
+  "img_loss": {
+   "value": 0.0,
+   "source": "ASSUMPTION"
+  },
+  "um_per_MHz": {
+   "value": 3.0,
+   "source": "ASSUMPTION (AOD-specific; must be calibrated on the machine)"
+  },
+  "f_center_MHz": {
+   "value": 75.0,
+   "source": "ASSUMPTION (typical TeO2 AOD centre; machine-specific)"
+  },
+  "f_bandwidth_MHz": {
+   "value": 200.0,
+   "source": "ASSUMPTION (machine-specific; with um_per_MHz=3 this spans 600 um). The RF validator flags any tone outside the window"
+  }
+ }
+}

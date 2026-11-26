@@ -1,0 +1,78 @@
+{
+ "name": "cryo_pasqal_2026",
+ "description": "4 K cryogenic system with one moving tweezer, loss numbers from Lim et al. 2026 (arXiv 2604.07205; LITERATURE D1). Values not recorded there fall back to spec assumptions (marked).",
+ "params": {
+  "spacing_um": {
+   "value": 4.5,
+   "source": "2604.07205 Sec. II.2: 46x45 trap array 'with a spacing of 4.5 um' (rearrangement layout pitch not separately stated)"
+  },
+  "t_pick_us": {
+   "value": 15,
+   "source": "ASSUMPTION"
+  },
+  "t_drop_us": {
+   "value": 15,
+   "source": "ASSUMPTION"
+  },
+  "a_max_m_s2": {
+   "value": 6400,
+   "source": "ASSUMPTION"
+  },
+  "s_handoff": {
+   "value": 0.99524,
+   "source": "2604.07205: p_move = (99.05 +/- 0.05)% per moved atom; split evenly over pick-up and drop (sqrt), our modelling choice"
+  },
+  "s_transport_per_site": {
+   "value": 1.0,
+   "source": "2604.07205 gives a per-move figure; its distance dependence is folded into s_handoff (our choice)"
+  },
+  "tau_vacuum_s": {
+   "value": 2000.0,
+   "source": "2604.07205: tau ~ 2000 s"
+  },
+  "t_image_ms": {
+   "value": 20,
+   "source": "ASSUMPTION"
+  },
+  "uniform_displacement": {
+   "value": true,
+   "source": "one moving tweezer: U model suffices"
+  },
+  "min_tone_sep_sites": {
+   "value": 1,
+   "source": "ASSUMPTION"
+  },
+  "max_row_tones": {
+   "value": 1,
+   "source": "2604.07205 Sec. II.2: a pair of orthogonal AODs 'serves as a moving tweezers' (single tweezer)"
+  },
+  "max_col_tones": {
+   "value": 1,
+   "source": "2604.07205 Sec. II.2: a pair of orthogonal AODs 'serves as a moving tweezers' (single tweezer)"
+  },
+  "img_false_pos": {
+   "value": 0.001,
+   "source": "ASSUMPTION"
+  },
+  "img_false_neg": {
+   "value": 0.001,
+   "source": "ASSUMPTION"
+  },
+  "img_loss": {
+   "value": 0.0015,
+   "source": "2604.07205: detection loss (0.15 +/- 0.03)% per image"
+  },
+  "um_per_MHz": {
+   "value": 3.0,
+   "source": "ASSUMPTION (AOD-specific; must be calibrated on the machine)"
+  },
+  "f_center_MHz": {
+   "value": 75.0,
+   "source": "ASSUMPTION (typical TeO2 AOD centre; machine-specific)"
+  },
+  "f_bandwidth_MHz": {
+   "value": 200.0,
+   "source": "ASSUMPTION (machine-specific; with um_per_MHz=3 this spans 600 um). The RF validator flags any tone outside the window"
+  }
+ }
+}

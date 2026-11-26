@@ -8,3 +8,4 @@ xarray
 imageio==2.36.1
 numba
 setuptools
+hypothesis

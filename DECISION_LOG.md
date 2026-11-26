@@ -487,3 +487,58 @@ all three p** (p = 0.5 right at the edge), and in the P model only at p = 0.55.
 **Pending:**
 - merge of the v1 held-out references (atommovr etc.) once that run finishes;
 - the idle-machine planning-time charge.
+
+## Version 4 — hardware-ready engine (branch v4; v1–v3 code and results untouched)
+
+**V4-1 Scope / freeze.** All v4 code lives in `atomsort/v4/` (+ `tests/test_v4.py`, `examples/`, `pyproject.toml`).
+Frozen v1/v2/v3 modules are imported, never edited; v4 planners are added to the planner registry at import time.
+
+**V4-2 Real-time core (`rt_core.py`, `phase_fast.py`).** Profiling v3b at N = 46 (under load) showed
+~13 global Dijkstra rounds in the relay repair (≈5.5 ms) and the U-model line phases (≈6 ms).
+(a) Repair: holes processed deepest-first, each routed by an **A\* reverse search** on the live grid with an
+admissible-in-practice heuristic (turn-free spare-distance map; costs only grow as spares are used, except at
+used-spare cells — so not strictly admissible, a heuristic). Path → straight single-atom segments → exact per-hop
+check, all compiled. One global Dijkstra variant (keep global path if spare unused, else local search) was tried
+first; A\* alone was equally good and simpler. (b) U-model line phase: bookkeeping-only rewrite (incremental row
+counts, per-delta row lists, cheap rejects first), **bit-identical output** to the frozen kernel (test).
+Dev result (seeds 0–19): loss 15.36 vs v3b 15.49 (U), 14.13 vs 14.26 (P); plan time −35 %.
+
+**V4-3 Anytime + value of computation.** Required behaviour: "return lr1's plan immediately, improve until the budget
+expires". Dev data (results/v4_dev_*) showed that with planning charged as vacuum loss, extra search *hurts*:
+anytime-50 ms was worse than v4-rt alone (U −6.4 % vs −15.5 % vs Tetris). Decisions: (i) first incumbent = v4-rt
+(faster AND better than lr1 on every dev instance); `first="lr1"` is available for the literal behaviour;
+(ii) a candidate runs only if prior_gain × incumbent_loss > atoms·(1−e^(−t_pred/τ)) (value of computation);
+priors measured on **development seeds only** per hardware profile (`calibrate.py`, `profiles/*.priors.json`);
+(iii) every candidate is checked by the compiled checker; illegal → discarded; the best legal plan is returned.
+Effect: on τ = 30 s the portfolio ≈ v4-rt; on the Darmstadt-like profile it selects the budget-split lr1 (−27 % loss).
+
+**V4-4 Hardware variants.** Single moving tweezer (1×1 tones): compiled relay planner only (v4-rt 30–55 ms vs
+lr1/Hungarian 0.6–2 s and 30–50 % lower loss). Tone budgets: plan unbudgeted, split over-budget moves perpendicular
+to their motion (horizontal move: rows never interact when clearance < 1, so any row subset is legal), re-check the
+whole plan, fall back to the frozen budget-aware executor if needed. Edge cases found by tests: s_transport = 1 or
+s_handoff = 1 broke the frozen step-cost formula (division by log 1) → `cost_cfg` used for path weights only.
+
+**V4-5 Closed loop with imaging errors.** Model in `closedloop.py` (assumptions stated there: unseen atom swept by a
+moving tweezer is lost; drop onto an occupied trap loses both). Finding: at 0.3–1 % read error, naive
+image→plan loops collapse (collisions on unseen atoms: 26–76 atoms lost per run). Fusing two images (OR) or a
+confirmation image traded collisions for false "full" declarations. **Bayesian belief tracker** (predict with the
+executed plan, update with the imaging likelihood; a target site is a hole only if P(atom) < 0.02; success declared
+only if every target site has P(atom) > 0.99): collisions −90…−95 %, false declarations ≈ 0, success at 0.3 % error
+0.10 → 0.50 (12 rounds), at 1 % 0.00 → 0.20. Initial threshold 0.5 for declaring success was wrong (a well-confirmed
+atom lost in vacuum gives P = 0.58 after one empty read) → 0.99. Round count: best rate of defect-free arrays per
+second is at the round cap (8–12) because repair rounds are cheap (~25 ms) — the stop rule "measured full" ends
+most runs earlier.
+
+**V4-6 RF export.** Linear frequency↔position map (um_per_MHz, f_center from the profile — ASSUMPTIONS, must be
+calibrated), one segment per move (ramp-up, bang-bang sweep, ramp-down). `validate_schedule` checks band, tone order
+and separation in MHz, timing, and re-derives moves from frequencies and replays them through the frozen checker.
+
+**V4-7 Profiles.** JSON with a mandatory `source` per value. Numbers re-checked verbatim against the HTML full texts
+of 2604.07205 and 2608.12021 (LITERATURE D1/D2 addendum). Earlier draft values not supported by our notes
+(Darmstadt pitch/acceleration/detection, a "3 µm = 1 MHz" calibration) were removed or re-sourced before use.
+
+**V4-8 Evaluation.** Held-out (seeds ≥ 100000, N = 46, 200 seeds × 3 p × 2 models), planning-charged loss primary:
+v4-rt vs Tetris U −14.9/−17.5/−15.9 %, P −10.9/−15.2/−14.7 %; better than v3b in all six cells. Strict
+"≥15 % at equal-or-better time and success" met in U at p = 0.55/0.6 only; P fails on sort time (relays are serial).
+Scaling (dev): advantage holds in U to 7200 atoms; in P, v4-rt **loses** to Tetris above ~2500 atoms (planning time and
+serial relays). Planning times measured under heavy load; idle pass scheduled after the v1 run (`results/idle_timing_waiter.sh`).

@@ -1,0 +1,78 @@
+{
+ "name": "rt_schymik_2020",
+ "description": "Room-temperature single-tweezer assembler, Schymik et al. 2020 (LITERATURE A4).",
+ "params": {
+  "spacing_um": {
+   "value": 5.0,
+   "source": "Schymik 2020: ~50 us per 5 um step (pitch 5 um as recorded)"
+  },
+  "t_pick_us": {
+   "value": 15,
+   "source": "ASSUMPTION"
+  },
+  "t_drop_us": {
+   "value": 15,
+   "source": "ASSUMPTION"
+  },
+  "a_max_m_s2": {
+   "value": 8000,
+   "source": "derived: bang-bang 2*sqrt(5 um / a) = 50 us (Schymik 2020: ~50 us per 5 um)"
+  },
+  "s_handoff": {
+   "value": 0.9925,
+   "source": "Schymik 2020: per-transfer success ~0.98-0.99 (we take 0.985 per move, sqrt split)"
+  },
+  "s_transport_per_site": {
+   "value": 1.0,
+   "source": "per-move figure folded into s_handoff"
+  },
+  "tau_vacuum_s": {
+   "value": 20.0,
+   "source": "Schymik 2020: tau_vac ~ 20 s"
+  },
+  "t_image_ms": {
+   "value": 20,
+   "source": "ASSUMPTION"
+  },
+  "uniform_displacement": {
+   "value": true,
+   "source": "single tweezer"
+  },
+  "min_tone_sep_sites": {
+   "value": 1,
+   "source": "ASSUMPTION"
+  },
+  "max_row_tones": {
+   "value": 1,
+   "source": "Schymik 2020: single moving tweezer"
+  },
+  "max_col_tones": {
+   "value": 1,
+   "source": "Schymik 2020: single moving tweezer"
+  },
+  "img_false_pos": {
+   "value": 0.001,
+   "source": "ASSUMPTION"
+  },
+  "img_false_neg": {
+   "value": 0.001,
+   "source": "ASSUMPTION"
+  },
+  "img_loss": {
+   "value": 0.0,
+   "source": "ASSUMPTION"
+  },
+  "um_per_MHz": {
+   "value": 3.0,
+   "source": "ASSUMPTION (AOD-specific; must be calibrated on the machine)"
+  },
+  "f_center_MHz": {
+   "value": 75.0,
+   "source": "ASSUMPTION (typical TeO2 AOD centre; machine-specific)"
+  },
+  "f_bandwidth_MHz": {
+   "value": 200.0,
+   "source": "ASSUMPTION (machine-specific; with um_per_MHz=3 this spans 600 um). The RF validator flags any tone outside the window"
+  }
+ }
+}

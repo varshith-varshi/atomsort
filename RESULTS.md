@@ -1,0 +1,123 @@
+# RESULTS
+
+**Everything here is simulation-validated only.** No result has been run on hardware. Every plan
+reported was replayed through the frozen strict legality checker (`model/legality.py`), and no
+illegal plan was ever accepted. Held-out seeds are ≥ 100000; development used seeds 0–29.
+
+Model and loss definitions are in PROBLEM_SPEC.md. Decisions are in DECISION_LOG.md: D*, I-* (v1),
+V2-*, V3-* and V4-*.
+
+## 0. Status of the evaluation pipeline
+
+| item | status |
+|---|---|
+| v3 held-out (v3b, v3b-x, Tetris refs) | done: `results/v3_large_heldout_*`, `v3_acceptance_prelim.md` |
+| v4 held-out (v4-rt, v4-any10, v3b, lr1, tetris, tetris-rr3) | done: `results/v4_large_heldout_*`, `v4_acceptance_v4_large_heldout_{charged,plain}.md` |
+| v1 held-out reference run (endres, hungarian, shuttle, parhungarian, atommovr …) | **still running** (`results/final_runs.log`); merge with `python -m atomsort.v4.report --raw results/v4_large_heldout_raw.csv --extra results/large_heldout_raw.csv` |
+| idle-machine planning time (v3 + v4) | **scheduled**: `results/idle_timing_waiter.sh` runs `eval/v3_timing` and `v4/timing` alone once the v1 run ends → `results/v4_timing_summary.txt` |
+
+All planning times below were measured while a 14-process benchmark ran on the same 16-thread laptop
+CPU (i7-13620H). They are therefore pessimistic. The < 10 ms claim is only made from the idle pass.
+
+## 1. v4 headline (held-out, ~1060–1270 atoms, N = 46, target 28×28, 200 seeds per cell)
+
+The primary metric is the **planning-charged expected loss**, defined as
+exp_losses + atoms·(1 − e^(−t_plan/τ)), with τ = 30 s.
+Each cell gives the relative difference vs the best reference (Tetris) on identical instances, with a paired bootstrap 95% CI.
+
+| planner | model | p = 0.5 | p = 0.55 | p = 0.6 |
+|---|---|---|---|---|
+| **v4-rt** | U | −14.9% [−15.3, −14.4] | **−17.5%** [−17.9, −17.0] | **−15.9%** [−16.4, −15.3] |
+| **v4-rt** | P | −10.9% [−11.4, −10.5] | **−15.2%** [−15.7, −14.7] | −14.7% [−15.2, −14.1] |
+| v4-any10 | U | −14.6% | −17.1% | −15.5% |
+| v4-any10 | P | −10.6% | −15.0% | −14.5% |
+| v3b (v3 real-time) | U | −12.4% | −15.7% | −15.2% |
+| v3b | P | −8.4% | −13.4% | −14.0% |
+| v3b-x (v3 quality, from v3 run) | U | −0.6% | −8.7% | −12.3% |
+| v3b-x | P | +4.7% | −4.2% | −9.8% |
+
+Without the planning charge (v1 definition), v4-rt reaches U −15.3 / −17.5 / −15.5% and P −12.1 / −15.7 / −14.3%. This is
+better than v3b in all six cells. The v3b numbers are reproduced exactly from the v3 run, which serves as a harness check.
+
+**Other metrics for v4-rt on held-out data:**
+- **Fill success within 3 rounds:** U 0.605 / 0.640 / 0.580, against 0.485 / 0.505 / 0.590 for the best repair reference tetris-rr3. P: 0.510 / 0.625 / 0.590 against 0.515 / 0.565 / 0.635. No difference is significant after Holm correction; the smallest is U p = 0.55, +0.135, Holm p = 0.052.
+- **Median planning time under load:** U 13.4 / 8.3 / 5.5 ms; P 9.4 / 5.0 / 2.3 ms. For comparison, v3b took U 21.0 / 13.6 / 7.4 ms.
+- **Sort time:** U 78.5 / 57.2 / 38.7 ms against Tetris 71.8 / 58.5 / 46.9 ms. In the P model it is **longer**, 43.8 / 24.5 / 9.5 ms against 10.0 / 8.9 / 7.8 ms, because relays execute serially.
+
+**Definition-of-done check (strict: ≥ 15% lower loss at equal-or-better sort time, fill success not worse):**
+- **Met** in the U model at p = 0.55 and 0.6.
+- **Missed by 0.1 points** at U p = 0.5.
+- **Not met in the P model.** The loss gain is there, but sort time is longer than Tetris's.
+- The criterion "beats atommovr on every metric" is **not yet checkable** for v4, because that needs the v1 merge.
+
+## 2. v4 experiments (development seeds)
+
+**Real-time core** (V4-2): the U-model line phase is bit-identical to the frozen kernel. The repair now uses
+A\* search. On dev seeds this gives 35% less planning time and slightly lower loss than v3b.
+
+**Anytime and value of computation** (V4-3, `results/v4_dev_*`). Spending a larger budget makes things *worse* once
+planning is charged. Planning-charged loss vs Tetris in the U model:
+
+| budget | v4-rt | 10 ms | 50 ms, no value-of-computation rule |
+|---|---|---|---|
+| U | −15.5% | −15.4% | −6.4% |
+
+So the value-of-computation rule is the default.
+
+**Hardware profiles** (`results/v4_profiles.csv`, N = 46, p = 0.55, 6 dev seeds). Mean planning-charged expected loss:
+
+| profile | v4-rt | best anytime | lr1 | Tetris | Hungarian |
+|---|---|---|---|---|---|
+| spec_default (τ 30 s) | **15.42** | 15.48 | 17.28 | 18.04 | 32.09 |
+| cryo_pasqal_2026 (1 tweezer, τ 2000 s) | **7.47** | 7.47 | 10.82 | 11.10 | 15.91 |
+| darmstadt_mla_2026 (P, 50 tones, τ 10 s) | 17.29 | **13.58** (50 ms; picks budget-split lr1) | 25.66 | 26.26 | 128.6 |
+| rt_rb_single_tweezer (Barredo-like) | **69.92** | 70.14 | 137.2 | 138.5 | 156.1 |
+| rt_schymik_2020 | **18.31** | 18.41 | 51.31 | 46.41 | 46.91 |
+
+**Arbitrary and zoned targets** (`results/v4_targets.csv`, 10 dev seeds). v4-rt filled every instance:
+two-zone layout, ring, checkerboard, 20×40 rectangle and 28×28 square.
+- lr1 and tetris-rr3 **cannot plan non-rectangular targets**; they raise errors on 120 cases.
+- Against Hungarian, v4-rt has 7–45% lower planning-charged loss, e.g. ring 10.4 vs 18.4 and zones 13.3 vs 24.5 (U).
+
+**Scaling** (`results/v4_scaling.csv`, p = 0.5, 3 dev seeds, under load). Median planning time and planning-charged loss for v4-rt vs Tetris:
+
+| atoms | U plan [ms] | U loss v4 / tetris | P plan [ms] | P loss v4 / tetris |
+|---|---|---|---|---|
+| 1069 | 13.7 | 18.0 / 20.6 | 9.3 | 16.6 / 18.3 |
+| 2460 | 40.8 | 58.7 / 66.8 | 34.3 | 50.6 / 49.4 |
+| 5046 | 145 | 199 / 261 | 104 | **152 / 119** |
+| 7222 | 266 | 399 / 651 | 216 | **296 / 188** |
+
+v4 keeps its advantage in the U model up to 7200 atoms. **In the P model it loses to Tetris above ~2500 atoms.**
+Planning time grows roughly as atoms^1.8, and serial relays dominate. The ≥15% claim therefore holds only at ~1000–1300 atoms.
+
+**Closed loop with imaging errors** (`results/v4_closedloop_dev_summary.txt`, 30 dev seeds, true success):
+
+| read error | naive loop (best k) | Bayes tracker (best k) | collisions naive → Bayes (k = 8) |
+|---|---|---|---|
+| 0.1% | 0.63 (k = 8) | 0.73 (k = 12) | 7.7 → 0.4 atoms |
+| 0.3% | 0.10 | 0.50 (k = 12) | 26.5 → 1.3 |
+| 1% | 0.00 | 0.20 (k = 6) | 74.7 → 3.6 |
+
+The false-declared-success rate is ≤ 0.03 everywhere. The optimal round cap is the largest one tested, 8–12, because a
+repair round costs ~25–40 ms, so the rate objective P(success)/(t_load + E[cycle]) keeps improving.
+
+**Continuous reloading** (`results/v4_reload.csv`, 10 seeds × 8 cycles; assumptions: 2% of target atoms lost per
+experiment, 100 ms reservoir reload, 200 ms fresh MOT load). Success 0.55 vs 0.50, mean cycle 0.28 s vs 0.45 s.
+That is ≈ 1.8× more defect-free arrays per second.
+
+## 3. Earlier versions (unchanged; details in the files)
+
+- **v1:** lr1 portfolio, two-phase line planning. Held-out reference run in progress. Earlier prelim and dev tables are in `results/` and DECISION_LOG I-*.
+- **v2:** path-domino relays, the extended move model X1, hybrids. Results are in `results/v2_*` and DECISION_LOG V2-13; see the audit corrections listed there.
+- **v3:** reservoir-row parallel supply plus fast relay repair. Results are in `results/v3_acceptance_prelim.md`. Plain-loss gains vs Tetris for v3b-x were U −15.0 / −18.4 / −15.6% and P −11.7 / −16.7 / −14.5%.
+
+## 4. Assumptions a lab must check before trusting any number
+
+1. **Loss model:** independent losses, s_handoff per pick-up and per drop, s_transport per site, and vacuum e^(−t/τ). There is no heating build-up and no dependence on how many tones the AOD drives.
+2. **Bang-bang motion and constant ramps.** Real constant-jerk profiles (Darmstadt) or optimal-control ramps change move times.
+3. **Clearance 0.5 sites, and empty tweezers forbidden over atoms.** These set what counts as legal.
+4. **Linear AOD frequency↔position map.** The um_per_MHz, centre and bandwidth values are assumptions. Intermodulation, amplitude equalisation and tone-count limits on power are not modelled.
+5. **Imaging error model:** independent per-site false positives and negatives. Two closed-loop rules are assumptions: an unseen atom swept by a tweezer is lost, and two atoms in one trap are both lost.
+6. **Planning time is from a laptop CPU.** An FPGA or embedded controller is different, and JIT warm-up must happen before the experiment.
+7. **Profile values** marked ASSUMPTION in `atomsort/v4/profiles/*.json`.
