@@ -341,3 +341,15 @@ repair / relay feedback plans).
 
 Expectation before held-out: the 15% loss target is **not** expected to be met at
 τ = 30 s, except possibly U at p = 0.5.
+
+**V2-12 v2 held-out run aborted (not reported).** Three reasons:
+- the independent v2 audit's critical finding C1: relay planners plan for 0.5–4 s, and
+  that planning time is not charged as vacuum loss, which invalidates their loss and
+  fill numbers;
+- the run oversubscribed the CPU together with the v1 reference run (load ≈ 25 on 16
+  CPUs; v1 made no progress for 5 h);
+- the v2 final configuration is superseded by v3.
+
+No v2 held-out numbers exist or will be quoted. v2 remains a development-only
+result, and its numbers in this log come from small-sample prototypes (see the audit
+corrections in V2-13).

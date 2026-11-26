@@ -386,3 +386,17 @@ not for rearrangement.
    - No published planner combines parallel AOD batching with explicit per-pick-up loss
      minimisation; ATLAS plans on a lossless copy.
    - No source quantifies the cost of interstitial lanes or of fly-over.
+
+## L. v3 reading: packing many moves into parallel AOD steps (all partial reads; [S] = summary-only parts)
+
+| source | grouping / batching method | reported numbers (as read) | transfer to v3 |
+|---|---|---|---|
+| Parallax, arXiv 2409.04578 | no batching; one move-into-range per parallel layer | "25%" fewer high-error ops, "28%" higher success | — |
+| PowerMove, arXiv 2411.12263 | Coll-Moves: sort moves by distance, first-fit into groups with no x/y order conflict; multi-AOD blocks | "1.71x to 3.46x" execution time; "8.90x" fidelity | first-fit grouping by order compatibility |
+| Atomique, arXiv 2311.15123 | greedy maximal legal set from a DAG frontier; rejected items pushed back | "5.6×, 3.4×, 3.5×, 2.8×" 2Q-gate reduction | frontier-based greedy (≈ our list scheduling) |
+| ONEX, arXiv 2608.20164 | SMT depth-optimal 1D steps + MILP compaction [S] | 4.0–5.0 steps vs 14.4–42.5 (Enola/Xu); MILP "under 100 ms" | exact compaction possible only for small problems |
+| Nakaji et al., RL compiler, arXiv 2506.05536 | conflict graph (crossing, many-to-one) + vertex colouring (Δ+1 colours); cost J = αDN + βM | 6.66–10.33% cost reductions | colouring bound for batching |
+| Piqasso (3D compiler), arXiv 2608.01316 | "frame" = column tones × row tones with atoms at intersections (our rectangle model); greedy legalisation into non-crossing frames; lift-and-hop detours | "2.1×" transport distance, "0.54×" rounds | detours (in 3D) are its relay analogue |
+| DasAtom, arXiv 2409.03185 | conflict graph + maximal independent set; longest move sets the time [S] | "415.8x" fidelity vs Enola (QFT-30) | MIS batching |
+
+No paper in this batch reports step counts for relay chains.

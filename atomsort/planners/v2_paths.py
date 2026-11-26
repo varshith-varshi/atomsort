@@ -198,7 +198,23 @@ def _straight_segments(cells):
     return segs
 
 
-def relay_moves(cur, cells, cfg, mode):
+def _fast_seg_ok(grid, pos, dr, dc):
+    """Exact legality of a single-atom straight 8-direction segment when
+    clearance < 0.707: only the lattice sites ON the segment can be within the
+    clearance of its path, so the move is legal iff they are all empty."""
+    k = max(abs(dr), abs(dc))
+    sr, sc = (dr > 0) - (dr < 0), (dc > 0) - (dc < 0)
+    if (abs(dr) not in (0, k)) or (abs(dc) not in (0, k)):
+        return None                                   # not an 8-direction segment
+    n, m = grid.shape
+    for i in range(1, k + 1):
+        r, c = pos[0] + sr * i, pos[1] + sc * i
+        if not (0 <= r < n and 0 <= c < m) or grid[r, c]:
+            return False
+    return True
+
+
+def relay_moves(cur, cells, cfg, mode, fast=False):
     """Execute a path-domino along ``cells`` (cells[0] = spare atom, cells[-1] = hole).
     Occupied cells on the path are relayed: the atom nearest the hole moves first
     along the remaining (empty) cells, then the previous one into its place, etc.
@@ -220,10 +236,19 @@ def relay_moves(cur, cells, cfg, mode):
         else:
             pos = sub[0]
             for (dr, dc) in segs:
-                mv = Move((pos[0],), (pos[1],), int(dr), int(dc), "seg")
-                if not check_move(trial, mv, cfg)[0]:
+                mv = Move.fast((int(pos[0]),), (int(pos[1]),), (int(dr),), (int(dc),), "seg") if fast else \
+                    Move((pos[0],), (pos[1],), int(dr), int(dc), "seg")
+                ok = _fast_seg_ok(trial, pos, dr, dc) if (fast and cfg.clearance_sites < 0.70) else None
+                if ok is None:
+                    ok = check_move(trial, mv, cfg)[0]
+                if not ok:
                     return None, cur
-                trial = apply_move(trial, mv, cfg, check=False)
+                if fast:
+                    trial = trial.copy()
+                    trial[pos[0], pos[1]] = False
+                    trial[pos[0] + dr, pos[1] + dc] = True
+                else:
+                    trial = apply_move(trial, mv, cfg, check=False)
                 moves.append(mv)
                 pos = (pos[0] + dr, pos[1] + dc)
     return moves, trial
@@ -246,7 +271,11 @@ def loss_step_cost(cfg):
 
 
 def route_relay(occ, target, cfg, mode="pathmove", max_obst=6, order="far", step_cost=None, rounds_out=None,
-                hole_filter=None, spare_filter=None, max_rounds=None):
+                hole_filter=None, spare_filter=None, max_rounds=None, strict_disjoint=True, fast=False):
+    """(v3 options) strict_disjoint=False: accept every relay of a Dijkstra round
+    whose hops are still legal on the LIVE grid (a relay changes occupancy only at
+    its source and its hole, so most stale-tree paths stay valid) -> far fewer
+    Dijkstra rounds.  fast=True: cheap exact per-hop check (clearance < 0.707)."""
     """Greedy path-domino filling (farthest-first).  Returns (moves, cur, n_routed)."""
     cur = occ.copy()
     depth = _depth(target)
@@ -284,9 +313,11 @@ def route_relay(occ, target, cfg, mode="pathmove", max_obst=6, order="far", step
             r, c = int(hr[i]), int(hc[i])
             d = int(np.argmin(dist[r, c]))
             cells = _cells_from(par, (r * m + c) * 8 + d, m)
-            if any(touched[x] for x in cells):
+            if strict_disjoint and any(touched[x] for x in cells):
                 continue
-            mv, new = relay_moves(cur, cells, cfg, mode)
+            if not cur[cells[0]] or cur[cells[-1]]:
+                continue                                  # source used / hole filled earlier this round
+            mv, new = relay_moves(cur, cells, cfg, mode, fast=fast)
             if mv is None:
                 continue
             cur = new
