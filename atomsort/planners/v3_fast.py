@@ -687,8 +687,10 @@ def plan_tetris_rr3(occ, target, cfg):
         moves, cur = cell_relay_repair(occ, target, cfg)
     else:
         base = REGISTRY["tetris"](occ, target, cfg)
-        from ..model.v2_eval import v2_validate
-        cur = v2_validate(occ, base.moves, cfg)["final"]
+        from ..model.legality import apply_move
+        cur = occ
+        for mv_ in base.moves:                      # final grid without re-checking (plans are legal)
+            cur = apply_move(cur, mv_, cfg, check=False)
         moves = list(base.moves)
         if not cur[target].all():
             rep, cur = cell_relay_repair(cur, target, cfg)
@@ -698,5 +700,55 @@ def plan_tetris_rr3(occ, target, cfg):
         rest, cur = hungarian_singles(cur, target, cfg)
         moves += rest
     p = Plan(moves, "tetris-rr3", dict(complete=bool(cur[target].all())))
+    p.info["plan_time_s"] = time.perf_counter() - t0
+    return p
+
+
+def v3_pipeline(occ, target, cfg, mc=3, lam=0.5, col_w=2.0, repair=None, name="v3x"):
+    """Parameterised v3 pipeline (for development sweeps)."""
+    repair = repair or cell_relay_repair
+    t0 = time.perf_counter()
+    box = v1p._box(target)
+    r0, r1, c0, c1 = box
+    D = _supply_nb(occ, r0, r1, c0, c1, mc, lam)
+    mv, cur = lines.execute_line_phase(occ, D, cfg, axis=0, multi=True, tag="res-supply")
+    moves = list(mv)
+    Dv = lines.assign_columns(cur, box, w_move=col_w)
+    mv, cur = lines.execute_line_phase(cur, Dv, cfg, axis=1, multi=True, tag="cols")
+    moves += mv
+    if not cur[target].all():
+        rep, cur = repair(cur, target, cfg)
+        moves += rep
+    if not cur[target].all():
+        from .singles import hungarian_singles
+        rest, cur = hungarian_singles(cur, target, cfg)
+        moves += rest
+    p = Plan(moves, name, dict(complete=bool(cur[target].all())))
+    p.info["plan_time_s"] = time.perf_counter() - t0
+    return p
+
+
+@register("v3b")
+def plan_v3b(occ, target, cfg):
+    """v3a with supply chain cap 2 (dev sweep V3-6)."""
+    t0 = time.perf_counter()
+    if int((target & ~occ).sum()) <= 120:
+        p = plan_v3a(occ, target, cfg)
+        p.planner = "v3b"
+        return p
+    p = v3_pipeline(occ, target, cfg, mc=2, lam=0.5, col_w=2.0, repair=cell_relay_repair, name="v3b")
+    p.info["plan_time_s"] = time.perf_counter() - t0
+    return p
+
+
+@register("v3b-x")
+def plan_v3bx(occ, target, cfg):
+    """v3b with the exact-turn (cell, direction) global repair."""
+    t0 = time.perf_counter()
+    if int((target & ~occ).sum()) <= 120:
+        p = plan_v3a(occ, target, cfg)
+        p.planner = "v3b-x"
+        return p
+    p = v3_pipeline(occ, target, cfg, mc=2, lam=0.5, col_w=2.0, repair=fast_relay_repair, name="v3b-x")
     p.info["plan_time_s"] = time.perf_counter() - t0
     return p

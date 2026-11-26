@@ -353,3 +353,112 @@ Expectation before held-out: the 15% loss target is **not** expected to be met a
 No v2 held-out numbers exist or will be quoted. v2 remains a development-only
 result, and its numbers in this log come from small-sample prototypes (see the audit
 corrections in V2-13).
+
+**V2-13 Corrections from the independent v2 audit** (all accepted):
+- **C1 (critical).** Relay planners take 0.5–4 s to plan, and planning time was never
+  charged as vacuum loss (also not in v1, harmless at ~10 ms). At τ = 30 s, 3 s of
+  planning loses ≈9% of all atoms. **v2's loss and fill claims are therefore not
+  valid as physical results.** Fixed in v3: `eval/v3_bench.py` charges
+  atoms·(1 − e^(−t_plan/τ)) in round 1 (`exp_losses_plan`) and applies vacuum during
+  planning in every feedback round, for every planner.
+- **M1.** Overlapping benchmark runs (load ≈ 25 on 16 CPUs) inflated planning times. →
+  Final planning times come from a separate timing pass on an idle machine; the v2
+  held-out run was aborted (V2-12).
+- **M2.** X1 planners were compared against original-model references only. → X1
+  results are reported only in a separate, labelled section; no X1 claim is made.
+- **M3.** Number corrections:
+  - V2-4, V2-7, V2-9 and V2-10 come from an ad-hoc prototype script (2–3 seeds,
+    `random_occupancy(N, p, 7000+s)`, averaged over p = 0.5/0.55/0.6), not from
+    committed benchmark data. "Development seeds < 1000" (V2-0) was therefore not true
+    for those prototypes (7000+). These are not held-out seeds: the generator and seed
+    tuple differ from the benchmark's.
+  - V2-11 fill success for v2o-lr1r (P model) is 0.60 / 0.85 / 0.80 at
+    p = 0.5 / 0.55 / 0.6, vs Tetris 0.30 / 0.60 / 0.70. The earlier ranges omitted
+    p = 0.5.
+- **Minor fixes:**
+  - v2_report default methods;
+  - `--suite sens` removed in v3;
+  - per-worker warm-up before timing (v3_bench);
+  - v3 planners always end with a Hungarian fallback (no incomplete plans).
+
+---
+
+# Version 3 (branch `v2`, commits after `0811bdd`)
+
+Same rules: original move model, τ = 30 s, strict checker, development seeds only for
+choices, the same held-out set as v1 for the final numbers.
+
+**V3-1 Diagnosis carried over.** v2's relays save ~25% of pick-ups but execute almost
+sequentially. In the column-supply hybrid, the supply relays alone cost 342 moves /
+42 ms (prototype, 3 seeds).
+
+**V3-2 Reservoir-row parallel supply** (user's ideas 1 + 6; Tetris/PSCA balancing + HCA
+chains). Column deficits are filled only by horizontal chain transfers (≤ k atoms per
+chain) inside rows OUTSIDE the target rows. Target atoms are never moved horizontally,
+and each reservoir row's transfers form one order-preserving map, run in parallel by
+v1's line executor. Then the parallel column phase, then relay repair.
+
+Prototype (2–3 seeds, N = 46, mean over p), loss vs Tetris:
+
+| chain cap | U | P |
+|---|---|---|
+| 6 | −15.6% | −13.3% |
+| 3 (best) | −18% | −15.8% |
+
+Hungarian repair instead of relay repair destroys the gain (U 18.6 vs 15.5), and a
+second supply pass in target rows is neutral. Planning: 0.35–3 s (relay repair).
+
+**V3-3 Making it real-time (idea 5).** Steps, with planning times measured on a machine
+loaded with the v1 run (inflated):
+1. accept every relay of a Dijkstra round that is still legal on the live grid (a relay
+   changes occupancy only at its source and hole) + exact cheap hop check →
+   ~180 ms;
+2. numba supply (0.1 ms) + early-exit Dijkstra → 40–100 ms;
+3. per-hole local searches: correct but slow (holes are far from spares after the
+   column phase);
+4. **cell-level Dijkstra** (8× fewer states, turn cost charged against the incoming
+   direction: approximate) + skipping holes whose spare was taken this round →
+   **median 12.7 ms (P) / 17.5 ms (U) under load**, at +2% loss vs the exact-turn
+   version.
+
+Cascaded supply (more parallel supply, fewer repair holes) trades pick-ups for time:
++1–2% loss, so not used.
+
+**V3-4 Fair reference.** `tetris-rr3` = Tetris + the same fast cell relay repair (and
+the same repair-only plan in feedback rounds as `v3a`).
+
+**V3-5 Candidates for the dev suite:**
+- `v3` (exact-turn global repair);
+- `v3-cell` (fast);
+- `v3a` (v3-cell; repair-only when ≤ 120 holes).
+
+References: tetris, tetris-rr3, shuttle, plus every v1 reference (incl. atommovr) when
+the held-out data are merged.
+
+**V3-6 Dev suite (20 dev seeds, N = 46, `results/v3_dev_raw.csv`) and dev sweep.**
+v3-cell loss vs Tetris (before planning charge):
+
+| model | p = 0.5 | p = 0.55 | p = 0.6 |
+|---|---|---|---|
+| U | −13.6% | −14.7% | −14.4% |
+| P | −10.2% | −12.7% | −13.3% |
+
+Fill success ≤ 3 rounds: v3a (repair-only feedback plans) is best:
+- U: 0.55 / 0.70 / 0.60, vs Tetris 0.40 / 0.50 / 0.20;
+- P: 0.60 / 0.25 / 0.60, vs Tetris 0.25 / 0.40 / 0.55 (noisy at n = 20).
+
+lr1's fill success collapses (0.10–0.25) once its 300–600 ms feedback-round plans are
+charged as vacuum loss.
+
+Dev sweep (same 20 dev seeds, mean over p): chain cap {2, 3, 4} × row-distance weight
+{0, 0.5, 1.5} × column moved-atom weight {2, 10}. Chain cap 2 is best (U −15.0%,
+P −12.7%); the other knobs matter ≤ 0.3%. With exact-turn repair (`v3b-x`): U −15.7%,
+P −13.5%.
+
+**Frozen for the held-out run:**
+- `v3b` (cap 2, fast cell repair) = real-time candidate;
+- `v3b-x` (cap 2, exact-turn repair) = quality candidate.
+
+Both are reported, with planning time charged as vacuum loss.
+Fixed a fairness bug: `tetris-rr3` replayed Tetris's plan through the full validator
+to get the final grid (≈100 ms of planning); it now applies moves unchecked.
