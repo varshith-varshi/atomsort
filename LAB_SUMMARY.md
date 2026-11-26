@@ -10,11 +10,11 @@ that sequence as an AOD RF tone schedule (JSON/CSV). Everything is **simulation-
 - **It handles imperfect imaging.** A per-site Bayesian occupancy tracker stops the planner from dropping atoms onto atoms it failed to see.
 
 **Headline numbers** (simulation, 200 held-out seeds per cell, ~1060–1270 atoms, 28×28 target, default assumptions):
-- **−14.9% to −17.5% expected atom loss vs a Tetris-style parallel planner** (U move model; −10.9% to −15.2% in the P model), counting planning time as loss. Paired 95% CIs are ±0.5 points.
-- Median planning time is 5–13 ms on a *fully loaded* laptop CPU. The idle-machine measurement is pending.
-- Fill success within 3 imaging rounds is not significantly different from the best reference (point estimates −0.045 to +0.135).
-- **Imaging errors** (0.3% per site): success 7% → 53%, and collision losses −95%, with the Bayes tracker.
-- **Single-tweezer machines:** 30–50% lower loss than Hungarian or LSAP-style sequencing, with planning time 30–55 ms instead of 0.6–2 s.
+- **−14.7% to −17.2% expected atom loss vs a Tetris-style parallel planner** (U move model; −10.7% to −15.0% in the P model), counting planning time as loss. Paired 95% CIs are ±0.5 points.
+- Median planning time is 3–15 ms on a *fully loaded* laptop CPU. The idle-machine measurement is pending.
+- Fill success within 3 imaging rounds is not significantly different from the best reference (point estimates −0.07 to +0.10).
+- **Imaging errors** (0.3% per site): success 10% → 47%, and collision losses −95%, with the Bayes tracker.
+- **Single-tweezer machines:** 30–60% lower loss than Hungarian, lr1 or Tetris sequencing, with planning time 30–55 ms instead of 0.6–2 s.
 - **Arbitrary or zoned targets** (rings, checkerboards, multiple zones): supported. The Tetris and lr1 baselines are not.
 - **Continuous reloading** (repair and refill instead of re-sorting): ≈1.8× more defect-free arrays per second under the stated assumptions.
 

@@ -542,3 +542,31 @@ v4-rt vs Tetris U −14.9/−17.5/−15.9 %, P −10.9/−15.2/−14.7 %; better
 "≥15 % at equal-or-better time and success" met in U at p = 0.55/0.6 only; P fails on sort time (relays are serial).
 Scaling (dev): advantage holds in U to 7200 atoms; in P, v4-rt **loses** to Tetris above ~2500 atoms (planning time and
 serial relays). Planning times measured under heavy load; idle pass scheduled after the v1 run (`results/idle_timing_waiter.sh`).
+
+**V4-9 Independent audit (results/v4_audit.md) and fixes (commit f1dd607).** The audit reproduced every held-out headline
+number exactly. It confirmed fast checker = frozen checker (175k moves, 7.4k plans), fast scorer = v2_analyse,
+the U phase kernel bit-identical, relay repair legal (1678/1678 plans across profiles/targets) and no tuning on held-out data.
+Findings and fixes:
+- **C1 (critical):** with small AOD tone budgets in lines mode (N = 46), the frozen budget-aware executor applies the
+  budget in the transposed frame for column phases, so `plan` raised (check=True) or returned an illegal plan
+  (check=False). Built-in profiles were not affected. Fix: every lines-mode plan is re-checked, and an illegal one is
+  replaced by the compiled relay planner. Regression tests use N = 46 with 5 budgets × 2 models.
+- **M1:** clearance ≥ 0.70 together with s_transport = 1 → ZeroDivisionError (raw cfg passed to the v3 repair) → `cost_cfg`.
+- **M2:** Darmstadt profile. 3.65 µm is probably the nearest-neighbour distance of two interleaved lattices
+  (5.16/√2), and a per-axis tone cap of 50 allows 2500 tweezers where the paper says ≤ 50. Both are now documented as
+  approximations in the profile. Deterministic `plan()` also runs every candidate whose dev-calibrated prior gain is
+  > 5 % and keeps the lowest-loss legal one (still deterministic).
+- **M3:** out-of-grid target specs were silently clipped → now an `InputError`.
+- **M4:** the RF validator accepted negative or edited windows, off-lattice tones, too-fast sweeps and negative ramps →
+  all checked now, against the profile window. Profiles with a non-positive RF window are rejected (assumed centre moved to 150 MHz).
+- **M5:** rt_core.py was edited during the first held-out run (whitespace-level per the numba cache, but unprovable) →
+  re-run from the clean commit f1dd607; the numbers in RESULTS.md are from that re-run.
+- **M6:** `plan()` reported planner time only, while the frozen re-check added 60–80 ms. The default check is now the
+  compiled checker, and `stats` gains `check_time_ms`, `call_time_ms` and `expected_losses_incl_call`.
+- **Minor:** the Bayes predict step now applies the same "both lost" collision rule as the simulator; the fast checker
+  no longer truncates a fractional tone separation; `anytime.reset_cost_model()` added (estimates are process-global);
+  the rt_rb profile's a_max was re-derived from Barredo's ~10 nm/µs (6400 → 80 m/s²); pitch sources now honestly say ASSUMPTION.
+- **Not fixed (documented):** min-of-3 timing is optimistic (median also reported); closed-loop seeds differ per round
+  cap, so success vs k is noisy at n = 30.
+
+**V4-10 Clean re-run (commit f1dd607).** Held-out losses are identical to V4-8. With the planning charge (load-dependent): v4-rt vs Tetris U −14.7/−17.2/−15.6 %, P −10.7/−15.0/−14.4 %, still better than v3b in all six cells. The profile and closed-loop experiments were re-run after the rt_rb a_max and Bayes-rule fixes. RESULTS.md carries these numbers.

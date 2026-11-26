@@ -1,6 +1,6 @@
 # atomsort v4 API reference
 
-Generated from docstrings (`python docs_gen` snippet in DECISION_LOG V4). Public entry points first.
+Generated from the docstrings. Public entry points come first.
 
 
 ## `atomsort.v4.api`
@@ -154,12 +154,15 @@ Inverse map: frequencies -> lattice moves (rounding to the nearest site).
 
 Instantaneous (row_freqs, col_freqs, amplitude) of a segment at absolute time t_us.
 
-### `validate_schedule(sched, occ, cfg, target=None)`
+### `validate_schedule(sched, occ, cfg, target=None, rf=None)`
 
 Returns dict(ok, problems, legal, filled).  Checks:
-frequency window, tone separation (in MHz) at start/end of every move,
-non-overlapping monotone timing, and legality of the re-derived moves
-under the frozen strict checker.
+frequency window (taken from the PROFILE's ``rf`` dict when given, not from
+the schedule itself), every tone on a lattice site (|residual| < 0.05 site),
+tone separation (in MHz) at start/end of every move, ramp times equal to the
+profile's, transport time >= the bang-bang minimum for a_max,
+non-overlapping monotone timing, and legality of the re-derived moves under
+the frozen strict checker.
 
 ### `write_csv(sched, path)`
 
@@ -282,6 +285,11 @@ v4 anytime planner (DECISION_LOG V4-3).
 
 priors: {candidate: relative gain} (e.g. from calibrate.calibrate_priors
 for the machine's profile); default = the spec-model dev priors _GAIN.
+
+### `reset_cost_model()`
+
+The run-time estimates are a process-global EWMA (choices therefore depend
+on the process history and machine load -- audit); reset to the priors.
 
 
 ## `atomsort.v4.rt_core`

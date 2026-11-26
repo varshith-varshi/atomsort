@@ -3,7 +3,8 @@ v4 idle-machine timing pass (run ALONE; single process):
 
     python -m atomsort.v4.timing [--seeds 20]
 
-Per planner: warm-up, then per instance the MIN of 3 wall-clock runs.
+Per planner: warm-up, then per instance 3 wall-clock runs; plan_ms = MEDIAN of
+the 3 (headline), plan_ms_min3 = their minimum (optimistic).
 Acceptance set: first --seeds held-out seeds, N=46, p in {.5,.55,.6}, U and P.
 Scaling: N = 20 ... 120 (p = 0.5; ~200 ... 7200 atoms).
 Also records the machine load average at start/end, so a contaminated run is visible.
@@ -33,13 +34,15 @@ def instance(N, p, seed, ratio=0.6):
     return random_occupancy(N, p, rng), centered_square(N, side_for_ratio(N, ratio))
 
 
-def tmin(fn, occ, tgt, cfg, reps=3):
-    best = 1e9
+def tmin(fn, occ, tgt, cfg, reps=3, both=False):
+    """min (and median) of ``reps`` wall-clock runs.  The min is optimistic for a
+    real-time claim (audit); the median is recorded too and reported first."""
+    ts = []
     for _ in range(reps):
         t0 = time.perf_counter()
         fn(occ, tgt, cfg)
-        best = min(best, time.perf_counter() - t0)
-    return best
+        ts.append(time.perf_counter() - t0)
+    return (min(ts), float(np.median(ts))) if both else min(ts)
 
 
 def main(argv=None):
@@ -57,8 +60,9 @@ def main(argv=None):
             for p in (0.5, 0.55, 0.6):
                 for s in range(a.seeds):
                     occ, tgt = instance(46, p, HELDOUT_OFFSET + s)
+                    mn, md = tmin(fn, occ, tgt, cfg, both=True)
                     rows.append(dict(suite="acceptance", model=model, N=46, p=p, seed=HELDOUT_OFFSET + s,
-                                     planner=name, atoms=int(occ.sum()), plan_ms=1e3 * tmin(fn, occ, tgt, cfg)))
+                                     planner=name, atoms=int(occ.sum()), plan_ms=1e3 * md, plan_ms_min3=1e3 * mn))
             for p in (0.5, 0.55, 0.6, None):
                 v = np.array([r["plan_ms"] for r in rows if r["planner"] == name and r["model"] == model
                               and r["suite"] == "acceptance" and (p is None or r["p"] == p)])

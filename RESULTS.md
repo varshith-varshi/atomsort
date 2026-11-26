@@ -12,8 +12,9 @@ V2-*, V3-* and V4-*.
 | item | status |
 |---|---|
 | v3 held-out (v3b, v3b-x, Tetris refs) | done: `results/v3_large_heldout_*`, `v3_acceptance_prelim.md` |
-| v4 held-out (v4-rt, v4-any10, v3b, lr1, tetris, tetris-rr3) | done: `results/v4_large_heldout_*`, `v4_acceptance_v4_large_heldout_{charged,plain}.md` |
+| v4 held-out (v4-rt, v4-any10, v3b, lr1, tetris, tetris-rr3) | done, re-run at commit f1dd607: `results/v4_large_heldout_*`, `v4_acceptance_v4_large_heldout_{charged,plain}.md` |
 | v1 held-out reference run (endres, hungarian, shuttle, parhungarian, atommovr …) | **still running** (`results/final_runs.log`); merge with `python -m atomsort.v4.report --raw results/v4_large_heldout_raw.csv --extra results/large_heldout_raw.csv` |
+| independent audit | done: `results/v4_audit.md`; fixes in DECISION_LOG V4-9 |
 | idle-machine planning time (v3 + v4) | **scheduled**: `results/idle_timing_waiter.sh` runs `eval/v3_timing` and `v4/timing` alone once the v1 run ends → `results/v4_timing_summary.txt` |
 
 All planning times below were measured while a 14-process benchmark ran on the same 16-thread laptop
@@ -25,15 +26,18 @@ The primary metric is the **planning-charged expected loss**, defined as
 exp_losses + atoms·(1 − e^(−t_plan/τ)), with τ = 30 s.
 Each cell gives the relative difference vs the best reference (Tetris) on identical instances, with a paired bootstrap 95% CI.
 
+Numbers are from the re-run at the clean commit f1dd607 (audit M5). Losses are bit-identical to the first run; only
+the load-dependent planning times, and therefore the charge, moved by ≤ 0.4 points.
+
 | planner | model | p = 0.5 | p = 0.55 | p = 0.6 |
 |---|---|---|---|---|
-| **v4-rt** | U | −14.9% [−15.3, −14.4] | **−17.5%** [−17.9, −17.0] | **−15.9%** [−16.4, −15.3] |
-| **v4-rt** | P | −10.9% [−11.4, −10.5] | **−15.2%** [−15.7, −14.7] | −14.7% [−15.2, −14.1] |
-| v4-any10 | U | −14.6% | −17.1% | −15.5% |
-| v4-any10 | P | −10.6% | −15.0% | −14.5% |
-| v3b (v3 real-time) | U | −12.4% | −15.7% | −15.2% |
-| v3b | P | −8.4% | −13.4% | −14.0% |
-| v3b-x (v3 quality, from v3 run) | U | −0.6% | −8.7% | −12.3% |
+| **v4-rt** | U | −14.7% [−15.1, −14.2] | **−17.2%** [−17.7, −16.7] | **−15.6%** [−16.1, −15.1] |
+| **v4-rt** | P | −10.7% [−11.2, −10.2] | −15.0% [−15.5, −14.4] | −14.4% [−15.0, −13.8] |
+| v4-any10 | U | −14.5% | −16.9% | −15.4% |
+| v4-any10 | P | −10.3% | −14.7% | −14.2% |
+| v3b (v3 real-time) | U | −12.4% | −15.7% | −15.1% |
+| v3b | P | −8.2% | −13.3% | −13.9% |
+| v3b-x (v3 quality, from the v3 run) | U | −0.6% | −8.7% | −12.3% |
 | v3b-x | P | +4.7% | −4.2% | −9.8% |
 
 Without the planning charge (v1 definition), v4-rt reaches U −15.3 / −17.5 / −15.5% and P −12.1 / −15.7 / −14.3%. This is
@@ -43,14 +47,14 @@ better than v3b in all six cells. The v3b numbers are reproduced exactly from th
 
 *Figure: mean sort time vs planning-charged loss per planner and fill level (`python -m atomsort.v4.plots`).*
 
-**Other metrics for v4-rt on held-out data:**
-- **Fill success within 3 rounds:** U 0.605 / 0.640 / 0.580, against 0.485 / 0.505 / 0.590 for the best repair reference tetris-rr3. P: 0.510 / 0.625 / 0.590 against 0.515 / 0.565 / 0.635. No difference is significant after Holm correction; the smallest is U p = 0.55, +0.135, Holm p = 0.052.
-- **Median planning time under load:** U 13.4 / 8.3 / 5.5 ms; P 9.4 / 5.0 / 2.3 ms. For comparison, v3b took U 21.0 / 13.6 / 7.4 ms.
-- **Sort time:** U 78.5 / 57.2 / 38.7 ms against Tetris 71.8 / 58.5 / 46.9 ms. In the P model it is **longer**, 43.8 / 24.5 / 9.5 ms against 10.0 / 8.9 / 7.8 ms, because relays execute serially.
+**Other metrics for v4-rt on held-out data (re-run):**
+- **Fill success within 3 rounds:** U 0.580 / 0.620 / 0.580 against tetris-rr3 0.480 / 0.530 / 0.590. P 0.535 / 0.605 / 0.590 against 0.520 / 0.545 / 0.660. None of the differences is significant after Holm correction.
+- **Median planning time under load:** U 15.0 / 10.1 / 6.9 ms against v3b 21.7 / 14.3 / 7.9 ms. P 10.8 / 6.4 / 3.1 ms against v3b 16.4 / 9.9 / 3.6 ms.
+- **Sort time:** U 78.5 / 57.2 / 38.7 ms against Tetris 71.8 / 58.5 / 46.9 ms. In the P model it is **longer**: 43.8 / 24.5 / 9.5 ms against 10.0 / 8.9 / 7.8 ms, because relays execute one after another.
 
 **Definition-of-done check (strict: ≥ 15% lower loss at equal-or-better sort time, fill success not worse):**
 - **Met** in the U model at p = 0.55 and 0.6.
-- **Missed by 0.1 points** at U p = 0.5.
+- **Missed by 0.3 points** at U p = 0.5 (−14.7%).
 - **Not met in the P model.** The loss gain is there, but sort time is longer than Tetris's.
 - The criterion "beats atommovr on every metric" is **not yet checkable** for v4, because that needs the v1 merge.
 
@@ -72,11 +76,14 @@ So the value-of-computation rule is the default.
 
 | profile | v4-rt | best anytime | lr1 | Tetris | Hungarian |
 |---|---|---|---|---|---|
-| spec_default (τ 30 s) | **15.42** | 15.48 | 17.28 | 18.04 | 32.09 |
-| cryo_pasqal_2026 (1 tweezer, τ 2000 s) | **7.47** | 7.47 | 10.82 | 11.10 | 15.91 |
-| darmstadt_mla_2026 (P, 50 tones, τ 10 s) | 17.29 | **13.58** (50 ms; picks budget-split lr1) | 25.66 | 26.26 | 128.6 |
-| rt_rb_single_tweezer (Barredo-like) | **69.92** | 70.14 | 137.2 | 138.5 | 156.1 |
-| rt_schymik_2020 | **18.31** | 18.41 | 51.31 | 46.41 | 46.91 |
+| spec_default (τ 30 s) | **15.52** | 15.56 | 17.32 | 18.05 | 32.64 |
+| cryo_pasqal_2026 (1 tweezer, τ 2000 s) | **7.47** | 7.47 | 10.84 | 11.11 | 15.92 |
+| darmstadt_mla_2026 (P, ≤ 50 tones per axis, τ 10 s) | 17.43 | **13.92** (50 ms; picks budget-split lr1) | 27.12 | 28.65 | 128.6 |
+| rt_rb_single_tweezer (Barredo-like, 10 nm/µs) | **144.2** | 144.4 | 234.5 | 227.6 | 246.7 |
+| rt_schymik_2020 | **18.31** | 18.41 | 45.00 | 42.91 | 44.86 |
+
+Since audit M2, the deterministic `plan()` on the Darmstadt profile also runs the calibrated lr1-split candidate and
+keeps the better plan.
 
 **Arbitrary and zoned targets** (`results/v4_targets.csv`, 10 dev seeds). v4-rt filled every instance:
 two-zone layout, ring, checkerboard, 20×40 rectangle and 28×28 square.
@@ -100,11 +107,11 @@ Planning time grows roughly as atoms^1.8, and serial relays dominate. The ≥15%
 
 | read error | v4-rt naive | v4-rt + Bayes tracker | collisions at k = 8, naive → Bayes | tetris-rr3 naive → Bayes |
 |---|---|---|---|---|
-| 0.1% | 0.70 (k = 8) | 0.73 (k = 12) | 7.5 → 0.4 atoms | 0.73 → 0.70 |
-| 0.3% | 0.07 | **0.53** (k = 12) | 25.8 → 1.3 | 0.10 → 0.50 |
-| 1% | 0.00 | **0.20** (k = 6) | 74.2 → 3.6 | 0.00 → 0.23 |
+| 0.1% | 0.60 (k = 8) | 0.73 (k = 12) | 8.1 → 0.4 atoms | 0.67 → 0.77 |
+| 0.3% | 0.10 | **0.47** (k = 12) | 26.7 → 1.3 | 0.10 → 0.50 |
+| 1% | 0.00 | **0.20** (k = 6) | 74.1 → 3.6 | 0.00 → 0.20 |
 
-The false-declared-success rate is ≤ 0.03 in every cell. At 0.1% the tracker makes no measurable difference
+(Re-run after the audit fixed the Bayes collision rule.) False declarations of success are ≤ 0.03 per cell. At 0.1% the tracker makes no measurable difference
 (within noise). At ≥ 0.3% it is the difference between a loop that works and one that doesn't, whatever the planner.
 The best round cap is high (8–12) because repair rounds are cheap (~25–40 ms).
 

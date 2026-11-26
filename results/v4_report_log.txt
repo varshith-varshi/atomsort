@@ -1,0 +1,4 @@
+wrote results/v4_acceptance_v4_large_heldout_charged.md
+wrote results/v4_acceptance_v4_large_heldout_plain.md
+wrote /home/white-devil/p1/atomsort/v4/../../results/figures/v4_pareto_heldout.png
+CHAIN_DONE
