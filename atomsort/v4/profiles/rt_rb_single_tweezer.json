@@ -4,7 +4,7 @@
  "params": {
   "spacing_um": {
    "value": 5.0,
-   "source": "Barredo 2016: moves between rows need spacing >= 5 um"
+   "source": "ASSUMPTION 5 um (Barredo 2016 states moves between rows need spacing >= 5 um; the actual pitch is not recorded in our notes)"
   },
   "t_pick_us": {
    "value": 300,
@@ -15,8 +15,8 @@
    "source": "Barredo 2016: ramp ~0.3 ms"
   },
   "a_max_m_s2": {
-   "value": 6400,
-   "source": "ASSUMPTION (Barredo 2016 quotes ~10 nm/us transport speed; we keep the bang-bang model with the spec a_max)"
+   "value": 80,
+   "source": "derived: Barredo 2016 transport ~10 nm/us -> one 5 um move ~500 us; bang-bang 2*sqrt(5 um/a) = 500 us gives a = 80 m/s^2"
   },
   "s_handoff": {
    "value": 0.99649,
@@ -67,8 +67,8 @@
    "source": "ASSUMPTION (AOD-specific; must be calibrated on the machine)"
   },
   "f_center_MHz": {
-   "value": 75.0,
-   "source": "ASSUMPTION (typical TeO2 AOD centre; machine-specific)"
+   "value": 150.0,
+   "source": "ASSUMPTION (machine-specific; with 200 MHz bandwidth the window is 50-250 MHz)"
   },
   "f_bandwidth_MHz": {
    "value": 200.0,

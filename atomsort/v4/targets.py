@@ -41,6 +41,12 @@ def from_ascii(s):
     return np.array([[ch in "#X1" for ch in r.ljust(w)] for r in rows], bool)
 
 
+def _fit(n, m, r0, c0, h, w, spec):
+    if h <= 0 or w <= 0 or r0 < 0 or c0 < 0 or r0 + h > n or c0 + w > m:
+        raise ValueError(f"target spec {spec!r}: rectangle (r0={r0}, c0={c0}, h={h}, w={w}) does not fit "
+                         f"in the {n}x{m} grid")
+
+
 def parse_target(spec, shape):
     """CLI/API helper.  spec: 'center:H' | 'center:HxW' | 'rect:r0,c0,h,w' |
     'zones:r0,c0,h,w;r0,c0,h,w' | 'ring:OUTER,INNER' | 'checker:HxW' | path to .npy/.txt"""
@@ -49,19 +55,26 @@ def parse_target(spec, shape):
         return spec.astype(bool)
     kind, _, arg = str(spec).partition(":")
     try:
-        if kind == "center":
+        if kind in ("center", "checker"):
             h, _, w = arg.partition("x")
-            return centered_rect(n, m, int(h), int(w or h))
+            h, w = int(h), int(w or h)
+            _fit(n, m, (n - h) // 2, (m - w) // 2, h, w, spec)
+            return centered_rect(n, m, h, w) if kind == "center" else checkerboard(n, m, h, w)
         if kind == "rect":
-            return rect(n, m, *map(int, arg.split(",")))
+            r0, c0, h, w = map(int, arg.split(","))
+            _fit(n, m, r0, c0, h, w, spec)
+            return rect(n, m, r0, c0, h, w)
         if kind == "zones":
-            return zones(n, m, [tuple(map(int, z.split(","))) for z in arg.split(";")])
+            zs = [tuple(map(int, z.split(","))) for z in arg.split(";")]
+            for z in zs:
+                _fit(n, m, *z, spec)
+            return zones(n, m, zs)
         if kind == "ring":
             o, i = map(int, arg.split(","))
+            if not (0 <= i < o):
+                raise ValueError(f"target spec {spec!r}: need 0 <= inner < outer")
+            _fit(n, m, (n - o) // 2, (m - o) // 2, o, o, spec)
             return ring(n, m, o, i)
-        if kind == "checker":
-            h, _, w = arg.partition("x")
-            return checkerboard(n, m, int(h), int(w or h))
     except (ValueError, TypeError) as e:
         raise ValueError(f"bad target spec {spec!r}: {e}") from None
     import os

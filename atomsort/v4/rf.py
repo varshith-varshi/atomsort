@@ -95,27 +95,50 @@ def schedule_to_moves(sched):
     return out
 
 
-def validate_schedule(sched, occ, cfg, target=None):
+def validate_schedule(sched, occ, cfg, target=None, rf=None):
     """Returns dict(ok, problems, legal, filled).  Checks:
-    frequency window, tone separation (in MHz) at start/end of every move,
-    non-overlapping monotone timing, and legality of the re-derived moves
-    under the frozen strict checker."""
+    frequency window (taken from the PROFILE's ``rf`` dict when given, not from
+    the schedule itself), every tone on a lattice site (|residual| < 0.05 site),
+    tone separation (in MHz) at start/end of every move, ramp times equal to the
+    profile's, transport time >= the bang-bang minimum for a_max,
+    non-overlapping monotone timing, and legality of the re-derived moves under
+    the frozen strict checker."""
     probs = []
+    lo, hi = (rf["f_min_MHz"], rf["f_max_MHz"]) if rf else (sched["f_min_MHz"], sched["f_max_MHz"])
+    if lo <= 0:
+        probs.append(f"frequency window starts at {lo} MHz (must be > 0)")
+    if rf and (abs(sched["um_per_MHz"] - rf["um_per_MHz"]) > 1e-9 or abs(sched["f_center_MHz"] - rf["f_center_MHz"]) > 1e-9):
+        probs.append("schedule calibration (um_per_MHz / f_center) differs from the profile")
+    if abs(sched["pitch_um"] - cfg.spacing * 1e6) > 1e-9:
+        probs.append("schedule pitch differs from the profile")
+    upm, fc, pitch = sched["um_per_MHz"], sched["f_center_MHz"], sched["pitch_um"]
+    rc, cc = sched["site_center"]
     sep_MHz = cfg.min_tone_sep_sites * sched["pitch_um"] / sched["um_per_MHz"] - 1e-9
     t_prev = -1e-9
     for seg in sched["moves"]:
         for key in ("row_tones", "col_tones"):
             fs = [a["f_start_MHz"] for a in seg[key]]
             fe = [a["f_end_MHz"] for a in seg[key]]
+            sc = rc if key == "row_tones" else cc
             for f in fs + fe:
-                if not (sched["f_min_MHz"] <= f <= sched["f_max_MHz"]):
-                    probs.append(f"move {seg['k']}: {key} frequency {f:.4f} MHz outside "
-                                 f"[{sched['f_min_MHz']}, {sched['f_max_MHz']}]")
+                if not (lo <= f <= hi):
+                    probs.append(f"move {seg['k']}: {key} frequency {f:.4f} MHz outside [{lo}, {hi}]")
+                    break
+                x = (f - fc) * upm / pitch + sc
+                if abs(x - round(x)) > 0.05:
+                    probs.append(f"move {seg['k']}: {key} frequency {f:.4f} MHz is {x - round(x):+.2f} site off the lattice")
                     break
             for arr in (fs, fe):
                 if any(b - a < sep_MHz for a, b in zip(arr, arr[1:])):
                     probs.append(f"move {seg['k']}: {key} tones closer than {sep_MHz:.4f} MHz or out of order")
                     break
+        if abs(seg["t_pick_us"] - cfg.t_pick * 1e6) > 1e-6 or abs(seg["t_drop_us"] - cfg.t_drop * 1e6) > 1e-6:
+            probs.append(f"move {seg['k']}: ramp times differ from the profile")
+        dmax = max([abs(a["f_end_MHz"] - a["f_start_MHz"]) * upm / pitch for a in seg["row_tones"]] or [0])
+        dmaxc = max([abs(a["f_end_MHz"] - a["f_start_MHz"]) * upm / pitch for a in seg["col_tones"]] or [0])
+        tmin = 2 * math.sqrt(math.hypot(dmax, dmaxc) * cfg.spacing / cfg.a_max) * 1e6
+        if seg["t_move_us"] < tmin * (1 - 1e-6) - 1e-6:
+            probs.append(f"move {seg['k']}: t_move {seg['t_move_us']:.3f} us < bang-bang minimum {tmin:.3f} us (a_max)")
         if seg["t0_us"] < t_prev - 1e-3:
             probs.append(f"move {seg['k']}: starts before the previous move ends")
         t_prev = seg["t0_us"] + seg["t_pick_us"] + seg["t_move_us"] + seg["t_drop_us"]

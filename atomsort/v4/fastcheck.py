@@ -155,7 +155,7 @@ def _validate_nb(occ, rb, roff, cb, coff, drb, dcb, uniform, sep, max_r, max_c, 
 
 
 def _cfg_args(cfg):
-    return (bool(cfg.uniform_displacement), int(cfg.min_tone_sep_sites),
+    return (bool(cfg.uniform_displacement), float(cfg.min_tone_sep_sites),   # audit: no int truncation
             -1 if cfg.max_row_tones is None else int(cfg.max_row_tones),
             -1 if cfg.max_col_tones is None else int(cfg.max_col_tones),
             float(cfg.clearance_sites), bool(cfg.empty_tweezer_clearance))

@@ -67,8 +67,8 @@
    "source": "ASSUMPTION (AOD-specific; must be calibrated on the machine)"
   },
   "f_center_MHz": {
-   "value": 75.0,
-   "source": "ASSUMPTION (typical TeO2 AOD centre; machine-specific)"
+   "value": 150.0,
+   "source": "ASSUMPTION (machine-specific; with 200 MHz bandwidth the window is 50-250 MHz)"
   },
   "f_bandwidth_MHz": {
    "value": 200.0,

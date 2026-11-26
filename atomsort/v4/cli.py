@@ -90,7 +90,7 @@ def main(argv=None):
             from .rf import validate_schedule
             with open(a.schedule) as f:
                 sched = json.load(f)
-            v = validate_schedule(sched, np.asarray(grid, bool), prof.cfg, tgt)
+            v = validate_schedule(sched, np.asarray(grid, bool), prof.cfg, tgt, rf=prof.rf)
             print(json.dumps(v, indent=1))
             return 0 if v["ok"] else 1
         if a.cmd == "simulate":

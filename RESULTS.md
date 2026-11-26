@@ -39,6 +39,10 @@ Each cell gives the relative difference vs the best reference (Tetris) on identi
 Without the planning charge (v1 definition), v4-rt reaches U −15.3 / −17.5 / −15.5% and P −12.1 / −15.7 / −14.3%. This is
 better than v3b in all six cells. The v3b numbers are reproduced exactly from the v3 run, which serves as a harness check.
 
+![v4 held-out Pareto](results/figures/v4_pareto_heldout.png)
+
+*Figure: mean sort time vs planning-charged loss per planner and fill level (`python -m atomsort.v4.plots`).*
+
 **Other metrics for v4-rt on held-out data:**
 - **Fill success within 3 rounds:** U 0.605 / 0.640 / 0.580, against 0.485 / 0.505 / 0.590 for the best repair reference tetris-rr3. P: 0.510 / 0.625 / 0.590 against 0.515 / 0.565 / 0.635. No difference is significant after Holm correction; the smallest is U p = 0.55, +0.135, Holm p = 0.052.
 - **Median planning time under load:** U 13.4 / 8.3 / 5.5 ms; P 9.4 / 5.0 / 2.3 ms. For comparison, v3b took U 21.0 / 13.6 / 7.4 ms.
@@ -91,16 +95,18 @@ two-zone layout, ring, checkerboard, 20×40 rectangle and 28×28 square.
 v4 keeps its advantage in the U model up to 7200 atoms. **In the P model it loses to Tetris above ~2500 atoms.**
 Planning time grows roughly as atoms^1.8, and serial relays dominate. The ≥15% claim therefore holds only at ~1000–1300 atoms.
 
-**Closed loop with imaging errors** (`results/v4_closedloop_dev_summary.txt`, 30 dev seeds, true success):
+**Closed loop with imaging errors** (`python -m atomsort.v4.experiments closedloop` → `results/v4_closedloop.csv`;
+30 dev seeds, N = 46, p = 0.55; true success, best round cap by rate; ± ≈ 0.17 at 95% for 30 runs):
 
-| read error | naive loop (best k) | Bayes tracker (best k) | collisions naive → Bayes (k = 8) |
-|---|---|---|---|
-| 0.1% | 0.63 (k = 8) | 0.73 (k = 12) | 7.7 → 0.4 atoms |
-| 0.3% | 0.10 | 0.50 (k = 12) | 26.5 → 1.3 |
-| 1% | 0.00 | 0.20 (k = 6) | 74.7 → 3.6 |
+| read error | v4-rt naive | v4-rt + Bayes tracker | collisions at k = 8, naive → Bayes | tetris-rr3 naive → Bayes |
+|---|---|---|---|---|
+| 0.1% | 0.70 (k = 8) | 0.73 (k = 12) | 7.5 → 0.4 atoms | 0.73 → 0.70 |
+| 0.3% | 0.07 | **0.53** (k = 12) | 25.8 → 1.3 | 0.10 → 0.50 |
+| 1% | 0.00 | **0.20** (k = 6) | 74.2 → 3.6 | 0.00 → 0.23 |
 
-The false-declared-success rate is ≤ 0.03 everywhere. The optimal round cap is the largest one tested, 8–12, because a
-repair round costs ~25–40 ms, so the rate objective P(success)/(t_load + E[cycle]) keeps improving.
+The false-declared-success rate is ≤ 0.03 in every cell. At 0.1% the tracker makes no measurable difference
+(within noise). At ≥ 0.3% it is the difference between a loop that works and one that doesn't, whatever the planner.
+The best round cap is high (8–12) because repair rounds are cheap (~25–40 ms).
 
 **Continuous reloading** (`results/v4_reload.csv`, 10 seeds × 8 cycles; assumptions: 2% of target atoms lost per
 experiment, 100 ms reservoir reload, 200 ms fresh MOT load). Success 0.55 vs 0.50, mean cycle 0.28 s vs 0.45 s.

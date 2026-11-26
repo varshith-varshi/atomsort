@@ -4,7 +4,7 @@
  "params": {
   "spacing_um": {
    "value": 3.65,
-   "source": "2608.12021 Sec. II.1: '3.65(3) um spacing' (combined interleaved array)"
+   "source": "2608.12021 Sec. II.1: '3.65(3) um spacing' of the combined interleaved array. NOTE: 3.65 = 5.16/sqrt(2) (MLA pitch 5.16(3) um), so this is most likely the nearest-neighbour distance of two interleaved square lattices; our square-grid model is an APPROXIMATION of that geometry"
   },
   "t_pick_us": {
    "value": 175,
@@ -44,11 +44,11 @@
   },
   "max_row_tones": {
    "value": 50,
-   "source": "2608.12021 abstract: 'up to 50 parallelized transport tweezers' (per-axis tone count not stated)"
+   "source": "2608.12021 abstract: 'up to 50 parallelized transport tweezers' (Sec. III.2: up to 38). NOTE: our model limits tones PER AXIS (50x50 = up to 2500 tweezers); a total-tweezer cap is not expressible -> APPROXIMATION, optimistic"
   },
   "max_col_tones": {
    "value": 50,
-   "source": "same as max_row_tones"
+   "source": "2608.12021 abstract: 'up to 50 parallelized transport tweezers' (Sec. III.2: up to 38). NOTE: our model limits tones PER AXIS (50x50 = up to 2500 tweezers); a total-tweezer cap is not expressible -> APPROXIMATION, optimistic"
   },
   "img_false_pos": {
    "value": 0.001,
@@ -67,8 +67,8 @@
    "source": "ASSUMPTION (AOD-specific; must be calibrated on the machine)"
   },
   "f_center_MHz": {
-   "value": 75.0,
-   "source": "ASSUMPTION (typical TeO2 AOD centre; machine-specific)"
+   "value": 150.0,
+   "source": "ASSUMPTION (machine-specific; with 200 MHz bandwidth the window is 50-250 MHz)"
   },
   "f_bandwidth_MHz": {
    "value": 200.0,

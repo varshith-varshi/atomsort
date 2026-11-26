@@ -20,7 +20,7 @@
   },
   "s_handoff": {
    "value": 0.99524,
-   "source": "2604.07205: p_move = (99.05 +/- 0.05)% per moved atom; split evenly over pick-up and drop (sqrt), our modelling choice"
+   "source": "2604.07205: p_move = (99.05 +/- 0.05)% per moved atom; split evenly over pick-up and drop (sqrt), our modelling choice. NOTE: p_move excludes the (99.75%) survival of a waiting atom, which our vacuum term models separately; p_t = 98.70% includes it"
   },
   "s_transport_per_site": {
    "value": 1.0,
@@ -67,8 +67,8 @@
    "source": "ASSUMPTION (AOD-specific; must be calibrated on the machine)"
   },
   "f_center_MHz": {
-   "value": 75.0,
-   "source": "ASSUMPTION (typical TeO2 AOD centre; machine-specific)"
+   "value": 150.0,
+   "source": "ASSUMPTION (machine-specific; with 200 MHz bandwidth the window is 50-250 MHz)"
   },
   "f_bandwidth_MHz": {
    "value": 200.0,

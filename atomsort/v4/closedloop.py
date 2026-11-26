@@ -218,7 +218,7 @@ class BeliefTracker:
             Re = (R[:, None] + dR[:, None]) * np.ones_like(C)[None, :]
             Ce = np.ones_like(R)[:, None] * (C[None, :] + dC[None, :])
             old = b[Re, Ce]
-            b[Re, Ce] = 1 - (1 - old) * (1 - v)
+            b[Re, Ce] = old * (1 - v) + v * (1 - old)        # both present -> both lost (same rule as execute_true)
             t = cfg.t_pick + cfg.t_drop + 2 * math.sqrt(mv.dist_sites * cfg.spacing / cfg.a_max)
             b *= math.exp(-t / cfg.tau_vacuum)
         self.b = b

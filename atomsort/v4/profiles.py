@@ -122,6 +122,8 @@ def profile_from_dict(d: dict) -> Profile:
                    p_loss_image=extra.get("img_loss", 0.0))
     fc = extra.get("f_center_MHz", 75.0)
     bw = extra.get("f_bandwidth_MHz", 50.0)
+    if fc - bw / 2 <= 0:
+        raise ProfileError(f"RF window f_center - bandwidth/2 = {fc - bw / 2} MHz must be > 0 (audit M4)")
     rf = dict(um_per_MHz=extra.get("um_per_MHz", 3.0), f_center_MHz=fc, f_min_MHz=fc - bw / 2, f_max_MHz=fc + bw / 2)
     return Profile(d.get("name", "custom"), d.get("description", ""), cfg, imaging, rf, sources)
 

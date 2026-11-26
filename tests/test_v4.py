@@ -281,3 +281,68 @@ def test_stress_5000_atoms_and_worst_cases():
     p = rt_core.plan_rt(occ, tgt, CFG_U)
     v = validate_plan(occ, p.moves, CFG_U, tgt)
     assert v["legal"] and v["filled"]
+
+
+# ---------------------------------------------------------------- audit regressions (results/v4_audit.md)
+@pytest.mark.parametrize("budget", [(3, None), (2, 3), (1, 4), (None, 3), (4, 4)])
+@pytest.mark.parametrize("U", [True, False])
+def test_audit_C1_tone_budgets_lines_mode(budget, U):
+    cfg = V2Config(uniform_displacement=U, max_row_tones=budget[0], max_col_tones=budget[1])
+    occ, tgt = inst(46, 0.55, 3)                          # > 120 holes: lines mode
+    p = rt_core.plan_rt(occ, tgt, cfg)
+    v = validate_plan(occ, p.moves, cfg, tgt)
+    assert v["legal"] and v["filled"], (budget, p.info.get("mode"), v["reason"])
+
+
+@pytest.mark.parametrize("prof", ["cryo_pasqal_2026", "darmstadt_mla_2026", "rt_schymik_2020"])
+def test_audit_M1_high_clearance_unit_transport(prof):
+    cfg = load_profile(prof).cfg.replace(clearance_sites=0.8)
+    occ, tgt = inst(20, 0.55, 1)
+    p = rt_core.plan_rt(occ, tgt, cfg)
+    v = validate_plan(occ, p.moves, cfg, tgt)
+    assert v["legal"] and v["filled"]
+
+
+def test_audit_M3_target_specs_must_fit():
+    occ, _ = inst(20, 0.6, 1)
+    for bad in ("center:30", "rect:18,18,5,5", "zones:0,0,3,3;19,19,3,3", "ring:30,4", "checker:0x5"):
+        with pytest.raises(InputError):
+            plan(occ, bad)
+
+
+def test_audit_M4_rf_validator_new_checks():
+    occ, tgt = inst(46, 0.55, 2)
+    r = plan(occ, tgt)
+    cfg, rfd = r.profile.cfg, r.profile.rf
+    good = r.schedule()
+    assert rf.validate_schedule(good, occ, cfg, tgt, rf=rfd)["ok"]
+    k = next(i for i, s in enumerate(good["moves"]) if any(a["f_end_MHz"] != a["f_start_MHz"] for a in s["row_tones"] + s["col_tones"]))
+    for mut in ("offlattice", "fast", "ramp", "window"):
+        s = r.schedule()
+        seg = s["moves"][k]
+        if mut == "offlattice":
+            seg["row_tones"][0]["f_start_MHz"] += 0.4 * s["pitch_um"] / s["um_per_MHz"]
+        elif mut == "fast":
+            seg["t_move_us"] = 0.01
+        elif mut == "ramp":
+            seg["t_pick_us"] = -1.0
+        else:
+            s["f_min_MHz"], s["f_max_MHz"] = -1e6, 1e6
+            seg["row_tones"][0]["f_end_MHz"] = rfd["f_max_MHz"] + 50
+        assert not rf.validate_schedule(s, occ, cfg, tgt, rf=rfd)["ok"], mut
+
+
+def test_audit_M2_darmstadt_deterministic_uses_calibrated_candidate():
+    occ, tgt = inst(46, 0.55, 5)
+    a = plan(occ, tgt, profile="darmstadt_mla_2026")
+    b = plan(occ, tgt, profile="darmstadt_mla_2026")
+    assert [(m.rows, m.cols, m.dr, m.dc) for m in a.moves] == [(m.rows, m.cols, m.dr, m.dc) for m in b.moves]
+    rt = rt_core.plan_rt(occ, tgt, a.profile.cfg)
+    assert a.stats["expected_losses"] <= fast_score(occ, rt.moves, tgt, a.profile.cfg)["expected_losses"] + 1e-9
+
+
+def test_rf_window_must_be_positive():
+    d = json.load(open(rt_core.__file__.replace("rt_core.py", "profiles/spec_default.json")))
+    d["params"]["f_center_MHz"]["value"] = 50.0
+    with pytest.raises(ProfileError):
+        profile_from_dict(d)

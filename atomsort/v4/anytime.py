@@ -84,8 +84,14 @@ CANDIDATES = {
 _COST = {"lr1-split": 8.0, "v4-rt": 5.0, "lr1": 8.0, "v4-rt-c3": 5.0, "v4-rt-w1": 5.0, "v4-x": 25.0}
 _ALPHA = 0.3
 # dev-seed prior: mean relative expected-loss reduction vs the v4-rt incumbent
-# (N=46, p in {.5,.55,.6}, seeds 0-19, both move models; DECISION_LOG V4-3)
+# (N=46, p in {.5,.55,.6}, dev seeds 0-19 run directly (not the 10-seed v4_dev CSV), both move models; V4-3)
 _GAIN = {"lr1-split": 0.0, "v4-rt": 0.0, "lr1": 0.0, "v4-rt-c3": 0.0001, "v4-rt-w1": 0.0, "v4-x": 0.011}
+
+
+def reset_cost_model():
+    """The run-time estimates are a process-global EWMA (choices therefore depend
+    on the process history and machine load -- audit); reset to the priors."""
+    _COST.update({"lr1-split": 8.0, "v4-rt": 5.0, "lr1": 8.0, "v4-rt-c3": 5.0, "v4-rt-w1": 5.0, "v4-x": 25.0})
 
 
 def _predict(name, atoms):

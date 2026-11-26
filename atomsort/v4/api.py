@@ -51,7 +51,7 @@ class Result:
         return _rf.plan_to_schedule(self.moves, self.occ.shape, self.profile.cfg, self.profile.rf, t_start_us)
 
     def validate_schedule(self):
-        return _rf.validate_schedule(self.schedule(), self.occ, self.profile.cfg, self.target)
+        return _rf.validate_schedule(self.schedule(), self.occ, self.profile.cfg, self.target, rf=self.profile.rf)
 
     def save_json(self, path):
         _rf.write_json(self.schedule(), path)
@@ -95,7 +95,12 @@ def plan(grid, target, profile="spec_default", budget_ms=10.0, method="auto", de
     prof = load_profile(profile)
     cfg = prof.cfg
     occ = _as_grid(grid, "grid")
-    tgt = _as_grid(parse_target(target, occ.shape), "target") if isinstance(target, str) else _as_grid(target, "target")
+    if isinstance(target, str):
+        try:
+            target = parse_target(target, occ.shape)
+        except ValueError as e:
+            raise InputError(str(e)) from None
+    tgt = _as_grid(target, "target")
     if tgt.shape != occ.shape:
         raise InputError(f"target shape {tgt.shape} != grid shape {occ.shape}")
     if not tgt.any():
@@ -107,7 +112,22 @@ def plan(grid, target, profile="spec_default", budget_ms=10.0, method="auto", de
         raise InputError(f"budget_ms must be a positive number, got {budget_ms!r}")
     if method == "auto":
         if deterministic:
+            # fixed candidate set (no timing-dependent choice): v4-rt plus every
+            # candidate whose DEV-calibrated prior gain for this profile is > 5 %
+            # (audit M2: on the Darmstadt-like profile the budget-split lr1 is better)
+            from .calibrate import load_priors
+            d = load_priors(prof.name) if priors == "auto" else ({"gain": priors} if isinstance(priors, dict) else None)
+            extra = sorted(k for k, g in (d or {}).get("gain", {}).items() if g > 0.05 and k in _any.CANDIDATES)
             p = rt_core.plan_rt(occ, tgt, cfg)
+            if extra:
+                best = (fast_score(occ, p.moves, tgt, cfg)["expected_losses"], "v4-rt", p)
+                for k in extra:
+                    q = _any.CANDIDATES[k](occ, tgt, cfg)
+                    sq = fast_score(occ, q.moves, tgt, cfg)
+                    if sq["filled"] and _any.fast_validate(occ, q.moves, cfg)["legal"] and sq["expected_losses"] < best[0]:
+                        best = (sq["expected_losses"], k, q)
+                p = best[2]
+                p.info["chosen"] = best[1]
         else:
             pri = None
             if priors == "auto":
@@ -122,16 +142,22 @@ def plan(grid, target, profile="spec_default", budget_ms=10.0, method="auto", de
             raise InputError(f"unknown method {method!r}; available: {sorted(REGISTRY)}")
         p = REGISTRY[method](occ, tgt, cfg)
     t_plan = time.perf_counter() - t0
+    t1 = time.perf_counter()
     if check:
-        v = validate_plan(occ, p.moves, cfg, tgt)
+        # check=True: compiled checker (fastcheck; equal to the frozen one on 175k fuzzed
+        # moves + 7.4k plans, audit); check="strict": the frozen Python checker (slow)
+        v = validate_plan(occ, p.moves, cfg, tgt) if check == "strict" else _any.fast_validate(occ, p.moves, cfg, tgt)
         if not v["legal"]:
             raise RuntimeError(f"internal error: planner {method} produced an illegal move "
                                f"#{v['first_illegal']}: {v['reason']} (please report)")
+    t_check = time.perf_counter() - t1
     s = fast_score(occ, p.moves, tgt, cfg)
-    stats = dict(legal=True if check else None, filled=s["filled"], n_moves=len(p.moves), atoms=na,
+    t_call = time.perf_counter() - t0
+    stats = dict(legal=True if check else None, check_time_ms=t_check * 1e3, call_time_ms=t_call * 1e3, filled=s["filled"], n_moves=len(p.moves), atoms=na,
                  target_sites=nt, expected_losses=s["expected_losses"], sort_time_ms=s["sort_time"] * 1e3,
                  plan_time_ms=t_plan * 1e3,
                  expected_losses_incl_planning=s["expected_losses"] + na * (1 - math.exp(-t_plan / cfg.tau_vacuum)),
+                 expected_losses_incl_call=s["expected_losses"] + na * (1 - math.exp(-t_call / cfg.tau_vacuum)),
                  p_success_1round=math.exp(s["log_p_success"]) if s["filled"] else 0.0,
                  planner=p.info.get("chosen", p.planner or method), mode=p.info.get("mode"))
     return Result(list(p.moves), stats, prof, occ, tgt, dict(p.info))

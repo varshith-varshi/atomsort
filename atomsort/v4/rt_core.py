@@ -280,7 +280,7 @@ def rt_relay_repair(cur, target, cfg):
     """Drop-in replacement of v3 cell_relay_repair.  Returns (moves, cur)."""
     if cfg.clearance_sites >= 0.70:
         from ..planners.v3_fast import cell_relay_repair
-        return cell_relay_repair(cur, target, cfg)
+        return cell_relay_repair(cur, target, cost_cfg(cfg))       # audit M1: cost weights only
     cur = np.ascontiguousarray(cur, dtype=np.bool_).copy()
     tgt = np.ascontiguousarray(target, dtype=np.bool_)
     holes = tgt & ~cur
@@ -377,6 +377,16 @@ def plan_rt(occ, target, cfg, mc=2, lam=0.5, col_w=2.0, small_holes=120):
             rep, cur = rt_relay_repair(cur, target, cfg)
             moves += rep
     moves, cur = _finish(occ, cur, target, cfg, moves)
+    if mode != "single" and mode != "relay":
+        # audit C1: the frozen budget-aware executor applies the tone budget in the
+        # transposed frame for column phases, so a budgeted plan can be illegal.
+        # Every lines-mode plan is re-checked; an illegal one is replaced by the
+        # compiled relay planner (single-atom moves: always within any budget >= 1).
+        from .fastcheck import fast_validate
+        if not fast_validate(occ, moves, cfg, target)["legal"]:
+            moves, cur = rt_relay_repair(occ, target, cfg)
+            moves, cur = _finish(occ, cur, target, cfg, moves)
+            mode += "->relay(fallback)"
     p = Plan(moves, "v4-rt", dict(complete=bool(cur[target].all()), mode=mode))
     p.info["plan_time_s"] = time.perf_counter() - t0
     return p
