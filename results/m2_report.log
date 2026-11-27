@@ -1,0 +1,60 @@
+| s_transport_per_site=0.998 | barredo | -1.8 (W) | -0.9 (T) | -7.2 (W) | -3.5 (W) | +38 / +14 / -6 / -4 |
+| tau_vacuum=10.0 | spec | -0.6 (T) | -6.7 (W) | -11.3 (W) | -2.8 (W) | +3 / -7 / -12 / -5 |
+| tau_vacuum=10.0 | psca_atlas | -2.5 (W) | -2.4 (W) | -9.3 (W) | -3.6 (W) | +30 / +7 / -9 / -5 |
+| tau_vacuum=10.0 | darmstadt | -2.3 (W) | -1.0 (T) | -10.4 (W) | -3.9 (W) | +52 / +19 / -8 / -5 |
+| tau_vacuum=10.0 | barredo | -1.4 (W) | +3.7 (L) | -9.7 (W) | -3.6 (W) | +116 / +54 / -1 / -4 |
+| tau_vacuum=100.0 | spec | -16.3 (W) | -18.2 (W) | -14.2 (W) | -5.0 (W) | -16 / -18 / -14 / -5 |
+| tau_vacuum=100.0 | psca_atlas | -12.9 (W) | -16.4 (W) | -13.9 (W) | -5.2 (W) | -13 / -16 / -14 / -5 |
+| tau_vacuum=100.0 | darmstadt | -12.1 (W) | -15.8 (W) | -13.8 (W) | -5.0 (W) | -10 / -15 / -14 / -5 |
+| tau_vacuum=100.0 | barredo | -3.0 (W) | -7.0 (W) | -12.7 (W) | -4.9 (W) | +3 / -8 / -12 / -5 |
+| tau_vacuum=1000.0 | spec | -18.2 (W) | -19.3 (W) | -14.5 (W) | -5.3 (W) | -18 / -19 / -14 / -5 |
+| tau_vacuum=1000.0 | psca_atlas | -17.9 (W) | -19.2 (W) | -14.4 (W) | -5.3 (W) | -18 / -19 / -14 / -5 |
+| tau_vacuum=1000.0 | darmstadt | -17.7 (W) | -19.1 (W) | -14.4 (W) | -5.3 (W) | -17 / -19 / -14 / -5 |
+| tau_vacuum=1000.0 | barredo | -16.7 (W) | -18.5 (W) | -14.3 (W) | -5.3 (W) | -16 / -18 / -14 / -5 |
+
+**All rows:** v5 win/tie/loss 266/10/12; frozen v4-rt 231/13/44 (of 288).
+- U: v5 144/0/0; losses at: none
+- P: v5 122/10/12; losses at: s_pair=0.995·barredo·p0.55, s_pair=0.999·barredo·p0.5, s_pair=0.999·barredo·p0.55, s_pair=0.999·darmstadt·p0.5, s_pair=0.999·darmstadt·p0.55, s_pair=0.999·psca_atlas·p0.5, s_pair=0.999·psca_atlas·p0.55, s_pair=0.999·spec·p0.55, s_pair=0.999·spec·p0.6, s_transport_per_site=0.9999·barredo·p0.5, s_transport_per_site=0.9999·darmstadt·p0.5, tau_vacuum=10.0·barredo·p0.55
+
+## Influence (max change of v5's margin, percentage points)
+
+| parameter | max |Δmargin| |
+|---|---|
+| s_pair | 18.6 |
+| tau_vacuum | 16.5 |
+| timing | 13.3 |
+| p | 10.3 |
+| s_transport_per_site | 8.0 |
+
+Two most influential: **s_pair**, **tau_vacuum** → two-parameter grid.
+Both are loss parameters: re-planned grid in robustness_grid2.*
+| s_pair=0.995,tau_vacuum=30.0 | darmstadt | -1.9 (W) | -1.4 (W) | -7.3 (W) | -3.3 (W) | +30 / +9 / -7 / -4 |
+| s_pair=0.995,tau_vacuum=30.0 | barredo | -1.4 (W) | +1.7 (L) | -7.4 (W) | -3.2 (W) | +76 / +34 / -2 / -4 |
+| s_pair=0.995,tau_vacuum=100.0 | spec | -7.1 (W) | -11.1 (W) | -9.9 (W) | -3.9 (W) | -7 / -11 / -10 / -4 |
+| s_pair=0.995,tau_vacuum=100.0 | psca_atlas | -4.3 (W) | -9.5 (W) | -9.4 (W) | -3.5 (W) | -2 / -8 / -9 / -4 |
+| s_pair=0.995,tau_vacuum=100.0 | darmstadt | -2.2 (W) | -5.1 (W) | -9.3 (W) | -3.5 (W) | +3 / -6 / -9 / -4 |
+| s_pair=0.995,tau_vacuum=100.0 | barredo | -2.0 (W) | -2.6 (W) | -7.1 (W) | -3.6 (W) | +21 / +4 / -7 / -4 |
+| s_pair=0.995,tau_vacuum=1000.0 | spec | -10.3 (W) | -12.9 (W) | -10.2 (W) | -3.9 (W) | -10 / -13 / -10 / -4 |
+| s_pair=0.995,tau_vacuum=1000.0 | psca_atlas | -10.0 (W) | -12.7 (W) | -10.1 (W) | -3.9 (W) | -10 / -13 / -10 / -4 |
+| s_pair=0.995,tau_vacuum=1000.0 | darmstadt | -9.6 (W) | -12.5 (W) | -10.1 (W) | -3.9 (W) | -9 / -12 / -10 / -4 |
+| s_pair=0.995,tau_vacuum=1000.0 | barredo | -7.2 (W) | -11.2 (W) | -9.9 (W) | -3.9 (W) | -7 / -11 / -10 / -4 |
+| s_pair=0.999,tau_vacuum=10.0 | spec | +0.4 (L) | +7.2 (L) | +2.2 (L) | +2.4 (L) | +62 / +32 / +4 / -1 |
+| s_pair=0.999,tau_vacuum=10.0 | psca_atlas | +0.7 (L) | +9.7 (L) | +0.5 (T) | +1.6 (L) | +115 / +60 / +7 / -1 |
+| s_pair=0.999,tau_vacuum=10.0 | darmstadt | +0.5 (L) | +10.5 (L) | -3.8 (W) | -0.3 (T) | +164 / +81 / +7 / -2 |
+| s_pair=0.999,tau_vacuum=10.0 | barredo | +0.9 (L) | +14.1 (L) | -5.2 (W) | -1.3 (T) | +239 / +119 / +12 / -2 |
+| s_pair=0.999,tau_vacuum=30.0 | spec | -0.1 (W) | +3.4 (L) | +1.9 (L) | +0.6 (T) | +27 / +13 / +1 / -1 |
+| s_pair=0.999,tau_vacuum=30.0 | psca_atlas | +0.1 (L) | +4.7 (L) | +1.2 (T) | +0.4 (T) | +51 / +26 / +3 / -1 |
+| s_pair=0.999,tau_vacuum=30.0 | darmstadt | +0.1 (L) | +5.6 (L) | -1.1 (T) | -0.4 (T) | +80 / +40 / +3 / -1 |
+| s_pair=0.999,tau_vacuum=30.0 | barredo | +0.4 (L) | +9.1 (L) | -2.7 (W) | -1.0 (T) | +145 / +74 / +8 / -2 |
+| s_pair=0.999,tau_vacuum=100.0 | spec | +7.4 (L) | +1.9 (L) | +0.5 (T) | +0.1 (T) | +12 / +5 / +0 / -1 |
+| s_pair=0.999,tau_vacuum=100.0 | psca_atlas | -0.2 (W) | +1.8 (L) | +1.0 (T) | -0.2 (T) | +21 / +10 / +1 / -1 |
+| s_pair=0.999,tau_vacuum=100.0 | darmstadt | -0.2 (W) | +2.7 (L) | +0.7 (T) | -0.5 (T) | +32 / +15 / +1 / -1 |
+| s_pair=0.999,tau_vacuum=100.0 | barredo | -0.0 (T) | +4.5 (L) | -0.2 (T) | -0.8 (T) | +63 / +32 / +3 / -1 |
+| s_pair=0.999,tau_vacuum=1000.0 | spec | +23.3 (L) | +17.7 (L) | +13.0 (L) | +6.0 (L) | +23 / +18 / +13 / +6 |
+| s_pair=0.999,tau_vacuum=1000.0 | psca_atlas | +19.2 (L) | +12.7 (L) | +7.2 (L) | -0.6 (T) | +19 / +13 / +7 / -1 |
+| s_pair=0.999,tau_vacuum=1000.0 | darmstadt | +9.0 (L) | +2.6 (L) | -0.0 (T) | -0.5 (T) | +10 / +3 / -0 / -1 |
+| s_pair=0.999,tau_vacuum=1000.0 | barredo | -0.3 (W) | +0.5 (T) | +0.1 (T) | -0.5 (T) | +12 / +5 / +0 / -1 |
+
+**All rows:** v5 win/tie/loss 457/32/55; frozen v4-rt 399/32/113 (of 544).
+- U: v5 254/1/17; losses at: s_pair=0.999,tau_vacuum=10.0·barredo·p0.5, s_pair=0.999,tau_vacuum=10.0·barredo·p0.55, s_pair=0.999,tau_vacuum=10.0·barredo·p0.7, s_pair=0.999,tau_vacuum=100.0·spec·p0.5, s_pair=0.999,tau_vacuum=100.0·spec·p0.55, s_pair=0.999,tau_vacuum=1000.0·barredo·p0.5, s_pair=0.999,tau_vacuum=1000.0·barredo·p0.55, s_pair=0.999,tau_vacuum=1000.0·darmstadt·p0.5, s_pair=0.999,tau_vacuum=1000.0·darmstadt·p0.55, s_pair=0.999,tau_vacuum=1000.0·psca_atlas·p0.5, s_pair=0.999,tau_vacuum=1000.0·psca_atlas·p0.55, s_pair=0.999,tau_vacuum=1000.0·psca_atlas·p0.6, s_pair=0.999,tau_vacuum=1000.0·psca_atlas·p0.7, s_pair=0.999,tau_vacuum=1000.0·spec·p0.5, s_pair=0.999,tau_vacuum=1000.0·spec·p0.55, s_pair=0.999,tau_vacuum=1000.0·spec·p0.6, s_pair=0.999,tau_vacuum=1000.0·spec·p0.7
+- P: v5 203/31/38; losses at: s_pair=0.99,tau_vacuum=10.0·barredo·p0.55, s_pair=0.995,tau_vacuum=10.0·barredo·p0.55, s_pair=0.995,tau_vacuum=10.0·darmstadt·p0.55, s_pair=0.995,tau_vacuum=10.0·psca_atlas·p0.55, s_pair=0.995,tau_vacuum=30.0·barredo·p0.55, s_pair=0.999,tau_vacuum=10.0·barredo·p0.5, s_pair=0.999,tau_vacuum=10.0·barredo·p0.55, s_pair=0.999,tau_vacuum=10.0·darmstadt·p0.5, s_pair=0.999,tau_vacuum=10.0·darmstadt·p0.55, s_pair=0.999,tau_vacuum=10.0·psca_atlas·p0.5, s_pair=0.999,tau_vacuum=10.0·psca_atlas·p0.55, s_pair=0.999,tau_vacuum=10.0·psca_atlas·p0.7, s_pair=0.999,tau_vacuum=10.0·spec·p0.5, s_pair=0.999,tau_vacuum=10.0·spec·p0.55, s_pair=0.999,tau_vacuum=10.0·spec·p0.6, s_pair=0.999,tau_vacuum=10.0·spec·p0.7, s_pair=0.999,tau_vacuum=100.0·barredo·p0.55, s_pair=0.999,tau_vacuum=100.0·darmstadt·p0.55, s_pair=0.999,tau_vacuum=100.0·psca_atlas·p0.55, s_pair=0.999,tau_vacuum=100.0·spec·p0.5, s_pair=0.999,tau_vacuum=100.0·spec·p0.55, s_pair=0.999,tau_vacuum=1000.0·darmstadt·p0.5, s_pair=0.999,tau_vacuum=1000.0·darmstadt·p0.55, s_pair=0.999,tau_vacuum=1000.0·psca_atlas·p0.5, s_pair=0.999,tau_vacuum=1000.0·psca_atlas·p0.55, s_pair=0.999,tau_vacuum=1000.0·psca_atlas·p0.6, s_pair=0.999,tau_vacuum=1000.0·spec·p0.5, s_pair=0.999,tau_vacuum=1000.0·spec·p0.55, s_pair=0.999,tau_vacuum=1000.0·spec·p0.6, s_pair=0.999,tau_vacuum=1000.0·spec·p0.7, s_pair=0.999,tau_vacuum=30.0·barredo·p0.5, s_pair=0.999,tau_vacuum=30.0·barredo·p0.55, s_pair=0.999,tau_vacuum=30.0·darmstadt·p0.5, s_pair=0.999,tau_vacuum=30.0·darmstadt·p0.55, s_pair=0.999,tau_vacuum=30.0·psca_atlas·p0.5, s_pair=0.999,tau_vacuum=30.0·psca_atlas·p0.55, s_pair=0.999,tau_vacuum=30.0·spec·p0.55, s_pair=0.999,tau_vacuum=30.0·spec·p0.6
