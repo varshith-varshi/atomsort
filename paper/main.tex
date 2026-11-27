@@ -13,8 +13,8 @@
 
 \title{Loss-aware parallel rearrangement planning for neutral-atom tweezer arrays\\with planning time charged as atom loss}
 
-\author{Sai Varshith}
-\affiliation{[COLLEGE NAME --- author to fill]}
+\author{Sai Varshith Indluri}
+\affiliation{BMS Institute of Technology and Management (BMSIT\&M), Bengaluru, India}
 
 \date{\today}
 
@@ -143,12 +143,12 @@ Fill success within three rounds is $0.54$--$0.62$ for \vrt{}, against $0.48$--$
 \subsection{Sensitivity to the time model}\label{sec:timemodel}
 The specification's ramps ($t_\mathrm{pick}=t_\mathrm{drop}=15\,\mu$s) are 4--27 times shorter than every transfer time reported by experiments (60--400\,$\mu$s~\cite{barredo2016,tian2023,sturm2026,manetsch2025,bluvstein2024}), while the acceleration $a_\mathrm{max}=6400$\,m/s$^2$ lies inside the measured range (about $10^2$--$1.5\times10^4$\,m/s$^2$ as a bang-bang equivalent; Table~I of \texttt{PARAMETERS.md} in the code). We therefore re-evaluated the frozen \vrt{} and all fast references on the 1200 held-out instances of Table~\ref{tab:main} under the 198 time profiles of Sec.~\ref{sec:setup} (no planner's plan changed with the timing, so the comparison is exact). With planning time measured on the idle machine, the specification setting gives $-14.9$, $-17.3$, $-15.4\%$ (U) and $-11.3$, $-15.3$, $-14.3\%$ (P), within 0.7 points of Table~\ref{tab:main}. In the U model \vrt{} wins in 568 of the 576 (profile, cell) combinations and ties in 8. In the P model it wins in 350, ties in 15 and loses in 211, all at $p\le0.55$: at $p=0.5$ it needs $a_\mathrm{max}\gtrsim600$\,m/s$^2$ with 15-$\mu$s ramps and $\gtrsim6400$\,m/s$^2$ with 175-$\mu$s ramps, and with 300-$\mu$s ramps it loses at every acceleration tested. With the settings derived from the Darmstadt~\cite{sturm2026} and Barredo~\cite{barredo2016} experiments the P-model difference at $p=0.5$ is $+8.2\%$ and $+41.9\%$ (Table~\ref{tab:timemodel}, left column). A velocity cap matters only at 0.13\,m/s, where it costs 4--6 points at $p=0.5$, and a constant-jerk profile acts like a twice smaller acceleration. The mechanism is the number of moves: at $p=0.5$ \vrt{} needs fewer pick-ups than Tetris (904 vs 1341) but about four times more moves (254 vs 63), executed one after another, and every move pays the fixed ramps (sort 186 vs 44\,ms at the Darmstadt setting).
 
-\begin{table}[t]
+\begin{table*}[t]
 \caption{Charged loss relative to the best reference under time settings derived from experiments (bang-bang equivalent acceleration in m/s$^2$; PSCA/ATLAS: 60\,$\mu$s, 2750, $v\le0.13$\,m/s; Darmstadt: 175\,$\mu$s, 891; Darmstadt constant jerk: peak 5450, $v\le0.082$\,m/s; Caltech: 400\,$\mu$s, 953; Barredo: 300\,$\mu$s, 80). Left: frozen \vrt{}, old held-out set. Right: v5, new held-out set, paired bootstrap 95\% CI. Source: \texttt{results/m1}, \texttt{results/m3}.}
 \label{tab:timemodel}
 \scriptsize
 \input{generated/tab_v5_timemodel.tex}
-\end{table}
+\end{table*}
 
 \subsection{Planning time on an idle machine}\label{sec:timing}
 On the otherwise idle laptop \vrt{} plans in 1.3--7.1\,ms (median per cell; worst case 10.4\,ms) and Tetris in 1.3--5.2\,ms at about 1000--1300 atoms (Table~\ref{tab:idle}). The hardware therefore waits for the planner during 7--13\% of the plan-plus-sort cycle at the specification setting, 2--3\% at the Darmstadt setting and about 1\% at the Barredo setting. If planning overlaps image readout and is charged only beyond an overlap window of 1--20\,ms, as real control stacks allow~\cite{dadpour2025}, the differences of Table~\ref{tab:timemodel} change by at most 0.8 points. The planning charge is therefore not what decides the comparison; the per-move time is.
@@ -157,7 +157,7 @@ On the otherwise idle laptop \vrt{} plans in 1.3--7.1\,ms (median per cell; wors
 \caption{Planning-time components on the idle machine (median ms over 200 held-out instances per cell, $N=46$). S2 is the batching pass alone; the v5 selector (gate) is a few if-rules. Source: \texttt{results/m3/idle\_timing\_heldout.csv}.}
 \label{tab:idle}
 \scriptsize
-\input{generated/tab_v5_idle.tex}
+\resizebox{\columnwidth}{!}{\input{generated/tab_v5_idle.tex}}
 \end{table}
 
 \subsection{v5 on a new held-out set}\label{sec:v5}
@@ -167,7 +167,7 @@ Table~\ref{tab:v5grid} counts wins, ties and losses against the best fast refere
 \caption{Whole time grid (192 profiles $\times$ 3 loading values per model, new held-out set, 200 instances per cell): win/tie/loss against the best fast reference (paired bootstrap 95\% CI entirely below/including/above zero) and the range of the relative charged-loss difference. Ablations: T2 only, S2 only, T2 and S2 without the selector, lr1 alone, and v5. Source: \texttt{results/m3/M3\_FIXES\_HELDOUT.md}.}
 \label{tab:v5grid}
 \scriptsize
-\input{generated/tab_v5_grid.tex}
+\resizebox{\columnwidth}{!}{\input{generated/tab_v5_grid.tex}}
 \end{table}
 
 \subsection{Scaling}
@@ -179,12 +179,12 @@ Figure~\ref{fig:scaling} shows the frozen planner on development seeds (three pe
 \label{fig:scaling}
 \end{figure*}
 
-\begin{table}[t]
+\begin{table*}[t]
 \caption{Size study on the new held-out set (30 instances per cell): charged loss relative to the best of Tetris and Tetris with repair (\%), frozen \vrt{} and v5, at the specification and Darmstadt settings, and the median v5 planning time (idle, specification setting). Source: \texttt{results/m3/SCALING.md} (all four settings and the CIs).}
 \label{tab:scaling}
 \scriptsize
 \input{generated/tab_v5_scaling.tex}
-\end{table}
+\end{table*}
 
 \subsection{Hardware profiles and target shapes}
 Table~\ref{tab:profiles} evaluates five parameter sets on six development seeds ($N=46$, $p=0.55$). On every profile our planners have the lowest charged loss. The margin is largest for single-tweezer machines (Barredo-like~\cite{barredo2016} and Schymik-like~\cite{schymik2020}), where Tetris and lr1 lose their parallelism, and for the Darmstadt-like profile~\cite{sturm2026}, with P moves, at most 50 tones per axis and $\tau=10$\,s. On that profile the anytime planner with a 50-ms budget selects a budget-split lr1 plan, 20\% below \vrt{}. These profiles involve approximations, listed in Sec.~\ref{sec:limits}.
@@ -253,7 +253,7 @@ Charging planning time as atom loss and counting every handoff changes which rea
 %=====================================================================
 \section*{Code and data availability}
 %=====================================================================
-All code, raw results and the scripts that generate every table and figure are at \url{https://github.com/[AUTHOR-TO-FILL]/atomsort} (commit \texttt{[HASH-TO-FILL]}; MIT license). \texttt{./run\_all.sh} reproduces the v1 benchmarks, \texttt{./run\_all.sh v4} the v4 stage, and \texttt{paper/reproduce.sh} regenerates the paper's tables and figures from the archived raw data (or, with \texttt{--rerun}, re-runs the held-out experiments). The atommovr library is used unmodified from \url{https://github.com/bernienlab/atommovr} (commit \texttt{cca2553}). Claims are traced to their sources in \texttt{CLAIMS\_CHECK.md}.
+All code, raw results and the scripts that generate every table and figure are at \red{[TODO: GitHub URL, repository not yet created]} (tag \texttt{v5.0}, commit \texttt{5307b8eff476}; MIT license). \texttt{./run\_all.sh} reproduces the v1 benchmarks, \texttt{./run\_all.sh v4} the v4 stage, and \texttt{paper/reproduce.sh} regenerates the paper's tables and figures from the archived raw data (or, with \texttt{--rerun}, re-runs the held-out experiments). The atommovr library is used unmodified from \url{https://github.com/bernienlab/atommovr} (commit \texttt{cca2553}). Claims are traced to their sources in \texttt{CLAIMS\_CHECK.md}.
 
 \begin{acknowledgments}
 % AI-use disclosure: DRAFT WORDING FOR THE AUTHOR TO APPROVE OR EDIT.
