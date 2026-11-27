@@ -1,0 +1,12 @@
+{
+  "_doc": "M3 (fixes: T2, S1, S2). Candidate plans are timing-independent (checked again here: plan hashes at spec vs barredo), so each candidate is planned once per instance and every time profile of the M1 grid (experiments/m1/config.json: grid + named) is evaluated exactly. Tuning uses ONLY new_dev (seeds 200000+); final numbers ONLY new_heldout (300000+).",
+  "sets": {
+    "dev":     {"seed_offset": 200000, "seeds_per_cell": 60},
+    "heldout": {"seed_offset": 300000, "seeds_per_cell": 200}
+  },
+  "instances": {"models": ["U", "P"], "N": 46, "p": [0.5, 0.55, 0.6], "ratio": 0.6},
+  "core_mc": [2, 4, 10],
+  "core_window": [0, 8, 16, 32, 64],
+  "refs": ["lr1", "tetris", "tetris-repair", "tetris-rr3", "endres", "shuttle", "hungarian"],
+  "tau_s": 30.0
+}

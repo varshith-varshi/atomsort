@@ -5,5 +5,5 @@
   "new_dev":     {"seed_min": 200000, "seeds_per_cell": 60,  "status": "v5 tuning (T2 thresholds, S1 selector)"},
   "new_heldout": {"seed_min": 300000, "seeds_per_cell": 200, "status": "v5 final numbers; touched once per approved idea"},
   "cells": {"models": ["U", "P"], "N": [46], "p": [0.5, 0.55, 0.6], "ratio": 0.6},
-  "scaling_cells_M3": {"N": [32, 46, 70, 100, 120], "p": [0.5, 0.55, 0.6], "seeds_per_cell_dev": 10, "seeds_per_cell_heldout": 30}
+  "scaling_cells_M3": {"N": [32, 46, 70, 100, 120], "p": [0.5, 0.55, 0.6], "seeds_per_cell_dev": 10, "seeds_per_cell_heldout": 30, "seed_offset_dev": 210000, "seed_offset_heldout": 310000, "note": "instance rng includes N, so scaling instances never coincide with the N=46 ones"}
 }

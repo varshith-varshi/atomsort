@@ -5,3 +5,13 @@ __pycache__/
 .pytest_cache/
 results/*_raw.csv
 atomsort.egg-info/
+
+# v5 plan digests (regenerate: experiments/m1/run_m1_timemodel_check.sh); stored locally under results/m1/ and results/m3/
+results/m*/*.pkl
+# LaTeX build by-products (main.pdf is kept; there is no LaTeX on the authoring machine, rebuild with paper/build.sh)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/mainNotes.bib
+paper/arxiv_bundle.tar.gz

@@ -39,7 +39,7 @@ All CIs are ≤ ±1.5 points (full CIs in `timemodel_named.md`). Without the pla
 - **Velocity cap:** only v_max = 0.13 m/s has an effect. It costs AtomSort 4–6 points of gain at p = 0.5 (e.g. U −14.8 → −10.2%, P −11.3 → −5.6% at ramp 15 µs) and less at higher fill. At a_max = 6400 no move on this array reaches 0.5 m/s.
 - **Constant jerk:** behaves like a ≈ 2× smaller a_max.
 
-**Why (mechanism):** v4-rt needs fewer pick-ups (904 vs 1323 at P, p = 0.5) but ≈4× more moves (255 vs 63). In the P model the relay repairs run one after another. Each move pays the fixed ramp time, so with ramps ≥ 175 µs v4-rt's extra sort time (e.g. 186 vs 44 ms at Darmstadt) costs more vacuum loss than its pick-up saving. In the U model Tetris also needs many moves (≈550), so v4's advantage survives.
+**Why (mechanism):** v4-rt needs fewer pick-ups (904 vs 1341 for Tetris at P, p = 0.5) but ≈4× more moves (254 vs 63) [corrected from 1323/255 by the M7 claims check: recomputed from digests_fast.pkl]. In the P model the relay repairs run one after another. Each move pays the fixed ramp time, so with ramps ≥ 175 µs v4-rt's extra sort time (e.g. 186 vs 44 ms at Darmstadt) costs more vacuum loss than its pick-up saving. In the U model Tetris also needs many moves (≈550), so v4's advantage survives.
 
 ## Idle timing (paper §V.C)
 Planning latency, idle machine, median [p95] ms:
@@ -57,7 +57,7 @@ Planning latency, idle machine, median [p95] ms:
 - So under realistic timing **planning is a small part of the cycle; sort time dominates.**
 - The control stacks in the literature (Dadpour 2025: 46 ms acquisition, 8.5 ms streaming) are slower than any of these planners.
 
-**T3 sensitivity** (planning charged only beyond an overlap window of 1–20 ms) moves Δ by ≤ 0.7 points. Charging planning time is therefore not what decides the result; the time model is.
+**T3 sensitivity** (planning charged only beyond an overlap window of 1–20 ms) moves Δ by ≤ 0.8 points (max 0.78; an earlier version of this file said 0.7). Charging planning time is therefore not what decides the result; the time model is.
 
 **Note:** with idle-machine planning times, the spec numbers differ from the paper's headline (measured under load) by ≤ 0.7 points:
 - U −14.9 / −17.3 / −15.4 vs −14.2 / −17.2 / −15.6;

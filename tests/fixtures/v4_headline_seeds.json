@@ -1,0 +1,491 @@
+{
+ "_doc": "Exact plain expected loss (spec timing) of frozen v4-rt, tetris, lr1 on the first 3 OLD held-out seeds per cell (N=46), from the M1 run that matched the v4 headline raw data to 4e-13. Regenerate only if v4 is intentionally changed (it must not be).",
+ "rows": [
+  {
+   "model": "P",
+   "p": 0.5,
+   "seed": 100000,
+   "planner": "lr1",
+   "exp_losses": 17.15859877087223,
+   "sort_time_ms": 9.78977642480413,
+   "n_moves": 61
+  },
+  {
+   "model": "P",
+   "p": 0.5,
+   "seed": 100000,
+   "planner": "tetris",
+   "exp_losses": 17.76715263582537,
+   "sort_time_ms": 9.567984983106056,
+   "n_moves": 61
+  },
+  {
+   "model": "P",
+   "p": 0.5,
+   "seed": 100000,
+   "planner": "v4-rt",
+   "exp_losses": 16.194505592742644,
+   "sort_time_ms": 41.56715142638384,
+   "n_moves": 243
+  },
+  {
+   "model": "P",
+   "p": 0.5,
+   "seed": 100001,
+   "planner": "lr1",
+   "exp_losses": 17.815810365241305,
+   "sort_time_ms": 10.363894589314636,
+   "n_moves": 63
+  },
+  {
+   "model": "P",
+   "p": 0.5,
+   "seed": 100001,
+   "planner": "tetris",
+   "exp_losses": 18.015885920039636,
+   "sort_time_ms": 10.324010530657416,
+   "n_moves": 63
+  },
+  {
+   "model": "P",
+   "p": 0.5,
+   "seed": 100001,
+   "planner": "v4-rt",
+   "exp_losses": 16.597338926110297,
+   "sort_time_ms": 43.73009736865711,
+   "n_moves": 255
+  },
+  {
+   "model": "P",
+   "p": 0.5,
+   "seed": 100002,
+   "planner": "lr1",
+   "exp_losses": 18.028405734620833,
+   "sort_time_ms": 10.167552691859319,
+   "n_moves": 63
+  },
+  {
+   "model": "P",
+   "p": 0.5,
+   "seed": 100002,
+   "planner": "tetris",
+   "exp_losses": 18.505941898240167,
+   "sort_time_ms": 9.956706639186137,
+   "n_moves": 63
+  },
+  {
+   "model": "P",
+   "p": 0.5,
+   "seed": 100002,
+   "planner": "v4-rt",
+   "exp_losses": 16.088675723822007,
+   "sort_time_ms": 42.94798571293439,
+   "n_moves": 240
+  },
+  {
+   "model": "P",
+   "p": 0.55,
+   "seed": 100000,
+   "planner": "lr1",
+   "exp_losses": 16.557302310184923,
+   "sort_time_ms": 9.442702546522547,
+   "n_moves": 61
+  },
+  {
+   "model": "P",
+   "p": 0.55,
+   "seed": 100000,
+   "planner": "tetris",
+   "exp_losses": 17.414389065657815,
+   "sort_time_ms": 9.169024854563013,
+   "n_moves": 61
+  },
+  {
+   "model": "P",
+   "p": 0.55,
+   "seed": 100000,
+   "planner": "v4-rt",
+   "exp_losses": 14.654815781163052,
+   "sort_time_ms": 28.918510044631798,
+   "n_moves": 174
+  },
+  {
+   "model": "P",
+   "p": 0.55,
+   "seed": 100001,
+   "planner": "lr1",
+   "exp_losses": 17.255569172850983,
+   "sort_time_ms": 9.847245150685717,
+   "n_moves": 61
+  },
+  {
+   "model": "P",
+   "p": 0.55,
+   "seed": 100001,
+   "planner": "tetris",
+   "exp_losses": 18.314040384709187,
+   "sort_time_ms": 9.408075608444248,
+   "n_moves": 61
+  },
+  {
+   "model": "P",
+   "p": 0.55,
+   "seed": 100001,
+   "planner": "v4-rt",
+   "exp_losses": 15.519985717821328,
+   "sort_time_ms": 36.377633192077596,
+   "n_moves": 218
+  },
+  {
+   "model": "P",
+   "p": 0.55,
+   "seed": 100002,
+   "planner": "lr1",
+   "exp_losses": 14.667648551756884,
+   "sort_time_ms": 8.539374577598519,
+   "n_moves": 59
+  },
+  {
+   "model": "P",
+   "p": 0.55,
+   "seed": 100002,
+   "planner": "tetris",
+   "exp_losses": 14.815005782130129,
+   "sort_time_ms": 8.458321446696669,
+   "n_moves": 59
+  },
+  {
+   "model": "P",
+   "p": 0.55,
+   "seed": 100002,
+   "planner": "v4-rt",
+   "exp_losses": 13.513470823635771,
+   "sort_time_ms": 19.659743252059638,
+   "n_moves": 115
+  },
+  {
+   "model": "P",
+   "p": 0.6,
+   "seed": 100000,
+   "planner": "lr1",
+   "exp_losses": 13.818682121405573,
+   "sort_time_ms": 7.797154951517131,
+   "n_moves": 56
+  },
+  {
+   "model": "P",
+   "p": 0.6,
+   "seed": 100000,
+   "planner": "tetris",
+   "exp_losses": 13.933351713461434,
+   "sort_time_ms": 7.90715495151713,
+   "n_moves": 58
+  },
+  {
+   "model": "P",
+   "p": 0.6,
+   "seed": 100000,
+   "planner": "v4-rt",
+   "exp_losses": 11.967823596670769,
+   "sort_time_ms": 6.893346567907375,
+   "n_moves": 44
+  },
+  {
+   "model": "P",
+   "p": 0.6,
+   "seed": 100001,
+   "planner": "lr1",
+   "exp_losses": 12.38230067762629,
+   "sort_time_ms": 6.427948891578961,
+   "n_moves": 44
+  },
+  {
+   "model": "P",
+   "p": 0.6,
+   "seed": 100001,
+   "planner": "tetris",
+   "exp_losses": 12.627856690997532,
+   "sort_time_ms": 7.500947135250845,
+   "n_moves": 58
+  },
+  {
+   "model": "P",
+   "p": 0.6,
+   "seed": 100001,
+   "planner": "v4-rt",
+   "exp_losses": 11.301951572925873,
+   "sort_time_ms": 6.443254929065636,
+   "n_moves": 42
+  },
+  {
+   "model": "P",
+   "p": 0.6,
+   "seed": 100002,
+   "planner": "lr1",
+   "exp_losses": 13.9419572265449,
+   "sort_time_ms": 7.4534611779930104,
+   "n_moves": 53
+  },
+  {
+   "model": "P",
+   "p": 0.6,
+   "seed": 100002,
+   "planner": "tetris",
+   "exp_losses": 14.152057012383011,
+   "sort_time_ms": 7.840063718371454,
+   "n_moves": 58
+  },
+  {
+   "model": "P",
+   "p": 0.6,
+   "seed": 100002,
+   "planner": "v4-rt",
+   "exp_losses": 12.341073899741332,
+   "sort_time_ms": 12.881810373773964,
+   "n_moves": 79
+  },
+  {
+   "model": "U",
+   "p": 0.5,
+   "seed": 100000,
+   "planner": "lr1",
+   "exp_losses": 18.663084297974365,
+   "sort_time_ms": 51.81103028140724,
+   "n_moves": 389
+  },
+  {
+   "model": "U",
+   "p": 0.5,
+   "seed": 100000,
+   "planner": "tetris",
+   "exp_losses": 19.763931891398897,
+   "sort_time_ms": 65.38374314786628,
+   "n_moves": 500
+  },
+  {
+   "model": "U",
+   "p": 0.5,
+   "seed": 100000,
+   "planner": "v4-rt",
+   "exp_losses": 17.432496761125776,
+   "sort_time_ms": 76.1097532869679,
+   "n_moves": 485
+  },
+  {
+   "model": "U",
+   "p": 0.5,
+   "seed": 100001,
+   "planner": "lr1",
+   "exp_losses": 19.41988977650044,
+   "sort_time_ms": 57.022053295317555,
+   "n_moves": 435
+  },
+  {
+   "model": "U",
+   "p": 0.5,
+   "seed": 100001,
+   "planner": "tetris",
+   "exp_losses": 20.175889847647795,
+   "sort_time_ms": 73.18159425075532,
+   "n_moves": 572
+  },
+  {
+   "model": "U",
+   "p": 0.5,
+   "seed": 100001,
+   "planner": "v4-rt",
+   "exp_losses": 17.86504094213865,
+   "sort_time_ms": 80.55447169649543,
+   "n_moves": 511
+  },
+  {
+   "model": "U",
+   "p": 0.5,
+   "seed": 100002,
+   "planner": "lr1",
+   "exp_losses": 19.70140502304571,
+   "sort_time_ms": 59.222648250293076,
+   "n_moves": 451
+  },
+  {
+   "model": "U",
+   "p": 0.5,
+   "seed": 100002,
+   "planner": "tetris",
+   "exp_losses": 20.572713612024017,
+   "sort_time_ms": 70.59783857548985,
+   "n_moves": 548
+  },
+  {
+   "model": "U",
+   "p": 0.5,
+   "seed": 100002,
+   "planner": "v4-rt",
+   "exp_losses": 17.194273268407187,
+   "sort_time_ms": 75.29562678293613,
+   "n_moves": 466
+  },
+  {
+   "model": "U",
+   "p": 0.55,
+   "seed": 100000,
+   "planner": "lr1",
+   "exp_losses": 17.95334584866714,
+   "sort_time_ms": 47.080547556453126,
+   "n_moves": 358
+  },
+  {
+   "model": "U",
+   "p": 0.55,
+   "seed": 100000,
+   "planner": "tetris",
+   "exp_losses": 19.33804845867462,
+   "sort_time_ms": 61.08388774800545,
+   "n_moves": 473
+  },
+  {
+   "model": "U",
+   "p": 0.55,
+   "seed": 100000,
+   "planner": "v4-rt",
+   "exp_losses": 15.887439348110775,
+   "sort_time_ms": 62.09133950179633,
+   "n_moves": 414
+  },
+  {
+   "model": "U",
+   "p": 0.55,
+   "seed": 100001,
+   "planner": "lr1",
+   "exp_losses": 18.873462439746163,
+   "sort_time_ms": 54.256826111516155,
+   "n_moves": 402
+  },
+  {
+   "model": "U",
+   "p": 0.55,
+   "seed": 100001,
+   "planner": "tetris",
+   "exp_losses": 20.434582273720252,
+   "sort_time_ms": 67.68471506033687,
+   "n_moves": 515
+  },
+  {
+   "model": "U",
+   "p": 0.55,
+   "seed": 100001,
+   "planner": "v4-rt",
+   "exp_losses": 16.804187975813193,
+   "sort_time_ms": 71.56646954314786,
+   "n_moves": 464
+  },
+  {
+   "model": "U",
+   "p": 0.55,
+   "seed": 100002,
+   "planner": "lr1",
+   "exp_losses": 15.935706128842412,
+   "sort_time_ms": 41.22974658900776,
+   "n_moves": 311
+  },
+  {
+   "model": "U",
+   "p": 0.55,
+   "seed": 100002,
+   "planner": "tetris",
+   "exp_losses": 16.44716271997322,
+   "sort_time_ms": 50.547047992368874,
+   "n_moves": 393
+  },
+  {
+   "model": "U",
+   "p": 0.55,
+   "seed": 100002,
+   "planner": "v4-rt",
+   "exp_losses": 14.74485662631173,
+   "sort_time_ms": 51.37276788102136,
+   "n_moves": 347
+  },
+  {
+   "model": "U",
+   "p": 0.6,
+   "seed": 100000,
+   "planner": "lr1",
+   "exp_losses": 15.092003116153819,
+   "sort_time_ms": 38.24615722257431,
+   "n_moves": 290
+  },
+  {
+   "model": "U",
+   "p": 0.6,
+   "seed": 100000,
+   "planner": "tetris",
+   "exp_losses": 15.54761778559805,
+   "sort_time_ms": 46.51797532807737,
+   "n_moves": 361
+  },
+  {
+   "model": "U",
+   "p": 0.6,
+   "seed": 100000,
+   "planner": "v4-rt",
+   "exp_losses": 13.280366228996172,
+   "sort_time_ms": 38.23450998215667,
+   "n_moves": 287
+  },
+  {
+   "model": "U",
+   "p": 0.6,
+   "seed": 100001,
+   "planner": "lr1",
+   "exp_losses": 13.688591230437623,
+   "sort_time_ms": 36.66698573866672,
+   "n_moves": 276
+  },
+  {
+   "model": "U",
+   "p": 0.6,
+   "seed": 100001,
+   "planner": "tetris",
+   "exp_losses": 14.194987420701182,
+   "sort_time_ms": 43.788645578774236,
+   "n_moves": 346
+  },
+  {
+   "model": "U",
+   "p": 0.6,
+   "seed": 100001,
+   "planner": "v4-rt",
+   "exp_losses": 12.25384066821357,
+   "sort_time_ms": 28.456967195139434,
+   "n_moves": 219
+  },
+  {
+   "model": "U",
+   "p": 0.6,
+   "seed": 100002,
+   "planner": "lr1",
+   "exp_losses": 15.193457129321587,
+   "sort_time_ms": 37.55128728730113,
+   "n_moves": 286
+  },
+  {
+   "model": "U",
+   "p": 0.6,
+   "seed": 100002,
+   "planner": "tetris",
+   "exp_losses": 15.77710104630296,
+   "sort_time_ms": 46.933843330921405,
+   "n_moves": 369
+  },
+  {
+   "model": "U",
+   "p": 0.6,
+   "seed": 100002,
+   "planner": "v4-rt",
+   "exp_losses": 13.601863668440728,
+   "sort_time_ms": 43.16430218825371,
+   "n_moves": 310
+  }
+ ]
+}
