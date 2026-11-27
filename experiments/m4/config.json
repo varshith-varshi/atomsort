@@ -1,0 +1,21 @@
+{
+  "_doc": "M4: simplified model of SLM/hologram parallel assembly vs AOD planning with AtomSort. This is a MODEL built from published numbers, not the hardware of those groups. Metric (both sides): expected number of defects in the target after one assembly pass, D = -ln P(defect-free) = sum over target atoms of -ln(survival), with vacuum loss over planning + transport time. Sources: docs/LITERATURE.md #19-#22.",
+  "tau_s": [30.0, 100.0],
+  "slm_scenarios": {
+    "lin_constant": {"t_fixed_ms": 57.0, "frame_ms": 0.0, "step_um": null,
+                     "source": "Lin et al. PRL 135, 060602: matching 5 ms + max(GPU holograms 52 ms, SLM refresh 20 ms) run concurrently; 'less than 60 ms', constant for 1000-10000 atoms"},
+    "frame_limited": {"t_fixed_ms": 5.0, "frame_ms": 0.696, "step_um": 0.5,
+                      "source": "Hoare et al. arXiv:2610.21609: SLM refresh 0.696 ms (GPU hologram 0.284 ms, overlapped), max step 0.5 um per frame; matching time taken from Lin (5 ms)"}
+  },
+  "slm_survival_per_moved_atom": {"knottnerus": 0.996, "hoare": 0.9931},
+  "slm_survival_scope": ["moved", "all_target"],
+  "spacing_um": 4.0,
+  "aod_timings": ["spec", "psca_atlas", "darmstadt", "caltech", "barredo"],
+  "_assumptions": [
+    "SLM atoms start in SLM traps: no AOD<->SLM transfer loss (Lin and Knottnerus load directly into SLM tweezers).",
+    "Per-atom SLM loss applies once per assembly pass; 'moved' = only atoms whose assignment moves them (optimistic for SLM), 'all_target' = every target atom (pessimistic: Knottnerus quote it per tweezer per cycle).",
+    "Frame-limited transport: frames = ceil(d_max * spacing / step); d_max from the min sum d^2 assignment (Lin) or a near-bottleneck one, the smaller is used (favourable to SLM).",
+    "One assembly pass on both sides; repair rounds are not modelled. The SLM step-size-dependent loss (Lin Fig. S4, supplement not read) is not modelled.",
+    "AOD side: AtomSort v5 (frozen policy) and the best of tetris / tetris-repair / lr1, with idle planning time charged; same per-atom loss model as the rest of the paper."
+  ]
+}
