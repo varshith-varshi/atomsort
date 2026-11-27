@@ -1,0 +1,5 @@
+dev fast_acloss d=9 PAR                    eps=0.0224% [0.0097,0.0351] fails=12 T=6.824 ms moves=0.873 atoms=3.79 (21s)
+dev fast_acloss d=9 BATCH2D                eps=0.0224% [0.0097,0.0351] fails=12 T=6.525 ms moves=0.573 atoms=3.79 (22s)
+dev fast_acloss d=9 BDB-distance-B1        eps=0.1522% [0.1182,0.1867] fails=79 T=6.234 ms moves=0.265 atoms=3.28 (68s)
+dev fast_acloss d=9 BDB-distance-B2        eps=0.0261% [0.0124,0.0399] fails=14 T=6.439 ms moves=0.479 atoms=3.74 (45s)
+dev fast_acloss d=9 BDB-distance-B3        eps=0.0224% [0.0097,0.0351] fails=12 T=6.508 ms moves=0.555 atoms=3.79 (42s)

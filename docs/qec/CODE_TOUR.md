@@ -25,6 +25,9 @@ Functions to know: `Profile.t_transit` (bang-bang transit), `_slow_core(d)` (how
   with posterior weights, hooks).
 - `Simulator.decode(...)`: per-shot re-weighting of the PyMatching graph, decode, restore.
 - Diagnostic switches: `exact_slot` (decoder knows exact loss locations), `no_hooks`.
+- Random numbers: one main stream consumed in a policy-independent order (fixed-shape coin arrays per round, including
+  refill-failure and state-transfer coins) plus a separate `rng_pol` stream passed to `policy.decide`; this keeps
+  policies paired shot by shot (HOW_IT_WORKS.md §7).
 
 ## 4. `atomsort/qec/policies.py` — the decisions
 - Baselines: `Oracle`, `NoRefill`, `AncOnly`, `IdealMoves`, `Seq`, `Par`, `Lazy`, `Aoyama` (with `aoyama_block`, a
@@ -40,6 +43,7 @@ refill, time[, re-placed occupied sites])`.
 |---|---|---|
 | `experiments/q1/validate_perrin.py` | Q1 validation | `results/q1/validate_perrin.md` |
 | `experiments/q1/gate.py`, `run_gate.sh`, `run_gate_ext.sh`, `report_gate.py` | Q1 go/no-go | `results/q1/GATE.md`, `GATE_DECISION.md` |
-| `experiments/q3/run.py`, `run_dev.sh` | Q3 tuning (dev seeds) | `results/q3/dev_*.json` |
-| `experiments/q3/run_heldout.sh`, `report.py` | Q4 held-out, ablations, sensitivity | `results/q3/RESULTS_Q4.md`, figures |
+| `experiments/q3/run.py`, `run_dev.sh`, `select_budget.py` | Q3 tuning (dev seeds) | `results/q3/dev_*.json`, `budget_selection.md` |
+| `experiments/q3/run_heldout.sh`, `run_heldout_aoyst.sh`, `report.py` | Q4 held-out, ablations, sensitivity | `results/q3/RESULTS_Q4.md`, `fig_q4_pareto.png` |
+| `experiments/q4/scaling.py` | Q4 timing-only regime map, d 5–25 | `results/q4/scaling.md`, `fig_scaling.png` |
 Seeds: `experiments/seedsets_qec.json`. Tests: `tests/test_qec.py`.

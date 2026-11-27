@@ -48,3 +48,31 @@ bang-bang profile with no velocity cap.
 2. Every value marked [derived] converts a reported move (distance, time) into the bang-bang a_max that gives the
    same duration. It is not the hardware's real peak acceleration.
 3. Sources marked [S] in LITERATURE were read only as a summary or snippet. Their numbers are for context and are not used in sweeps.
+
+## 4. QEC replacement project (`atomsort/qec/profiles.py`, branch `qec`)
+Sources: AC = Atom Computing toric code, arXiv:2606.04079 (Table S1, Ext. Data Fig. S1); AC-reuse = arXiv:2506.09936;
+B = Bluvstein et al. arXiv:2506.20661; S = Sharma et al. arXiv:2609.10079 (Table II); D = Dadpour et al. (arXiv).
+[derived] = our arithmetic from cited values; [assumption] = no source, varied in sensitivity runs.
+
+| parameter | SLOW | FAST | source |
+|---|---|---|---|
+| CX Pauli (ZI, IX, ZX) | 1.9e-3, 1.9e-3, 1.9e-4 | 1.7e-4 each | AC Table S1 / S Table II (0.05%/3) |
+| 1q gate Pauli | 3.45e-4 | 1e-5 | AC / S |
+| readout flip | 2.0e-3 | 1.0e-3 | AC / S |
+| MCM data X, Z per round | 1.9e-3, 5.4e-3 | 0 | AC |
+| idle Z rate | 5.1e-3 /s | 5.1e-3 /s [assumption] | AC |
+| loss per atom per CX | 4.8e-3 [derived from 9.6e-3 per gate] | 1e-3 | AC / S |
+| MCM data loss per round | 3.5e-3 | 0 | AC |
+| ancilla loss at reset/move | 9.5e-3 | 1.24e-2 (1% move + 0.24% readout) | AC / B |
+| idle loss rate | 2.3e-3 /s | 2.3e-3 /s [assumption] | AC |
+| refill move failure | 0.004 | 0.004 (2 x 2e-3) [derived] | AC-reuse / S |
+| core cycle | 80-150 ms SE (interp. in atoms) + moves + 33.7 ms MCM [derived] | 4.45 + 0.5 + 0.2 ms | AC Fig. S1 / B + S |
+| software per refill | 10 ms (upper bound of "below 10 ms") | 0.82 ms (0.18 compute + 0.64 synthesis) | AC-reuse / D |
+| fixed refill overhead | 30 ms block - software - one move [derived] | 0 | AC Fig. S1 |
+| pick/drop | 1.0 ms | 50 us | AC Fig. S1 / S |
+| transit | bang-bang, a_max 6400 m/s^2, 4 um pitch, 20 um gap [assumption] | same | AtomSort spec |
+| reservoir reload | every 10 cycles, +60 ms [derived], Z 0.008 [derived] | none | AC |
+
+FAST_ACLOSS is a **scenario**, not a platform: FAST timing with SLOW's Pauli and loss rates.
+Sensitivity (held-out, fast_acloss d=9): software 0 (FPGA) and 9.3 ms (D's image streaming not overlapped), a_max 891
+m/s^2, reservoir gap 100 um, loss x0.5 and x2.

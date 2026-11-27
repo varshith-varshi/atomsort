@@ -1,0 +1,121 @@
+\documentclass[aps,pra,twocolumn,superscriptaddress,longbibliography,nofootinbib]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\begin{document}
+
+\title{How much does transport scheduling matter for atom replacement in repeated neutral-atom error correction?}
+
+\author{Sai Varshith}
+\affiliation{[COLLEGE NAME --- author to fill]}
+
+\date{\today}
+
+\begin{abstract}
+Neutral-atom error-correction experiments now replace lost atoms from a reservoir in every syndrome-extraction cycle, but the cost of doing so, and whether smarter transport scheduling reduces it, has not been quantified at the logical level. We build an open co-simulator that couples Stim with an atom-loss and replacement process, a transport-time model for crossed acousto-optic deflectors (AODs) and a loss-aware matching decoder, with hardware profiles taken verbatim from published experiments, and compare published replacement procedures with two new schedulers on held-out seeds with exactly paired shots. Replacing every detected vacancy every cycle is necessary (without it the logical memory fails within 1000 cycles in every lossy setting), and the time it takes, 6--31\% of the cycle, costs no measurable logical error: free instantaneous replacement and today's one-at-a-time refill fail on the same shots. Better transport therefore buys only clock rate, and on cited platforms little of it: our fewest-AOD-step batching shortens the cycle by 0.2--1.0\% relative to row-parallel refill, because software latency, imaging and fixed overheads dominate. Every policy that defers refills to save time is significantly worse in logical error, and prioritising holes by their damage to the code distance gives no gain over simple orders. Scheduling becomes a first-order lever only for fast cycles with many vacancies: in a scenario combining a 5-ms cycle with measured loss rates, batching saves 2.3--6.9\% at $d=7$--11 and, in a validated timing model, up to 24\% at $d=25$. The strongest published parallel-reloading algorithm is faster still, but only by re-placing occupied atoms; charging the required state transfer makes it slower and less accurate than batching on the measured slow platform.
+\end{abstract}
+
+\maketitle
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+Atom loss is a dominant error source in neutral-atom quantum error correction (QEC): it removes a qubit for every later gate until it is noticed and replaced~\cite{perrin2025,baranes2026,liu2026}. Recent experiments therefore replace lost atoms from a reservoir during repeated syndrome extraction: Atom Computing and collaborators refill vacated ancilla sites every cycle and reload their storage zone every tenth cycle for up to 90 toric-code cycles~\cite{ac2026toric,muniz2025}, and continuously reloaded arrays of thousands of atoms have been demonstrated~\cite{chiu2025,li2025}. Theory treats replacement as free and instantaneous~\cite{perrin2025,baranes2026,perrin2026}, while refilling vacant sites under real transport constraints has been named as an open challenge~\cite{kobayashi2025} and ``transport scheduling, zone coordination, and replenishment'' as open system-level problems~\cite{wang2026}.
+
+This paper asks a concrete question: how much of a QEC cycle does replacement cost on hardware with published parameters, which part of that cost is addressable by better transport scheduling (which sites to refill, when, and with which parallel moves of crossed acousto-optic deflectors, AODs), and how much better scheduling actually gains. We answer it with an open co-simulator that couples Stim circuit simulation with an atom-loss and replacement process and a loss-aware matching decoder, and with hardware profiles taken verbatim from experiments.
+
+%=====================================================================
+\section{Related work}
+%=====================================================================
+\emph{Loss-aware decoding and loss-detecting circuits.} Perrin, Jandura and Pupillo introduced loss detection units with a loss-aware matching decoder and found a loss threshold of about 2.6\% at vanishing depolarizing noise~\cite{perrin2025}; correlated loss can raise it further~\cite{perrin2026}. Baranes \emph{et al.} developed a delayed-erasure decoder and compared loss-detecting syndrome extraction schemes, noting that ``frequent replacement reduces logical error by halting loss propagation, but might extend circuit duration''~\cite{baranes2026}; replacement time is not simulated there. Envelope decoders with mid-round shuttling reach the optimal loss distance~\cite{liu2026}, loss biasing turns Rydberg errors into loss~\cite{pecorari2026}, and loss can be inferred without detection units~\cite{nishio2026}. All of these replace lost atoms instantly and at no cost.
+
+\emph{Replacement in experiments and architectures.} Atom Computing replace ancillas every cycle from a storage zone and reload it every tenth cycle; their software ``streams real-time instructions to individually move the necessary atoms''~\cite{muniz2025,ac2026toric}. Bluvstein \emph{et al.} refill ``target rows \dots sequentially with one parallel step per row''~\cite{bluvstein2025}. Continuous reloading supplies $10^4$--$10^5$ atoms per second~\cite{chiu2025,li2025}. Sharma \emph{et al.} design a loss-aware layout, router and decoder and conclude that reloading throughput must grow by orders of magnitude, but do not schedule refills~\cite{sharma2026}; Kobayashi and Nagayama avoid in-place refill by moving the logical qubit to a fresh array~\cite{kobayashi2025}. Aoyama and Ino choose the rows and columns of one parallel reloading step to maximise the fill rate of a storage array~\cite{aoyama2026}; the aro algorithm batches consecutive adjacent displacements~\cite{elsabeh2023}; CAST decides where loss risk is deposited~\cite{licast2026}; an FPGA unit performs occupancy detection and rearrangement scheduling for initial array assembly~\cite{murali2026}; and low-latency control stacks report the latency budget of a feedback cycle~\cite{dadpour2025}. Transport scheduling and replenishment are listed as open problems in~\cite{wang2026}, and a QEC system-stack proposal assigns ``whether the logical scheduler should request atom replacement from a reservoir region'' to a scheduler layer without specifying an algorithm~\cite{chen2026stack}. Single-AOD stroke schedules that implement logical gates by rearrangement were optimised in~\cite{hartweg2026}, with physical move metrics and no replacement. To our knowledge no work schedules replacement inside repeated QEC under a transport-time model and evaluates it at the logical level.
+
+%=====================================================================
+\section{Model}
+%=====================================================================
+\emph{Code and noise.} We simulate a rotated surface-code memory (Stim's standard circuit~\cite{gidney2021}, $d=3$--11, $\max(3d,10)$ rounds) with Pauli noise from published calibrations and decode with PyMatching~\cite{higgott2025}.
+
+\emph{Loss inside a stabilizer simulation.} Gates on a missing atom act as identity~\cite{perrin2025,baranes2026}. In the Pauli frame this is equivalent to known Pauli errors: a data atom lost after gate layer $k$ is an erasure (uniform random Pauli) right after layer $k$ and again at the start of every later round while the site is empty; a fresh atom is one more erasure; a missing ancilla yields a random measurement; and an ancilla lost after $k$ gates leaves the partial stabiliser it had applied with probability $1/2$. We compute the detector and observable effect of every such event exactly (one noiseless Stim run with one injected Pauli per shot); all are graph-like. The decoder receives certain erasures as edges of probability $1/2$ and uncertain loss locations with posterior weights, as in~\cite{perrin2025,ac2026toric}.
+
+\emph{Hardware profiles.} SLOW uses Atom Computing's calibrated error model and cycle timing (Table S1 and Extended Data Fig.~S1 of~\cite{ac2026toric}; software latency ``consistently below 10\,ms''~\cite{muniz2025}). FAST uses the 4.45-ms QEC round of~\cite{bluvstein2025} with the measurement, reset and pickup times and losses of~\cite{sharma2026}, the ancilla movement loss of~\cite{bluvstein2025}, and the software latency of~\cite{dadpour2025}. FAST\_ACLOSS is a scenario: FAST timing with Atom Computing's loss rates. A refill event costs software latency, a fixed overhead (SLOW only: the unexplained remainder of the measured 30-ms refill block), and one transfer pair plus bang-bang transit per AOD step.
+
+\emph{Metric.} For memories, logical error per second rewards slow cycles because neutral-atom errors are dominated by operations, not idling~\cite{ac2026toric}. We therefore report the pair (logical error per cycle $\varepsilon$, cycle time $T$) and test error differences with an exact McNemar test on shots that share all random numbers.
+
+%=====================================================================
+\section{Policies}
+%=====================================================================
+Policies see the detected empty sites after each cycle and return which to refill and how long that takes. Baselines: no replacement; ancilla-only; ORACLE (instant, free: the theory assumption); IDEAL-MOVES (real software and overhead, zero move time: a bound for any move scheduler); SEQ (one move per atom~\cite{muniz2025}); PAR (one step per target row~\cite{bluvstein2025}); AOYAMA (one row$\times$column block per cycle chosen by the method of~\cite{aoyama2026}; a line-by-line port of the authors' code, identical on 299 of 300 random instances); LAZY-2 (refill every second cycle).
+
+Ours. \emph{BATCH2D} refills every detected vacancy with the fewest legal two-dimensional AOD steps. With a reservoir that mirrors the code lattice, a step with row set $R$ and column set $C$ is legal if every intersection is a target or an empty lattice point; in the rotated surface code data sites lie at (odd, odd) and ancillas at (even, even) coordinates, so a data hole and an ancilla hole always share a step, as do holes on one line. \emph{BDB} adds a priority and a budget: each empty data site is ranked by how much filling it would restore the effective distance (shortest logical path on the decoder's graph with empty sites at zero weight), and at most $B$ steps are executed per cycle; the rest wait as known erasures. $B$ was chosen on development seeds by a rule fixed in advance; the ablations compare this priority with data-first, ancilla-first, boundary-first and random orderings.
+
+%=====================================================================
+\section{Results}
+%=====================================================================
+All results use held-out seeds that played no role in any design choice; the only tuned quantity, BDB's budget, was fixed on development seeds ($B=3$: smaller budgets were significantly worse there). Rounds are $\max(3d,10)$, with 4000 shots ($d\le7$), 3000 ($d=9$) or 2000 ($d=11$) per policy. Table~\ref{tab:main} summarises the cycle times; full tables, confidence intervals and raw per-shot outcomes are in the repository.
+
+\begin{table*}
+\caption{Held-out cycle time $T$ (ms) per replacement scheduler and the paired error comparison. SLOW and FAST are cited platforms; SCEN combines FAST timing with SLOW loss rates. ``Same shots'' means that the failing shots of SEQ, PAR and BATCH2D are identical (zero discordant shots), so their logical error per cycle is the same. Move share: fraction of $T$ spent moving atoms under PAR.}
+\label{tab:main}
+\begin{ruledtabular}
+\begin{tabular}{lrrrrrrrrrl}
+profile & $d$ & ORACLE & IDEAL-MOVES & SEQ & PAR & AOYAMA & AOYAMA-ST & BATCH2D & $\Delta T$ vs PAR & move share \\
+\hline
+SLOW & 5 & 163.8 & 182.0 & 184.3 & 184.2 & 183.5 & 185.1 & 183.8 & $-0.2\%$ & 1.2\% \\
+SLOW & 7 & 279.2 & 304.0 & 308.7 & 308.4 & 305.9 & 318.3 & 307.1 & $-0.4\%$ & 1.4\% \\
+SLOW & 9 & 429.5 & 456.8 & 465.1 & 464.3 & 458.9 & 502.8 & 461.6 & $-0.6\%$ & 1.6\% \\
+SLOW & 11 & 620.0 & 647.8 & 660.7 & 659.2 & 650.0 & 752.1 & 654.6 & $-0.7\%$ & 1.7\% \\
+FAST & 5 & 5.15 & 5.46 & 5.57 & 5.56 & 5.54 & 5.55 & 5.55 & $-0.2\%$ & 1.9\% \\
+FAST & 7 & 5.15 & 5.65 & 5.88 & 5.87 & 5.80 & 5.81 & 5.84 & $-0.5\%$ & 3.7\% \\
+FAST & 9 & 5.15 & 5.80 & 6.19 & 6.17 & 6.01 & 6.04 & 6.11 & $-1.0\%$ & 6.1\% \\
+SCEN & 5 & 5.15 & 5.69 & 5.95 & 5.94 & 5.85 & 5.92 & 5.89 & $-0.9\%$ & 4.1\% \\
+SCEN & 7 & 5.15 & 5.88 & 6.43 & 6.39 & 6.11 & 6.35 & 6.25 & $-2.3\%$ & 8.0\% \\
+SCEN & 9 & 5.15 & 5.95 & 6.91 & 6.82 & 6.22 & 6.72 & 6.52 & $-4.4\%$ & 12.8\% \\
+SCEN & 11 & 5.15 & 5.97 & 7.46 & 7.30 & 6.25 & 7.03 & 6.79 & $-6.9\%$ & 18.2\% \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\emph{Replacement is necessary.} Without replacement the memory fails within 1000 cycles with certainty in every lossy setting; ancilla-only replacement does not change that. Refilling every detected hole every cycle lowers $\varepsilon$ by 5--350$\times$ (SLOW $d=9$: 4.1\% to 0.067\% per cycle).
+
+\emph{Refill time costs no measurable logical error.} With exact pairing, ORACLE (zero refill time) differs from SEQ on at most 3 of 2000--4000 shots in every configuration, and SEQ, PAR, BATCH2D and IDEAL-MOVES fail on identical shots, although SEQ spends 6--31\% of the cycle refilling. Idle errors during refill are negligible next to gate errors, so a faster scheduler improves the logical clock rate, not $\varepsilon$.
+
+\emph{Little of the cycle is addressable on cited platforms.} On SLOW, moves are 1.2--1.7\% of the cycle under PAR; BATCH2D removes 24--47\% of the SEQ-to-IDEAL-MOVES move time and shortens the cycle by 0.2--0.7\%. On FAST, the saving is 0.2--1.0\%. Even a perfect move scheduler (IDEAL-MOVES) would gain only 1.2--6\% over PAR, because software latency, fixed overheads and, on SLOW, imaging and the storage-zone reload dominate.
+
+\emph{Deferral does not pay.} Refilling every second cycle (LAZY-2) saves 3--10\% of the cycle but is significantly worse than SEQ in 6 of 8 lossy configurations (up to $2\times$ in $\varepsilon$). BDB with one batch per cycle saves 0.5--8\% and raises $\varepsilon$ 4--16$\times$; with two batches it saves 0.1--4\% and is significantly worse at SCEN $d=11$ ($p=0.039$); with the dev-chosen three batches it matches BATCH2D. With $B=3$, the distance-aware priority, data-first, ancilla-first, boundary-first and random orders are statistically indistinguishable (all $p\ge0.22$). An empty data site is an erasure in every round it stays empty, which outweighs the time saved.
+
+\emph{Comparison with the strongest published algorithm.} AOYAMA is faster than BATCH2D everywhere because one row$\times$column block also re-places occupied atoms, which is free in a storage array but not in a code patch. Charging the state transfer of re-placed data atoms (AOYAMA-ST) makes it slower than BATCH2D on SLOW at every distance (752 vs 655\,ms at $d=11$) and in the scenario up to $d=11$, and significantly worse in $\varepsilon$ in 4 of 11 configurations (e.g.\ SLOW $d=11$: 36 vs 21 failures, $p<0.01$). On FAST, where few data atoms are re-placed, it remains 0--1.1\% faster with no measurable error difference.
+
+\emph{Where scheduling matters.} A timing-only model using the same policy code, with vacancy rates calibrated on development runs and matching the held-out co-simulation within 1.3\%, extends the analysis to $d=25$ (Fig.~\ref{fig:scaling}). PAR's move share stays below 2\% on SLOW, but grows to 34\% on FAST and 53\% in the scenario, where BATCH2D saves 8.5\% and 24.4\% of the cycle. In the timing model AOYAMA-ST overtakes BATCH2D at FAST $d\ge9$ and SCEN $d\ge15$. One-at-a-time sensitivity at SCEN $d=9$ (BATCH2D vs PAR, base $-4.4\%$, failing shots identical in every variant): zero software latency $-5.0\%$, reservoir 100\,\textmu m away $-6.4\%$, slower transport ($a_{\max}=891$\,m/s$^2$) $-7.7\%$, doubled loss $-8.8\%$, halved loss $-1.9\%$, 9.3-ms waveform streaming $-2.0\%$.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{../results/q4/fig_scaling.png}
+\caption{Timing-only regime map: share of the cycle spent on moves and BATCH2D's saving vs PAR as a function of code distance for the three profiles.}
+\label{fig:scaling}
+\end{figure}
+
+%=====================================================================
+\section{Limitations}
+%=====================================================================
+\begin{itemize}
+\item \emph{Decoder.} Our loss-aware matching decoder reproduces a loss threshold of 1.4--1.6\% per atom per gate, against about 2.6\% in~\cite{perrin2025}; with the loss location known it reaches 2.2--2.5\%. The gap comes from correlated hook errors of ancillas lost mid-round, which a matching decoder receives as independent edges, and from a different gate order. All policies are decoded identically and the gate conclusions held with both decoders, but absolute logical error rates are pessimistic.
+\item \emph{Timing.} Refill durations on the fast profile come from an architecture study~\cite{sharma2026} because~\cite{bluvstein2025} does not state one; the 30-ms refill block of~\cite{ac2026toric} contains about 18\,ms we cannot attribute. Transit uses a bang-bang profile from a reservoir row and ignores path clearance over the array (identical for all policies).
+\item \emph{Scenario.} FAST\_ACLOSS, where scheduling matters most, combines two measured platforms and is not itself a measured machine.
+\item \emph{Pairing.} All policies consume the same random numbers site by site (every policy-dependent coin is drawn as a fixed-shape array each round; policy randomness has its own stream), so two policies that refill the same sites fail on the same shots. An earlier version drew these coins one at a time, which decorrelated the policies after the first refill and produced noise-level inversions (e.g.\ the free ORACLE appearing worse than SEQ); those results are archived and superseded. Pairing is exact only while two policies' occupancies agree; deferral policies diverge after the first deferred hole.
+\item \emph{AOD model.} BATCH2D assumes a reservoir that mirrors the code lattice and that a step's legality depends only on its intersections. AOYAMA's re-placed atoms are modelled with a state-transfer cost we derived (one gate layer, two CZ gates); the original paper targets storage arrays without QEC.
+\item \emph{Scale.} Decoding is limited to $d\le 11$; larger distances are analysed for time only, with a vacancy model calibrated on development runs.
+\item \emph{Memory only.} We simulate a single logical memory; logical gates, multiple patches and continuous reservoir supply are not modelled.
+\end{itemize}
+
+%=====================================================================
+\section{Conclusion}
+%=====================================================================
+On published neutral-atom hardware, the time spent replacing lost atoms during repeated error correction is real (6--31\% of the cycle) but harmless to the logical error per cycle, and it is dominated by latency and overheads that no move scheduler touches. Refilling every vacancy every cycle, as current experiments do, is the right policy: every deferral we tried costs significantly more logical error than it saves in time, and damage-aware priorities add nothing. What remains is a clock-rate optimisation whose value depends on hardware: about 1\% today, and 5--25\% for fast cycles with many vacancies per cycle, where batching vacancies into the fewest legal AOD steps is the lever. A natural next step is a block planner in the spirit of~\cite{aoyama2026} that never re-places occupied data atoms, which would combine the speed of block moves with the safety of vacancy-only refill.
+
+\section*{Code and data availability}
+Code, raw results and scripts: \url{https://github.com/[AUTHOR-TO-FILL]/atomsort}, branch \texttt{qec} (commit \texttt{[HASH-TO-FILL]}).
+
+\bibliography{refs_qec}
+\end{document}

@@ -1,0 +1,5 @@
+dev slow d=9 PAR                    eps=0.0679% [0.0456,0.0903] fails=36 T=464.234 ms moves=7.508 atoms=3.84 (23s)
+dev slow d=9 BATCH2D                eps=0.0755% [0.0520,0.0993] fails=40 T=461.551 ms moves=4.814 atoms=3.84 (24s)
+dev slow d=9 BDB-distance-B1        eps=0.2467% [0.2025,0.2919] fails=125 T=459.393 ms moves=2.154 atoms=3.29 (69s)
+dev slow d=9 BDB-distance-B2        eps=0.0930% [0.0668,0.1195] fails=49 T=460.973 ms moves=3.977 atoms=3.78 (47s)
+dev slow d=9 BDB-distance-B3        eps=0.0564% [0.0362,0.0768] fails=30 T=461.429 ms moves=4.645 atoms=3.83 (42s)

@@ -1,0 +1,4 @@
+dev fast_aoyst d=9 PAR                    eps=0.0000% [0.0000,0.0000] fails=0 T=6.178 ms moves=0.376 atoms=1.57 (26s)
+dev fast_aoyst d=9 BATCH2D                eps=0.0000% [0.0000,0.0000] fails=0 T=6.115 ms moves=0.314 atoms=1.57 (25s)
+dev fast_aoyst d=9 AOYAMA                 eps=0.0000% [0.0000,0.0000] fails=0 T=6.008 ms moves=0.208 atoms=2.65 (42s)
+dev fast_aoyst d=9 AOYAMA-ST              eps=0.0000% [0.0000,0.0000] fails=0 T=6.043 ms moves=0.240 atoms=2.65 (41s)

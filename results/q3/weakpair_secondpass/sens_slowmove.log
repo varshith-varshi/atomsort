@@ -1,0 +1,7 @@
+heldout fast_acloss_sens_slowmove d=9 ORACLE                 eps=0.0261% [0.0124,0.0399] fails=14 T=5.150 ms moves=0.000 atoms=3.78 (52s)
+heldout fast_acloss_sens_slowmove d=9 IDEAL-MOVES            eps=0.0280% [0.0138,0.0422] fails=15 T=5.953 ms moves=0.000 atoms=3.79 (57s)
+heldout fast_acloss_sens_slowmove d=9 SEQ                    eps=0.0336% [0.0181,0.0493] fails=18 T=7.884 ms moves=1.931 atoms=3.79 (43s)
+heldout fast_acloss_sens_slowmove d=9 PAR                    eps=0.0412% [0.0240,0.0586] fails=22 T=7.710 ms moves=1.758 atoms=3.79 (41s)
+heldout fast_acloss_sens_slowmove d=9 AOYAMA                 eps=0.0242% [0.0111,0.0375] fails=13 T=6.500 ms moves=0.547 atoms=8.35 (73s)
+heldout fast_acloss_sens_slowmove d=9 BATCH2D                eps=0.0374% [0.0210,0.0539] fails=20 T=7.120 ms moves=1.168 atoms=3.79 (36s)
+heldout fast_acloss_sens_slowmove d=9 BDB-distance-B3        eps=0.0393% [0.0225,0.0562] fails=21 T=7.086 ms moves=1.132 atoms=3.79 (72s)

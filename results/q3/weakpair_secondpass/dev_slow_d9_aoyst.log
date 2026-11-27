@@ -1,0 +1,4 @@
+dev slow_aoyst d=9 PAR                    eps=0.0871% [0.0665,0.1080] fails=69 T=464.283 ms moves=7.530 atoms=3.85 (48s)
+dev slow_aoyst d=9 BATCH2D                eps=0.0666% [0.0486,0.0847] fails=53 T=461.575 ms moves=4.821 atoms=3.85 (50s)
+dev slow_aoyst d=9 AOYAMA                 eps=0.1105% [0.0871,0.1342] fails=87 T=458.877 ms moves=2.122 atoms=8.56 (65s)
+dev slow_aoyst d=9 AOYAMA-ST              eps=0.0820% [0.0619,0.1022] fails=65 T=502.999 ms moves=46.225 atoms=8.68 (65s)

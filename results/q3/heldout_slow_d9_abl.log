@@ -1,0 +1,8 @@
+heldout slow_abl d=9 BATCH2D                eps=0.0666% [0.0486,0.0847] fails=53 T=461.577 ms moves=4.823 atoms=3.86 (61s)
+heldout slow_abl d=9 BDB-distance-B1        eps=0.2502% [0.2138,0.2873] fails=190 T=459.408 ms moves=2.155 atoms=3.30 (137s)
+heldout slow_abl d=9 BDB-distance-B2        eps=0.0807% [0.0608,0.1008] fails=64 T=460.983 ms moves=3.979 atoms=3.79 (89s)
+heldout slow_abl d=9 BDB-distance-B3        eps=0.0666% [0.0486,0.0847] fails=53 T=461.477 ms moves=4.663 atoms=3.85 (74s)
+heldout slow_abl d=9 BDB-data-first-B3      eps=0.0666% [0.0486,0.0847] fails=53 T=461.476 ms moves=4.663 atoms=3.85 (40s)
+heldout slow_abl d=9 BDB-ancilla-first-B3   eps=0.0666% [0.0486,0.0847] fails=53 T=461.476 ms moves=4.663 atoms=3.85 (36s)
+heldout slow_abl d=9 BDB-boundary-first-B3  eps=0.0717% [0.0530,0.0906] fails=57 T=461.480 ms moves=4.664 atoms=3.85 (37s)
+heldout slow_abl d=9 BDB-random-B3          eps=0.0666% [0.0486,0.0847] fails=53 T=461.474 ms moves=4.659 atoms=3.85 (34s)

@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# Q3/Q4 held-out evaluation (seeds 600000+, used once). BDB budget B = 2 fixed on dev (experiments/q3/run_dev.sh,
+# Q3/Q4 held-out evaluation (seeds 600000+, used once). BDB budget B chosen on dev (experiments/q3/run_dev.sh,
 # rule: largest time saving with eps not significantly worse than BATCH2D).
 set -e
 cd "$(dirname "$0")/../.."
 export PYTHONPATH=.
-MAIN=NONE,ANC-ONLY,ORACLE,IDEAL-MOVES,SEQ,PAR,AOYAMA,LAZY-2,BATCH2D,BDB-distance-B2
-ABL=BATCH2D,BDB-distance-B1,BDB-distance-B2,BDB-distance-B3,BDB-data-first-B2,BDB-ancilla-first-B2,BDB-boundary-first-B2,BDB-random-B2
-SENS=ORACLE,IDEAL-MOVES,SEQ,PAR,AOYAMA,BATCH2D,BDB-distance-B2
+B=${BDB_B:?set BDB_B from experiments/q3/select_budget.py}
+MAIN=NONE,ANC-ONLY,ORACLE,IDEAL-MOVES,SEQ,PAR,AOYAMA,LAZY-2,BATCH2D,BDB-distance-B$B
+ABL=BATCH2D,BDB-distance-B1,BDB-distance-B2,BDB-distance-B3,BDB-data-first-B$B,BDB-ancilla-first-B$B,BDB-boundary-first-B$B,BDB-random-B$B
+SENS=ORACLE,IDEAL-MOVES,SEQ,PAR,AOYAMA,BATCH2D,BDB-distance-B$B
 shots() { case $1 in 11) echo 2000;; 9) echo 3000;; *) echo 4000;; esac; }
 run() { .venv/bin/python -m experiments.q3.run --set heldout "$@"; }
 # main

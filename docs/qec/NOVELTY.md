@@ -152,3 +152,17 @@ close most of it. Otherwise **stop** and report "simple parallel refill is near-
 - For #3, #5, #7, #9 and #11 some sections came only as summaries. Their [S] numbers are not used as parameters.
 - The PRX published version of #2 was not compared with arXiv v1.
 - Perrin et al.'s code link (Zenodo) is unverified.
+
+## Addendum (2026-11-27): novelty re-check before writing the paper (user decision 6)
+
+Searched for work since September 2026 on atom replacement / refill scheduling during QEC (three broad web searches;
+two new candidates read from the arXiv HTML by a reader agent, quotes checked against the abstract pages):
+
+| paper | what it does | closes our gap? |
+|---|---|---|
+| Hartweg, Piñeiro Orioli, Perrin, Crew (QPerfect), arXiv:2607.28149, "Efficient atom rearrangements for QEC primitives with a single AOD" (Jul/Aug 2026) | AOD "stroke" schedules (shear/rotate/reflect) that implement logical gates (transversal H, fold-transversal S) on the rotated surface code; O(log d) strokes, O(d^{1/3}) constant-jerk time | **No.** No lost atoms, no refill, no logical error rate (physical move metrics only). Useful related work for AOD stroke parallelism. |
+| Chen et al., arXiv:2605.30765, "Real-Time QEC System Stack" (May 2026, white paper) | six-layer architecture; says a frame manager should track occupancy and decide "whether the logical scheduler should request atom replacement from a reservoir region" | **No.** An interface/position statement; no algorithm, its benchmarks explicitly omit atom loss. Supports the claim that the scheduling layer is recognised but unaddressed. |
+
+No paper found (search index up to late Nov 2026) that schedules refill moves under an AOD time model and evaluates
+the result with a loss-aware decoder. The gap stated above stands. Caveat: web search indexes lag arXiv by weeks;
+a direct listing scan of quant-ph Oct–Nov 2026 was not possible from this environment.

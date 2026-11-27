@@ -23,7 +23,7 @@ SEEDS = json.load(open(os.path.join(HERE, "..", "seedsets_qec.json")))
 
 def make(name):
     simple = {"NONE": P.NoRefill, "ANC-ONLY": P.AncOnly, "ORACLE": P.Oracle, "IDEAL-MOVES": P.IdealMoves,
-              "SEQ": P.Seq, "PAR": P.Par, "AOYAMA": P.Aoyama, "BATCH2D": P.Batch2D}
+              "SEQ": P.Seq, "PAR": P.Par, "AOYAMA": P.Aoyama, "AOYAMA-ST": P.AoyamaST, "BATCH2D": P.Batch2D}
     if name in simple:
         return simple[name]()
     if name.startswith("LAZY-"):

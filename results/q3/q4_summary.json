@@ -1,0 +1,1212 @@
+[
+ {
+  "profile": "fast",
+  "d": 5,
+  "policy": "NONE",
+  "eps": 5.003503387057684e-05,
+  "T": 5.15,
+  "p_vs_seq": 0.5,
+  "sign": 1,
+  "closure": ""
+ },
+ {
+  "profile": "fast",
+  "d": 5,
+  "policy": "ANC-ONLY",
+  "eps": 3.3348898920926295e-05,
+  "T": 5.49938466949631,
+  "p_vs_seq": 1.0,
+  "sign": 1,
+  "closure": "60%"
+ },
+ {
+  "profile": "fast",
+  "d": 5,
+  "policy": "ORACLE",
+  "eps": 1.6670556809095238e-05,
+  "T": 5.15,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": ""
+ },
+ {
+  "profile": "fast",
+  "d": 5,
+  "policy": "IDEAL-MOVES",
+  "eps": 1.6670556809095238e-05,
+  "T": 5.455901000000001,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "100%"
+ },
+ {
+  "profile": "fast",
+  "d": 5,
+  "policy": "SEQ",
+  "eps": 1.6670556809095238e-05,
+  "T": 5.565183138480637,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "0%"
+ },
+ {
+  "profile": "fast",
+  "d": 5,
+  "policy": "PAR",
+  "eps": 1.6670556809095238e-05,
+  "T": 5.562483872433634,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "2%"
+ },
+ {
+  "profile": "fast",
+  "d": 5,
+  "policy": "AOYAMA",
+  "eps": 1.6670556809095238e-05,
+  "T": 5.544800436287736,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "19%"
+ },
+ {
+  "profile": "fast",
+  "d": 5,
+  "policy": "LAZY-2",
+  "eps": 1.6670556809095238e-05,
+  "T": 5.478827814069502,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "79%"
+ },
+ {
+  "profile": "fast",
+  "d": 5,
+  "policy": "BATCH2D",
+  "eps": 1.6670556809095238e-05,
+  "T": 5.553936633510512,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "10%"
+ },
+ {
+  "profile": "fast",
+  "d": 5,
+  "policy": "BDB-distance-B3",
+  "eps": 1.6670556809095238e-05,
+  "T": 5.553924508919048,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "10%"
+ },
+ {
+  "profile": "fast",
+  "d": 5,
+  "policy": "AOYAMA-ST",
+  "eps": 1.6670556809095238e-05,
+  "T": 5.54695126962107,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "17%"
+ },
+ {
+  "profile": "fast",
+  "d": 7,
+  "policy": "NONE",
+  "eps": 1.1907597294524841e-05,
+  "T": 5.15,
+  "p_vs_seq": 1.0,
+  "sign": -1,
+  "closure": ""
+ },
+ {
+  "profile": "fast",
+  "d": 7,
+  "policy": "ANC-ONLY",
+  "eps": 1.1907597294524841e-05,
+  "T": 5.771199488032698,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "48%"
+ },
+ {
+  "profile": "fast",
+  "d": 7,
+  "policy": "ORACLE",
+  "eps": 1.1907597294524841e-05,
+  "T": 5.15,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": ""
+ },
+ {
+  "profile": "fast",
+  "d": 7,
+  "policy": "IDEAL-MOVES",
+  "eps": 1.1907597294524841e-05,
+  "T": 5.651420238095239,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "100%"
+ },
+ {
+  "profile": "fast",
+  "d": 7,
+  "policy": "SEQ",
+  "eps": 1.1907597294524841e-05,
+  "T": 5.879915427891393,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "0%"
+ },
+ {
+  "profile": "fast",
+  "d": 7,
+  "policy": "PAR",
+  "eps": 1.1907597294524841e-05,
+  "T": 5.871272069020149,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "4%"
+ },
+ {
+  "profile": "fast",
+  "d": 7,
+  "policy": "AOYAMA",
+  "eps": 1.1907597294524841e-05,
+  "T": 5.804530785815781,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "33%"
+ },
+ {
+  "profile": "fast",
+  "d": 7,
+  "policy": "LAZY-2",
+  "eps": 1.1907597294524841e-05,
+  "T": 5.681098683515741,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "87%"
+ },
+ {
+  "profile": "fast",
+  "d": 7,
+  "policy": "BATCH2D",
+  "eps": 1.1907597294524841e-05,
+  "T": 5.84412175209119,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "16%"
+ },
+ {
+  "profile": "fast",
+  "d": 7,
+  "policy": "BDB-distance-B3",
+  "eps": 1.1907597294524841e-05,
+  "T": 5.844413191977663,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "16%"
+ },
+ {
+  "profile": "fast",
+  "d": 7,
+  "policy": "AOYAMA-ST",
+  "eps": 1.1907597294524841e-05,
+  "T": 5.8146874108234785,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "29%"
+ },
+ {
+  "profile": "fast",
+  "d": 9,
+  "policy": "NONE",
+  "eps": 1.2349643552400646e-05,
+  "T": 5.15,
+  "p_vs_seq": 1.0,
+  "sign": 1,
+  "closure": ""
+ },
+ {
+  "profile": "fast",
+  "d": 9,
+  "policy": "ANC-ONLY",
+  "eps": 0.0,
+  "T": 6.04329639169229,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "38%"
+ },
+ {
+  "profile": "fast",
+  "d": 9,
+  "policy": "ORACLE",
+  "eps": 0.0,
+  "T": 5.15,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": ""
+ },
+ {
+  "profile": "fast",
+  "d": 9,
+  "policy": "IDEAL-MOVES",
+  "eps": 0.0,
+  "T": 5.799713333333335,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "100%"
+ },
+ {
+  "profile": "fast",
+  "d": 9,
+  "policy": "SEQ",
+  "eps": 0.0,
+  "T": 6.193546309946618,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "0%"
+ },
+ {
+  "profile": "fast",
+  "d": 9,
+  "policy": "PAR",
+  "eps": 0.0,
+  "T": 6.173753546286425,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "5%"
+ },
+ {
+  "profile": "fast",
+  "d": 9,
+  "policy": "AOYAMA",
+  "eps": 0.0,
+  "T": 6.007806722429806,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "47%"
+ },
+ {
+  "profile": "fast",
+  "d": 9,
+  "policy": "LAZY-2",
+  "eps": 0.0,
+  "T": 5.86939720502784,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "82%"
+ },
+ {
+  "profile": "fast",
+  "d": 9,
+  "policy": "BATCH2D",
+  "eps": 0.0,
+  "T": 6.112553666095813,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "21%"
+ },
+ {
+  "profile": "fast",
+  "d": 9,
+  "policy": "BDB-distance-B3",
+  "eps": 0.0,
+  "T": 6.113864147003936,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "20%"
+ },
+ {
+  "profile": "fast",
+  "d": 9,
+  "policy": "AOYAMA-ST",
+  "eps": 0.0,
+  "T": 6.038599647315451,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "39%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 5,
+  "policy": "NONE",
+  "eps": 0.01319685377607438,
+  "T": 5.15,
+  "p_vs_seq": 5.916795897570186e-137,
+  "sign": 1,
+  "closure": ""
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 5,
+  "policy": "ANC-ONLY",
+  "eps": 0.009476237533111775,
+  "T": 5.6649366004818305,
+  "p_vs_seq": 2.5989551745549043e-92,
+  "sign": 1,
+  "closure": "111%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 5,
+  "policy": "ORACLE",
+  "eps": 0.001619543799545875,
+  "T": 5.15,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": ""
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 5,
+  "policy": "IDEAL-MOVES",
+  "eps": 0.001619543799545875,
+  "T": 5.694042666666667,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "100%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 5,
+  "policy": "SEQ",
+  "eps": 0.001619543799545875,
+  "T": 5.949124700415692,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "0%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 5,
+  "policy": "PAR",
+  "eps": 0.001619543799545875,
+  "T": 5.938300589729051,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "4%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 5,
+  "policy": "AOYAMA",
+  "eps": 0.001619543799545875,
+  "T": 5.853807032389438,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "37%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 5,
+  "policy": "LAZY-2",
+  "eps": 0.002235280237229964,
+  "T": 5.7051927850973545,
+  "p_vs_seq": 3.1081526685738936e-08,
+  "sign": 1,
+  "closure": "96%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 5,
+  "policy": "BATCH2D",
+  "eps": 0.001619543799545875,
+  "T": 5.8875630650583295,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "24%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 5,
+  "policy": "BDB-distance-B3",
+  "eps": 0.001619543799545875,
+  "T": 5.887602085724331,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "24%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 5,
+  "policy": "AOYAMA-ST",
+  "eps": 0.0016369892093610061,
+  "T": 5.917218541887522,
+  "p_vs_seq": 1.0,
+  "sign": 1,
+  "closure": "13%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 7,
+  "policy": "NONE",
+  "eps": 0.025541558303444734,
+  "T": 5.15,
+  "p_vs_seq": 0.0,
+  "sign": 1,
+  "closure": ""
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 7,
+  "policy": "ANC-ONLY",
+  "eps": 0.014075622022784173,
+  "T": 6.027396897237575,
+  "p_vs_seq": 3.1682212401764366e-202,
+  "sign": 1,
+  "closure": "74%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 7,
+  "policy": "ORACLE",
+  "eps": 0.000983387952906034,
+  "T": 5.15,
+  "p_vs_seq": 1.0,
+  "sign": -1,
+  "closure": ""
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 7,
+  "policy": "IDEAL-MOVES",
+  "eps": 0.0009957738801645855,
+  "T": 5.883197142857146,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "100%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 7,
+  "policy": "SEQ",
+  "eps": 0.0009957738801645855,
+  "T": 6.4300034530558445,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "0%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 7,
+  "policy": "PAR",
+  "eps": 0.0009957738801645855,
+  "T": 6.39389567784764,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "7%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 7,
+  "policy": "AOYAMA",
+  "eps": 0.0010081659591703596,
+  "T": 6.111832134639792,
+  "p_vs_seq": 1.0,
+  "sign": 1,
+  "closure": "58%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 7,
+  "policy": "LAZY-2",
+  "eps": 0.001082647971516748,
+  "T": 5.985415902205231,
+  "p_vs_seq": 0.3367836351899315,
+  "sign": 1,
+  "closure": "81%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 7,
+  "policy": "BATCH2D",
+  "eps": 0.0009957738801645855,
+  "T": 6.245390551594248,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "34%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 7,
+  "policy": "BDB-distance-B3",
+  "eps": 0.000983387952906034,
+  "T": 6.2447534400115545,
+  "p_vs_seq": 1.0,
+  "sign": -1,
+  "closure": "34%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 7,
+  "policy": "AOYAMA-ST",
+  "eps": 0.001082647971516748,
+  "T": 6.349532129467914,
+  "p_vs_seq": 0.015625,
+  "sign": 1,
+  "closure": "15%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 9,
+  "policy": "NONE",
+  "eps": 0.035280183124864195,
+  "T": 5.15,
+  "p_vs_seq": 0.0,
+  "sign": 1,
+  "closure": ""
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 9,
+  "policy": "ANC-ONLY",
+  "eps": 0.024020229803741355,
+  "T": 6.362575318067288,
+  "p_vs_seq": 0.0,
+  "sign": 1,
+  "closure": "57%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 9,
+  "policy": "ORACLE",
+  "eps": 0.00026102303546626793,
+  "T": 5.15,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": ""
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 9,
+  "policy": "IDEAL-MOVES",
+  "eps": 0.00026102303546626793,
+  "T": 5.952081481481485,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "100%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 9,
+  "policy": "SEQ",
+  "eps": 0.00026102303546626793,
+  "T": 6.908896709314796,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "0%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 9,
+  "policy": "PAR",
+  "eps": 0.00026102303546626793,
+  "T": 6.824020226322561,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "9%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 9,
+  "policy": "AOYAMA",
+  "eps": 0.00026102303546626793,
+  "T": 6.217364983485359,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "72%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 9,
+  "policy": "LAZY-2",
+  "eps": 0.0004876134735805615,
+  "T": 6.3025163362485825,
+  "p_vs_seq": 0.00012111663818359375,
+  "sign": 1,
+  "closure": "63%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 9,
+  "policy": "BATCH2D",
+  "eps": 0.00026102303546626793,
+  "T": 6.524054436421403,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "40%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 9,
+  "policy": "BDB-distance-B3",
+  "eps": 0.00024851267157594004,
+  "T": 6.508180737234663,
+  "p_vs_seq": 1.0,
+  "sign": -1,
+  "closure": "42%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 9,
+  "policy": "AOYAMA-ST",
+  "eps": 0.00026102303546626793,
+  "T": 6.719892217362327,
+  "p_vs_seq": 1.0,
+  "sign": -1,
+  "closure": "20%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 11,
+  "policy": "NONE",
+  "eps": 0.060668780420029045,
+  "T": 5.149999999999997,
+  "p_vs_seq": 1.53979278458853e-287,
+  "sign": 1,
+  "closure": ""
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 11,
+  "policy": "ANC-ONLY",
+  "eps": 0.0504042848380285,
+  "T": 6.67789317656503,
+  "p_vs_seq": 1.1907440834051646e-284,
+  "sign": 1,
+  "closure": "53%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 11,
+  "policy": "ORACLE",
+  "eps": 0.00016756202819873112,
+  "T": 5.149999999999997,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": ""
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 11,
+  "policy": "IDEAL-MOVES",
+  "eps": 0.00016756202819873112,
+  "T": 5.967552424242426,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "100%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 11,
+  "policy": "SEQ",
+  "eps": 0.00016756202819873112,
+  "T": 7.464252685442272,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "0%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 11,
+  "policy": "PAR",
+  "eps": 0.00016756202819873112,
+  "T": 7.2965174113030855,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "11%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 11,
+  "policy": "AOYAMA",
+  "eps": 0.00016756202819873112,
+  "T": 6.253738717685256,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "81%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 11,
+  "policy": "LAZY-2",
+  "eps": 0.000306007946935416,
+  "T": 6.685364723887966,
+  "p_vs_seq": 0.01171875,
+  "sign": 1,
+  "closure": "52%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 11,
+  "policy": "BATCH2D",
+  "eps": 0.00016756202819873112,
+  "T": 6.793028864404709,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "45%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 11,
+  "policy": "BDB-distance-B3",
+  "eps": 0.00018288444261149728,
+  "T": 6.704152319392946,
+  "p_vs_seq": 1.0,
+  "sign": 1,
+  "closure": "51%"
+ },
+ {
+  "profile": "fast_acloss",
+  "d": 11,
+  "policy": "AOYAMA-ST",
+  "eps": 0.00019822190297208442,
+  "T": 7.025974318209434,
+  "p_vs_seq": 0.5,
+  "sign": 1,
+  "closure": "29%"
+ },
+ {
+  "profile": "slow",
+  "d": 5,
+  "policy": "NONE",
+  "eps": 0.013391293676711546,
+  "T": 163.76875,
+  "p_vs_seq": 2.7455759279400428e-99,
+  "sign": 1,
+  "closure": ""
+ },
+ {
+  "profile": "slow",
+  "d": 5,
+  "policy": "ANC-ONLY",
+  "eps": 0.010448211638443117,
+  "T": 178.09712544120632,
+  "p_vs_seq": 5.275711879055653e-75,
+  "sign": 1,
+  "closure": "273%"
+ },
+ {
+  "profile": "slow",
+  "d": 5,
+  "policy": "ORACLE",
+  "eps": 0.0028799342165652386,
+  "T": 163.76875,
+  "p_vs_seq": 1.0,
+  "sign": -1,
+  "closure": ""
+ },
+ {
+  "profile": "slow",
+  "d": 5,
+  "policy": "IDEAL-MOVES",
+  "eps": 0.0028980093384810557,
+  "T": 182.02906857267124,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "100%"
+ },
+ {
+  "profile": "slow",
+  "d": 5,
+  "policy": "SEQ",
+  "eps": 0.0028980093384810557,
+  "T": 184.3000938612035,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "0%"
+ },
+ {
+  "profile": "slow",
+  "d": 5,
+  "policy": "PAR",
+  "eps": 0.0028980093384810557,
+  "T": 184.20345185695487,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "4%"
+ },
+ {
+  "profile": "slow",
+  "d": 5,
+  "policy": "AOYAMA",
+  "eps": 0.0028799342165652386,
+  "T": 183.4453926270979,
+  "p_vs_seq": 1.0,
+  "sign": -1,
+  "closure": "38%"
+ },
+ {
+  "profile": "slow",
+  "d": 5,
+  "policy": "LAZY-2",
+  "eps": 0.0032797285409835175,
+  "T": 177.161516260569,
+  "p_vs_seq": 0.009853448195259268,
+  "sign": 1,
+  "closure": "314%"
+ },
+ {
+  "profile": "slow",
+  "d": 5,
+  "policy": "BATCH2D",
+  "eps": 0.0028980093384810557,
+  "T": 183.74840767319105,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "24%"
+ },
+ {
+  "profile": "slow",
+  "d": 5,
+  "policy": "BDB-distance-B3",
+  "eps": 0.0028980093384810557,
+  "T": 183.7500748900539,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "24%"
+ },
+ {
+  "profile": "slow",
+  "d": 5,
+  "policy": "AOYAMA-ST",
+  "eps": 0.002952289978501499,
+  "T": 185.1427415786268,
+  "p_vs_seq": 0.375,
+  "sign": 1,
+  "closure": "-37%"
+ },
+ {
+  "profile": "slow",
+  "d": 7,
+  "policy": "NONE",
+  "eps": 0.022907169407496875,
+  "T": 279.1830357142859,
+  "p_vs_seq": 3.0622705002798013e-277,
+  "sign": 1,
+  "closure": ""
+ },
+ {
+  "profile": "slow",
+  "d": 7,
+  "policy": "ANC-ONLY",
+  "eps": 0.014933561765255288,
+  "T": 302.01148511812016,
+  "p_vs_seq": 1.226040898037601e-195,
+  "sign": 1,
+  "closure": "141%"
+ },
+ {
+  "profile": "slow",
+  "d": 7,
+  "policy": "ORACLE",
+  "eps": 0.0013954062669015443,
+  "T": 279.1830357142859,
+  "p_vs_seq": 0.5,
+  "sign": 1,
+  "closure": ""
+ },
+ {
+  "profile": "slow",
+  "d": 7,
+  "policy": "IDEAL-MOVES",
+  "eps": 0.0013702407371835035,
+  "T": 303.9799916452416,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "100%"
+ },
+ {
+  "profile": "slow",
+  "d": 7,
+  "policy": "SEQ",
+  "eps": 0.0013702407371835035,
+  "T": 308.74439879740953,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "0%"
+ },
+ {
+  "profile": "slow",
+  "d": 7,
+  "policy": "PAR",
+  "eps": 0.0013702407371835035,
+  "T": 308.4196823979378,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "7%"
+ },
+ {
+  "profile": "slow",
+  "d": 7,
+  "policy": "AOYAMA",
+  "eps": 0.001382820326741474,
+  "T": 305.91690307016404,
+  "p_vs_seq": 1.0,
+  "sign": 1,
+  "closure": "59%"
+ },
+ {
+  "profile": "slow",
+  "d": 7,
+  "policy": "LAZY-2",
+  "eps": 0.001724891527742467,
+  "T": 296.1832454709735,
+  "p_vs_seq": 0.00017512673440589485,
+  "sign": 1,
+  "closure": "264%"
+ },
+ {
+  "profile": "slow",
+  "d": 7,
+  "policy": "BATCH2D",
+  "eps": 0.0013702407371835035,
+  "T": 307.0999779821186,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "35%"
+ },
+ {
+  "profile": "slow",
+  "d": 7,
+  "policy": "BDB-distance-B3",
+  "eps": 0.0013702407371835035,
+  "T": 307.12122750234215,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "34%"
+ },
+ {
+  "profile": "slow",
+  "d": 7,
+  "policy": "AOYAMA-ST",
+  "eps": 0.0014836862185473865,
+  "T": 318.303630611963,
+  "p_vs_seq": 0.01171875,
+  "sign": 1,
+  "closure": "-201%"
+ },
+ {
+  "profile": "slow",
+  "d": 9,
+  "policy": "NONE",
+  "eps": 0.040986588425533155,
+  "T": 429.5131944444446,
+  "p_vs_seq": 0.0,
+  "sign": 1,
+  "closure": ""
+ },
+ {
+  "profile": "slow",
+  "d": 9,
+  "policy": "ANC-ONLY",
+  "eps": 0.027534923714328308,
+  "T": 458.71140267198297,
+  "p_vs_seq": 0.0,
+  "sign": 1,
+  "closure": "76%"
+ },
+ {
+  "profile": "slow",
+  "d": 9,
+  "policy": "ORACLE",
+  "eps": 0.0006274125364065797,
+  "T": 429.5131944444446,
+  "p_vs_seq": 0.25,
+  "sign": -1,
+  "closure": ""
+ },
+ {
+  "profile": "slow",
+  "d": 9,
+  "policy": "IDEAL-MOVES",
+  "eps": 0.0006529402261434836,
+  "T": 456.7533672803675,
+  "p_vs_seq": 1.0,
+  "sign": -1,
+  "closure": "100%"
+ },
+ {
+  "profile": "slow",
+  "d": 9,
+  "policy": "SEQ",
+  "eps": 0.000665716806232175,
+  "T": 465.0569144221158,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "0%"
+ },
+ {
+  "profile": "slow",
+  "d": 9,
+  "policy": "PAR",
+  "eps": 0.000665716806232175,
+  "T": 464.2854049353103,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "9%"
+ },
+ {
+  "profile": "slow",
+  "d": 9,
+  "policy": "AOYAMA",
+  "eps": 0.0006912954944828797,
+  "T": 458.88713233863774,
+  "p_vs_seq": 0.5,
+  "sign": 1,
+  "closure": "74%"
+ },
+ {
+  "profile": "slow",
+  "d": 9,
+  "policy": "LAZY-2",
+  "eps": 0.0010139378804915888,
+  "T": 449.45412190945046,
+  "p_vs_seq": 2.532080361561384e-05,
+  "sign": 1,
+  "closure": "188%"
+ },
+ {
+  "profile": "slow",
+  "d": 9,
+  "policy": "BATCH2D",
+  "eps": 0.000665716806232175,
+  "T": 461.57718850820277,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "42%"
+ },
+ {
+  "profile": "slow",
+  "d": 9,
+  "policy": "BDB-distance-B3",
+  "eps": 0.000665716806232175,
+  "T": 461.476632292941,
+  "p_vs_seq": 1.0,
+  "sign": -1,
+  "closure": "43%"
+ },
+ {
+  "profile": "slow",
+  "d": 9,
+  "policy": "AOYAMA-ST",
+  "eps": 0.0007553916695411389,
+  "T": 502.7821218892473,
+  "p_vs_seq": 0.0390625,
+  "sign": 1,
+  "closure": "-454%"
+ },
+ {
+  "profile": "slow",
+  "d": 11,
+  "policy": "NONE",
+  "eps": 0.11373976159968063,
+  "T": 620.0232954545457,
+  "p_vs_seq": 6.356007977550069e-284,
+  "sign": 1,
+  "closure": ""
+ },
+ {
+  "profile": "slow",
+  "d": 11,
+  "policy": "ANC-ONLY",
+  "eps": 0.05086592622745856,
+  "T": 653.4572452640741,
+  "p_vs_seq": 1.6032336244174638e-270,
+  "sign": 1,
+  "closure": "56%"
+ },
+ {
+  "profile": "slow",
+  "d": 11,
+  "policy": "ORACLE",
+  "eps": 0.00033694110068527294,
+  "T": 620.0232954545457,
+  "p_vs_seq": 1.0,
+  "sign": 1,
+  "closure": ""
+ },
+ {
+  "profile": "slow",
+  "d": 11,
+  "policy": "IDEAL-MOVES",
+  "eps": 0.000321466864006803,
+  "T": 647.801493418748,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "100%"
+ },
+ {
+  "profile": "slow",
+  "d": 11,
+  "policy": "SEQ",
+  "eps": 0.000321466864006803,
+  "T": 660.69693086458,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "0%"
+ },
+ {
+  "profile": "slow",
+  "d": 11,
+  "policy": "PAR",
+  "eps": 0.000321466864006803,
+  "T": 659.1919427259154,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "12%"
+ },
+ {
+  "profile": "slow",
+  "d": 11,
+  "policy": "AOYAMA",
+  "eps": 0.00033694110068527294,
+  "T": 649.9845662120131,
+  "p_vs_seq": 1.0,
+  "sign": 1,
+  "closure": "83%"
+ },
+ {
+  "profile": "slow",
+  "d": 11,
+  "policy": "LAZY-2",
+  "eps": 0.0006496911870457756,
+  "T": 643.2309659218333,
+  "p_vs_seq": 1.9431114196777344e-05,
+  "sign": 1,
+  "closure": "135%"
+ },
+ {
+  "profile": "slow",
+  "d": 11,
+  "policy": "BATCH2D",
+  "eps": 0.000321466864006803,
+  "T": 654.6299563621573,
+  "p_vs_seq": 1.0,
+  "sign": 0,
+  "closure": "47%"
+ },
+ {
+  "profile": "slow",
+  "d": 11,
+  "policy": "BDB-distance-B3",
+  "eps": 0.0004925328838324416,
+  "T": 653.7930810202453,
+  "p_vs_seq": 0.0009765625,
+  "sign": 1,
+  "closure": "54%"
+ },
+ {
+  "profile": "slow",
+  "d": 11,
+  "policy": "AOYAMA-ST",
+  "eps": 0.0005552064321556194,
+  "T": 752.0744749814322,
+  "p_vs_seq": 0.000728607177734375,
+  "sign": 1,
+  "closure": "-709%"
+ }
+]

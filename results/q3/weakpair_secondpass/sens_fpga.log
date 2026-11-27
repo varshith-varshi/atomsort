@@ -1,0 +1,7 @@
+heldout fast_acloss_sens_fpga d=9 ORACLE                 eps=0.0261% [0.0124,0.0399] fails=14 T=5.150 ms moves=0.000 atoms=3.78 (51s)
+heldout fast_acloss_sens_fpga d=9 IDEAL-MOVES            eps=0.0431% [0.0255,0.0609] fails=23 T=5.150 ms moves=0.000 atoms=3.79 (56s)
+heldout fast_acloss_sens_fpga d=9 SEQ                    eps=0.0280% [0.0138,0.0422] fails=15 T=6.109 ms moves=0.959 atoms=3.79 (45s)
+heldout fast_acloss_sens_fpga d=9 PAR                    eps=0.0393% [0.0225,0.0562] fails=21 T=6.022 ms moves=0.872 atoms=3.79 (39s)
+heldout fast_acloss_sens_fpga d=9 AOYAMA                 eps=0.0355% [0.0195,0.0516] fails=19 T=5.415 ms moves=0.265 atoms=8.33 (75s)
+heldout fast_acloss_sens_fpga d=9 BATCH2D                eps=0.0280% [0.0138,0.0422] fails=15 T=5.723 ms moves=0.573 atoms=3.79 (34s)
+heldout fast_acloss_sens_fpga d=9 BDB-distance-B3        eps=0.0393% [0.0225,0.0562] fails=21 T=5.705 ms moves=0.555 atoms=3.78 (70s)

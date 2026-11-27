@@ -1,0 +1,8 @@
+heldout fast_acloss_abl d=11 BATCH2D                eps=0.0122% [0.0037,0.0206] fails=8 T=6.794 ms moves=0.827 atoms=5.76 (46s)
+heldout fast_acloss_abl d=11 BDB-distance-B1        eps=0.2979% [0.2527,0.3445] fails=179 T=6.247 ms moves=0.277 atoms=4.45 (193s)
+heldout fast_acloss_abl d=11 BDB-distance-B2        eps=0.0260% [0.0136,0.0384] fails=17 T=6.515 ms moves=0.545 atoms=5.51 (100s)
+heldout fast_acloss_abl d=11 BDB-distance-B3        eps=0.0137% [0.0048,0.0227] fails=9 T=6.704 ms moves=0.736 atoms=5.71 (83s)
+heldout fast_acloss_abl d=11 BDB-data-first-B3      eps=0.0152% [0.0058,0.0247] fails=10 T=6.704 ms moves=0.736 atoms=5.71 (37s)
+heldout fast_acloss_abl d=11 BDB-ancilla-first-B3   eps=0.0152% [0.0058,0.0247] fails=10 T=6.704 ms moves=0.736 atoms=5.71 (37s)
+heldout fast_acloss_abl d=11 BDB-boundary-first-B3  eps=0.0244% [0.0125,0.0365] fails=16 T=6.704 ms moves=0.736 atoms=5.71 (38s)
+heldout fast_acloss_abl d=11 BDB-random-B3          eps=0.0152% [0.0058,0.0247] fails=10 T=6.704 ms moves=0.736 atoms=5.72 (37s)

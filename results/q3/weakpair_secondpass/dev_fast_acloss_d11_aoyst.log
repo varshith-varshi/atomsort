@@ -1,0 +1,4 @@
+dev fast_acloss_aoyst d=11 PAR                    eps=0.0152% [0.0058,0.0247] fails=10 T=7.302 ms moves=1.334 atoms=5.77 (45s)
+dev fast_acloss_aoyst d=11 BATCH2D                eps=0.0168% [0.0069,0.0267] fails=11 T=6.796 ms moves=0.829 atoms=5.77 (45s)
+dev fast_acloss_aoyst d=11 AOYAMA                 eps=0.0168% [0.0069,0.0267] fails=11 T=6.254 ms moves=0.286 atoms=16.32 (58s)
+dev fast_acloss_aoyst d=11 AOYAMA-ST              eps=0.0260% [0.0136,0.0384] fails=17 T=7.028 ms moves=1.060 atoms=16.71 (62s)

@@ -90,6 +90,11 @@ class Simulator:
     # ------------------------------------------------------------------------------------------------ run
     def run(self, policy, shots, seed, oracle_detection=False):
         rng = np.random.default_rng(seed)
+        # Policy-side randomness (random priorities) gets its own stream, and every coin that depends on the policy's
+        # choices (refill failure, state-transfer noise) is drawn as a fixed-shape array each round. The main stream
+        # therefore consumes the same numbers in the same order for every policy, so losses, Pauli noise and refill
+        # failures stay aligned site by site across policies (common random numbers, paired tests).
+        rng_pol = np.random.default_rng([seed, 1])
         S, R, c, p = shots, self.R, self.code, self.prof
         nq = c.circuit.num_qubits
         dmiss = np.zeros((S, self.nd), bool)
@@ -109,6 +114,8 @@ class Simulator:
         pending = [dict() for _ in range(S)]          # q_idx -> (r0, detect_round) for undetected data losses
         known_vac_d = [set() for _ in range(S)]       # detected, not refilled
         known_vac_a = [set() for _ in range(S)]
+        st_x = np.zeros((S, self.nd), bool)           # Pauli errors left by a state transfer (AOYAMA-ST), next round
+        st_z = np.zeros((S, self.nd), bool)
         # seeded: Stim's own Pauli-noise sampling must be reproducible and shared across policies (common random numbers)
         sim = stim.FlipSimulator(batch_size=S, disable_stabilizer_randomization=True, num_qubits=nq,
                                  seed=int(np.random.default_rng(seed).integers(2 ** 62)))
@@ -168,6 +175,10 @@ class Simulator:
                     ez = er & (rng.random(er.shape) < 0.5)
                     for qi, q in enumerate(self.data):
                         xm[q] |= ex[:, qi]; zm[q] |= ez[:, qi]
+                    if k == 0 and (st_x.any() or st_z.any()):   # state-transfer errors (AOYAMA-ST only)
+                        for qi, q in enumerate(self.data):
+                            xm[q] ^= st_x[:, qi]; zm[q] ^= st_z[:, qi]
+                        st_x[:] = False; st_z[:] = False
                     if k == 0:   # idle dephasing (+ reservoir-reload dephasing) on present data
                         pz = p.idle_z_rate * dt + (p.sz_reload_dephase if reload_prev else 0.0)
                         idle = rng.random((S, self.nd)) < pz[:, None]
@@ -216,29 +227,45 @@ class Simulator:
             reload_prev = bool(p.sz_reload_every and (r + 1) % p.sz_reload_every == 0)
             if reload_prev:
                 T_round += p.sz_reload_time
+            u_fail_d = rng.random((S, self.nd))          # refill-failure coin of a move INTO data site qi
+            u_fail_a = rng.random((S, self.na))
+            u_repl_d = rng.random((S, self.nd))          # failure coin of re-placing an occupied site (block refill)
+            u_repl_a = rng.random((S, self.na))
+            u_st = rng.random((S, self.nd, 3))           # state-transfer coins: loss, X, Z
             for s in range(S):
-                res = policy.decide(self, s, r, sorted(known_vac_d[s]), sorted(known_vac_a[s]), rng)
+                res = policy.decide(self, s, r, sorted(known_vac_d[s]), sorted(known_vac_a[s]), rng_pol)
                 fd, fa, t = res[0], res[1], res[2]
                 T_round[s] += t
                 if t > 0:
                     refill_events[s] += 1; refill_time[s] += t
                 for q in (res[3] if len(res) > 3 else []):     # occupied sites re-placed by a block refill
                     refill_atoms[s] += 1
-                    if rng.random() < p.refill_fail:
+                    ufail = u_repl_d[s, self.di[q]] if q in self.di else u_repl_a[s, self.ai[q]]
+                    if ufail < p.refill_fail:
                         if q in self.di:
                             dmiss[s, self.di[q]] = True; known_vac_d[s].add(self.di[q])
                         else:
                             amiss[s, self.ai[q]] = True; known_vac_a[s].add(self.ai[q])
+                if len(res) > 4:                                 # state transfer old -> fresh atom (AOYAMA-ST)
+                    pst_loss, pst_x, pst_z = policy.st_noise(self)
+                    for qi in res[4]:
+                        if dmiss[s, qi]:
+                            continue
+                        if u_st[s, qi, 0] < pst_loss:             # an atom lost during the CZ-H-CZ transfer
+                            dmiss[s, qi] = True; known_vac_d[s].add(qi)
+                            continue
+                        st_x[s, qi] ^= u_st[s, qi, 1] < pst_x
+                        st_z[s, qi] ^= u_st[s, qi, 2] < pst_z
                 for qi in fd:
                     refill_atoms[s] += 1
-                    if (not policy.free) and rng.random() < p.refill_fail:
+                    if (not policy.free) and u_fail_d[s, qi] < p.refill_fail:
                         continue                 # failed move: still empty, detected next image as a loss
                     dmiss[s, qi] = False
                     known_vac_d[s].discard(qi)
                     fresh[s].append((qi, r + 1))
                 for ai in fa:
                     refill_atoms[s] += 1
-                    if (not policy.free) and rng.random() < p.refill_fail:
+                    if (not policy.free) and u_fail_a[s, ai] < p.refill_fail:
                         continue
                     amiss[s, ai] = False
                     known_vac_a[s].discard(ai)

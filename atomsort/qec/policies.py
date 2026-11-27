@@ -203,6 +203,40 @@ class Aoyama(Policy):
         return fd, fa, t, disturbed
 
 
+class AoyamaST(Aoyama):
+    """AOYAMA with the state transfer of re-placed occupied DATA atoms charged (QEC-faithful variant, added after the
+    first held-out run showed AOYAMA's speed comes from re-placing occupied atoms for free).
+
+    Re-placing an occupied data atom discards its quantum state unless it is transferred to the fresh atom (the
+    CZ-H-CZ transfer of Aoyama & Ino's protocol). Charged here [derived]:
+      time  : one gate layer of the profile's own syndrome-extraction round, once per cycle with any data transfer
+              (FAST: 4.45 ms / 4; SLOW: SE stage of t_core / 4);
+      error : the Pauli channel of two CX gates on the data qubit (X: IX + ZX, Z: ZI + ZX, per gate);
+      loss  : either atom lost in either of two gates, 1 - (1 - p_loss_gate)^4.
+    Re-placed ANCILLAS are free (they are reset anyway)."""
+    name = "AOYAMA-ST"
+
+    def st_noise(self, sim):
+        p = sim.prof
+        cx = p.cx_pauli
+        px1 = cx.get("IX", 0) + cx.get("ZX", 0) + cx.get("XI", 0); pz1 = cx.get("ZI", 0) + cx.get("ZX", 0) + cx.get("IZ", 0)
+        return 1 - (1 - p.p_loss_gate) ** 4, 1 - (1 - px1) ** 2, 1 - (1 - pz1) ** 2
+
+    @staticmethod
+    def gate_layer_time(sim):
+        p = sim.prof
+        if p.sz_reload_every:                    # SLOW: t_core = SE + moves + 33.7 ms MCM block
+            return (p.t_core(sim.d) - 33.7e-3) / 4
+        return 4.45e-3 / 4                       # FAST: Bluvstein round / 4 gate layers
+
+    def decide(self, sim, s, r, vd, va, rng):
+        fd, fa, t, disturbed = Aoyama.decide(self, sim, s, r, vd, va, rng)
+        st = [sim.di[q] for q in disturbed if q in sim.di]
+        if st:
+            t += self.gate_layer_time(sim)
+        return fd, fa, t, disturbed, st          # data in `st` also keep the fresh-atom placement failure (res[3])
+
+
 def gate_policies():
     return [Oracle(), Seq(), Par(), Aoyama(), Lazy(2), Lazy(3), Lazy(5)]
 

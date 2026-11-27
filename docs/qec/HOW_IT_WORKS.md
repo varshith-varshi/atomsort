@@ -97,3 +97,20 @@ would recover if we filled it. Ancilla holes get a fixed middle priority.
 Two numbers per policy: logical error per cycle ε and cycle time T, i.e. a point on a trade-off plot. A policy wins if
 it is faster at no significant error cost (or more accurate at equal time). We test error differences with an exact
 McNemar test on the same simulated shots (common random numbers).
+
+## 7. Common random numbers (how policies are compared fairly) — and a bug we fixed
+
+Every policy is run on the **same simulated shots**. For this to mean anything, shot s of policy A and shot s of
+policy B must see the same random events wherever their states agree: the same atom lost at the same gate, the same
+Pauli errors, the same refill failing. The simulator therefore draws:
+- all loss, Pauli, erasure and idle coins as fixed-shape arrays (one number per shot × site) every round, whether or
+  not the policy will use them;
+- refill-failure and state-transfer coins also as fixed-shape arrays (one per shot × site per round);
+- policy randomness (the "random" priority) from a separate stream.
+
+An earlier version drew refill-failure coins one at a time, only for the atoms actually moved. That shifted every
+later random number, so after the first refill two policies saw unrelated losses. Tests were still valid but had
+little power, and noise produced odd results (the free ORACLE looking worse than SEQ). After the fix, policies that
+refill the same sites (SEQ, PAR, BATCH2D, IDEAL-MOVES) fail on **exactly** the same held-out shots. That is the
+evidence for the statement "faster moves do not change the logical error": not a failure to reject, but zero
+disagreeing shots out of 2000–4000.
