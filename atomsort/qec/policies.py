@@ -205,3 +205,193 @@ class Aoyama(Policy):
 
 def gate_policies():
     return [Oracle(), Seq(), Par(), Aoyama(), Lazy(2), Lazy(3), Lazy(5)]
+
+
+# =========================================================================================== Q2 / Q3 policies
+class NoRefill(Policy):
+    """Q2 baseline: never refill (holes accumulate as erasures)."""
+    name = "NONE"
+
+    def decide(self, sim, s, r, vd, va, rng):
+        return [], [], 0.0
+
+
+class AncOnly(Par):
+    """Q2 baseline: refill only ancilla sites (row-parallel); empty data sites stay empty (fixed-role architectures)."""
+    name = "ANC-ONLY"
+
+    def decide(self, sim, s, r, vd, va, rng):
+        return Par.decide(self, sim, s, r, [], va, rng)
+
+
+class IdealMoves(Policy):
+    """Q3 bound: refill every detected vacancy every round with the real per-event overhead (software + fixed) but
+    ZERO move time. No move scheduler, however clever, can beat this on cycle time."""
+    name = "IDEAL-MOVES"
+
+    def decide(self, sim, s, r, vd, va, rng):
+        if not vd and not va:
+            return [], [], 0.0
+        return vd, va, self.overhead(sim)
+
+
+def batch_cover(sim, targets, order=None):
+    """Greedy cover of target sites by legal 2D AOD batches.
+
+    A batch is a row set R and column set C (AOD tones); tweezers sit at every intersection. With the reservoir laid
+    out as a mirror copy of the code lattice directly above the patch (columns aligned; per-tone vertical displacements
+    map reservoir rows to target rows in order, P model), a batch is legal here iff every intersection of R x C is
+    either a target of the batch or a NON-site of the code lattice (empty, so nothing is dropped on an atom and the
+    mirrored reservoir has no atom there to carry). In the rotated surface code data sites are (odd, odd) and ancillas
+    (even, even), so e.g. one data row and one ancilla row always combine. Transit-path clearance over the array is
+    not modelled (same for every policy)."""
+    coords = sim.coords
+    sites = {(x, y) for (x, y) in coords.values()}
+    todo = list(order) if order is not None else sorted(targets, key=lambda q: (coords[q][1], coords[q][0]))
+    left = set(todo)
+    batches = []
+    for seed in todo:
+        if seed not in left:
+            continue
+        B = [seed]; left.discard(seed)
+        rows = {coords[seed][1]}; cols = {coords[seed][0]}
+        tset = {coords[seed]}
+        for q in todo:
+            if q not in left:
+                continue
+            x, y = coords[q]
+            nr, nc = rows | {y}, cols | {x}
+            ok = True
+            for yy in nr:
+                for xx in nc:
+                    p = (xx, yy)
+                    if p in sites and p not in tset and p != (x, y):
+                        ok = False
+                        break
+                if not ok:
+                    break
+            if ok:
+                B.append(q); left.discard(q); rows, cols = nr, nc; tset.add((x, y))
+        batches.append(B)
+    return batches
+
+
+class Batch2D(Policy):
+    """Q3 (a): refill every detected vacancy every round with the fewest legal 2D AOD batches (greedy cover)."""
+    name = "BATCH2D"
+
+    def decide(self, sim, s, r, vd, va, rng):
+        if not vd and not va:
+            return [], [], 0.0
+        self.geometry(sim)
+        qs = self.sites(sim, vd, va)
+        batches = batch_cover(sim, qs)
+        t = self.overhead(sim) + sum(max(self.tmove[q] for q in b) for b in batches)
+        return vd, va, t
+
+
+# ------------------------------------------------------------------------------- effective-distance priority
+class DistanceOracle:
+    """Effective code distance with empty data sites, from the decoder's own graph: shortest boundary-to-boundary path
+    with odd logical parity in the single-round X-error graph (and Z-error graph), present data qubit = weight 1,
+    empty = weight 0. Damage of a hole h = d_eff(holes without h) - d_eff(holes)."""
+
+    def __init__(self, sim):
+        import heapq
+        self.heapq = heapq
+        self.sim = sim
+        self.graphs = []
+        for kind in ("X", "Z"):
+            edges = []
+            for qi, q in enumerate(sim.data):
+                dets, ob = sim.eff[(kind, ("data", 1, 0), q)]
+                if len(dets) == 0:
+                    continue
+                u = dets[0]; v = dets[1] if len(dets) > 1 else -1
+                edges.append((u, v, qi, ob))
+            self.graphs.append(edges)
+
+    def d_eff(self, empty):
+        best = 10 ** 9
+        for edges in self.graphs:
+            adj = {}
+            for (u, v, qi, ob) in edges:
+                w = 0 if qi in empty else 1
+                adj.setdefault(u, []).append((v, w, ob)); adj.setdefault(v, []).append((u, w, ob))
+            # Dijkstra from boundary (-1, parity 0) to boundary (-1, parity 1)
+            dist = {(-1, 0): 0}
+            pq = [(0, -1, 0)]
+            while pq:
+                dd, n, par = self.heapq.heappop(pq)
+                if dist.get((n, par), 1e9) < dd:
+                    continue
+                if n == -1 and par == 1:
+                    best = min(best, dd)
+                    break
+                for (m, w, ob) in adj.get(n, []):
+                    key = (m, par ^ int(ob))
+                    if dd + w < dist.get(key, 1e9):
+                        dist[key] = dd + w
+                        self.heapq.heappush(pq, (dd + w, m, par ^ int(ob)))
+        return best
+
+    def damage(self, empty_data):
+        base = self.d_eff(set(empty_data))
+        return {qi: self.d_eff(set(empty_data) - {qi}) - base for qi in empty_data}
+
+
+class BDB(Batch2D):
+    """Budgeted, distance-aware, batched replacement. Each round: priority of each detected hole, then at most
+    `budget` legal 2D batches, seeded by the highest-priority remaining hole and grown greedily; holes not covered wait
+    (known erasures). priority in {'distance', 'data-first', 'ancilla-first', 'boundary-first', 'random'}."""
+
+    def __init__(self, budget=1, priority="distance", anc_weight=0.5):
+        self.budget, self.priority, self.anc_weight = budget, priority, anc_weight
+        self.name = f"BDB-{priority}-B{budget}"
+        self._do = None
+
+    def scores(self, sim, vd, va, rng):
+        sc = {}
+        if self.priority == "distance":
+            if self._do is None or self._do.sim is not sim:
+                self._do = DistanceOracle(sim)
+            dmg = self._do.damage(vd) if vd else {}
+            for qi in vd:
+                sc[sim.data[qi]] = dmg[qi] + 1e-3 * len(vd)       # every data hole above every ancilla hole of 0 damage
+            for ai in va:
+                sc[sim.anc[ai]] = self.anc_weight
+        elif self.priority == "data-first":
+            for qi in vd: sc[sim.data[qi]] = 2.0
+            for ai in va: sc[sim.anc[ai]] = 1.0
+        elif self.priority == "ancilla-first":
+            for qi in vd: sc[sim.data[qi]] = 1.0
+            for ai in va: sc[sim.anc[ai]] = 2.0
+        elif self.priority == "boundary-first":
+            xs = [x for (x, y) in sim.coords.values()]; ys = [y for (x, y) in sim.coords.values()]
+            lo_x, hi_x, lo_y, hi_y = min(xs), max(xs), min(ys), max(ys)
+            for q in self.sites(sim, vd, va):
+                x, y = sim.coords[q]
+                sc[q] = -min(x - lo_x, hi_x - x, y - lo_y, hi_y - y)
+        else:
+            for q in self.sites(sim, vd, va): sc[q] = rng.random()
+        return sc
+
+    def decide(self, sim, s, r, vd, va, rng):
+        if not vd and not va:
+            return [], [], 0.0
+        self.geometry(sim)
+        sc = self.scores(sim, vd, va, rng)
+        order = sorted(sc, key=lambda q: -sc[q])
+        batches = batch_cover(sim, order, order=order)[: self.budget]
+        chosen = {q for b in batches for q in b}
+        fd = [qi for qi in vd if sim.data[qi] in chosen]
+        fa = [ai for ai in va if sim.anc[ai] in chosen]
+        t = self.overhead(sim) + sum(max(self.tmove[q] for q in b) for b in batches)
+        return fd, fa, t
+
+
+def q3_policies(budgets=(1, 2, 3)):
+    pols = [NoRefill(), AncOnly(), Oracle(), IdealMoves(), Seq(), Par(), Aoyama(), Lazy(2), Batch2D()]
+    for b in budgets:
+        pols.append(BDB(b, "distance"))
+    return pols

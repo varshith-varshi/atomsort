@@ -1,0 +1,6 @@
+heldout fast d=7 NONE                   eps=0.0036% [0.0000,0.0076] fails=3 T=5.150 ms moves=0.000 atoms=0.00 (19s)
+heldout fast d=7 ANC-ONLY               eps=0.0000% [0.0000,0.0000] fails=0 T=5.768 ms moves=0.178 atoms=0.76 (14s)
+heldout fast d=7 ORACLE                 eps=0.0000% [0.0000,0.0000] fails=0 T=5.150 ms moves=0.000 atoms=0.93 (13s)
+heldout fast d=7 IDEAL-MOVES            eps=0.0000% [0.0000,0.0000] fails=0 T=5.650 ms moves=0.000 atoms=0.93 (13s)
+heldout fast d=7 SEQ                    eps=0.0000% [0.0000,0.0000] fails=0 T=5.879 ms moves=0.228 atoms=0.93 (14s)
+heldout fast d=7 PAR                    eps=0.0000% [0.0000,0.0000] fails=0 T=5.871 ms moves=0.220 atoms=0.93 (14s)

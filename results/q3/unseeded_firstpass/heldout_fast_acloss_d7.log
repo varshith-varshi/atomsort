@@ -1,0 +1,2 @@
+heldout fast_acloss d=7 NONE                   eps=2.3806% [2.2046,2.5707] fails=1282 T=5.150 ms moves=0.000 atoms=0.00 (36s)
+heldout fast_acloss d=7 ANC-ONLY               eps=1.4160% [1.3087,1.5283] fails=906 T=6.024 ms moves=0.285 atoms=1.26 (28s)

@@ -184,6 +184,22 @@ replenishment".
 ### 21. "Scalable logical qubits" (arXiv:2609.20549)
 **NA** (HTTP 404). Not used.
 
+## E. Novelty re-check (papers since Sept 2026; done before writing the Q5 paper)
+
+### 22. Murali et al. 2026 — Quantum Data Processing Unit (arXiv:2611.17652v1, 13 Nov 2026)
+**V+S** (abstract to Sec. 5.1 verbatim; later sections summary only; appendices unread).
+- **System:** an FPGA pipeline (Zynq RFSoC) "that performs occupancy detection and rearrangement scheduling in FPGA
+  logic".
+- **Latencies:** matched-filter detection 12.5 µs for a 50×50 array; a cited FPGA rearrangement engine ≈ 1 µs; a
+  learned qLDPC decoder kernel 50.5 µs; a host software loop assumed at 150 ms round trip (all verbatim).
+- **Scope:** "The present work addresses the initial array-assembly pipeline"; refill during QEC, batching or
+  prioritisation of refills is **not** addressed in the parts read.
+- **Relation:** no overlap with our gap. It supports the view that refill *computation* latency can be removed by
+  engineering (µs on FPGA), which makes the remaining **move time** the larger share of refill time. That is the
+  regime our Q3 policies target (sensitivity t_soft = 0 in Q4).
+
+Other searches (Oct–Nov 2026) found no paper on replacement scheduling or batching during QEC.
+
 ## D. Tools
 - Stim 1.16 and PyMatching 2.4: installed and importable in our environment (checked).
 - Perrin et al. use Stim + PyMatching with loss-aware DEMs; Baranes et al. use Stim with an MLE inner decoder (da

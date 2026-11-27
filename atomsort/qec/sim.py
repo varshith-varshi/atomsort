@@ -109,7 +109,9 @@ class Simulator:
         pending = [dict() for _ in range(S)]          # q_idx -> (r0, detect_round) for undetected data losses
         known_vac_d = [set() for _ in range(S)]       # detected, not refilled
         known_vac_a = [set() for _ in range(S)]
-        sim = stim.FlipSimulator(batch_size=S, disable_stabilizer_randomization=True, num_qubits=nq)
+        # seeded: Stim's own Pauli-noise sampling must be reproducible and shared across policies (common random numbers)
+        sim = stim.FlipSimulator(batch_size=S, disable_stabilizer_randomization=True, num_qubits=nq,
+                                 seed=int(np.random.default_rng(seed).integers(2 ** 62)))
         seg = c.segments
         pidx = 0
 

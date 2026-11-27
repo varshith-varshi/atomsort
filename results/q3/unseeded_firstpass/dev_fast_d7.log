@@ -1,0 +1,5 @@
+dev fast d=7 PAR                    eps=0.0000% [0.0000,0.0000] fails=0 T=5.871 ms moves=0.220 atoms=0.94 (6s)
+dev fast d=7 BATCH2D                eps=0.0000% [0.0000,0.0000] fails=0 T=5.844 ms moves=0.193 atoms=0.94 (6s)
+dev fast d=7 BDB-distance-B1        eps=0.0000% [0.0000,0.0000] fails=0 T=5.898 ms moves=0.173 atoms=0.91 (7s)
+dev fast d=7 BDB-distance-B2        eps=0.0000% [0.0000,0.0000] fails=0 T=5.846 ms moves=0.191 atoms=0.93 (7s)
+dev fast d=7 BDB-distance-B3        eps=0.0000% [0.0000,0.0000] fails=0 T=5.843 ms moves=0.193 atoms=0.94 (7s)
