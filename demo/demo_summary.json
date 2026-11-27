@@ -1,0 +1,866 @@
+{
+"16|0.5|P|spec": {
+"AtomSort v5": {
+"expected_loss": 0.95,
+"moves": 50,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 1.59,
+"moves": 22,
+"chosen": "tetris"
+}
+},
+"16|0.5|P|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 1.08,
+"moves": 72,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 1.63,
+"moves": 22,
+"chosen": "tetris"
+}
+},
+"16|0.5|P|barredo": {
+"AtomSort v5": {
+"expected_loss": 1.2,
+"moves": 48,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 1.7,
+"moves": 22,
+"chosen": "tetris"
+}
+},
+"16|0.5|U|spec": {
+"AtomSort v5": {
+"expected_loss": 0.96,
+"moves": 64,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 1.61,
+"moves": 74,
+"chosen": "tetris"
+}
+},
+"16|0.5|U|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 1.08,
+"moves": 72,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 1.74,
+"moves": 74,
+"chosen": "tetris"
+}
+},
+"16|0.5|U|barredo": {
+"AtomSort v5": {
+"expected_loss": 1.3,
+"moves": 72,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 1.98,
+"moves": 74,
+"chosen": "tetris"
+}
+},
+"16|0.55|P|spec": {
+"AtomSort v5": {
+"expected_loss": 0.98,
+"moves": 54,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 1.57,
+"moves": 23,
+"chosen": "tetris"
+}
+},
+"16|0.55|P|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 1.12,
+"moves": 73,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 1.61,
+"moves": 23,
+"chosen": "tetris"
+}
+},
+"16|0.55|P|barredo": {
+"AtomSort v5": {
+"expected_loss": 1.26,
+"moves": 52,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 1.71,
+"moves": 23,
+"chosen": "tetris"
+}
+},
+"16|0.55|U|spec": {
+"AtomSort v5": {
+"expected_loss": 1.0,
+"moves": 66,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 1.61,
+"moves": 68,
+"chosen": "tetris"
+}
+},
+"16|0.55|U|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 1.12,
+"moves": 73,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 1.72,
+"moves": 68,
+"chosen": "tetris"
+}
+},
+"16|0.55|U|barredo": {
+"AtomSort v5": {
+"expected_loss": 1.36,
+"moves": 73,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 1.92,
+"moves": 68,
+"chosen": "tetris"
+}
+},
+"16|0.6|P|spec": {
+"AtomSort v5": {
+"expected_loss": 0.82,
+"moves": 40,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 1.55,
+"moves": 21,
+"chosen": "tetris"
+}
+},
+"16|0.6|P|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 0.94,
+"moves": 59,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 1.6,
+"moves": 21,
+"chosen": "tetris"
+}
+},
+"16|0.6|P|barredo": {
+"AtomSort v5": {
+"expected_loss": 1.08,
+"moves": 40,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 1.67,
+"moves": 21,
+"chosen": "tetris"
+}
+},
+"16|0.6|U|spec": {
+"AtomSort v5": {
+"expected_loss": 0.82,
+"moves": 52,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 1.57,
+"moves": 63,
+"chosen": "tetris"
+}
+},
+"16|0.6|U|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 0.94,
+"moves": 59,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 1.71,
+"moves": 63,
+"chosen": "tetris"
+}
+},
+"16|0.6|U|barredo": {
+"AtomSort v5": {
+"expected_loss": 1.17,
+"moves": 59,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 1.92,
+"moves": 63,
+"chosen": "tetris"
+}
+},
+"24|0.5|P|spec": {
+"AtomSort v5": {
+"expected_loss": 2.38,
+"moves": 119,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 3.59,
+"moves": 31,
+"chosen": "tetris"
+}
+},
+"24|0.5|P|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 2.94,
+"moves": 117,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 3.74,
+"moves": 31,
+"chosen": "tetris"
+}
+},
+"24|0.5|P|barredo": {
+"AtomSort v5": {
+"expected_loss": 8.85,
+"moves": 31,
+"chosen": "lr1"
+},
+"Tetris": {
+"expected_loss": 3.98,
+"moves": 31,
+"chosen": "tetris"
+}
+},
+"24|0.5|U|spec": {
+"AtomSort v5": {
+"expected_loss": 2.38,
+"moves": 142,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 3.74,
+"moves": 137,
+"chosen": "tetris"
+}
+},
+"24|0.5|U|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 3.0,
+"moves": 151,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 4.29,
+"moves": 137,
+"chosen": "tetris"
+}
+},
+"24|0.5|U|barredo": {
+"AtomSort v5": {
+"expected_loss": 4.21,
+"moves": 151,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 5.23,
+"moves": 137,
+"chosen": "tetris"
+}
+},
+"24|0.55|P|spec": {
+"AtomSort v5": {
+"expected_loss": 1.86,
+"moves": 102,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 2.58,
+"moves": 24,
+"chosen": "tetris"
+}
+},
+"24|0.55|P|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 2.35,
+"moves": 93,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 2.7,
+"moves": 24,
+"chosen": "tetris"
+}
+},
+"24|0.55|P|barredo": {
+"AtomSort v5": {
+"expected_loss": 3.15,
+"moves": 93,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 2.9,
+"moves": 24,
+"chosen": "tetris"
+}
+},
+"24|0.55|U|spec": {
+"AtomSort v5": {
+"expected_loss": 1.88,
+"moves": 114,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 2.66,
+"moves": 91,
+"chosen": "tetris"
+}
+},
+"24|0.55|U|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 2.45,
+"moves": 126,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 3.15,
+"moves": 91,
+"chosen": "tetris"
+}
+},
+"24|0.55|U|barredo": {
+"AtomSort v5": {
+"expected_loss": 3.52,
+"moves": 126,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 3.85,
+"moves": 91,
+"chosen": "tetris"
+}
+},
+"24|0.6|P|spec": {
+"AtomSort v5": {
+"expected_loss": 1.7,
+"moves": 95,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 2.56,
+"moves": 27,
+"chosen": "tetris"
+}
+},
+"24|0.6|P|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 2.17,
+"moves": 88,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 2.7,
+"moves": 27,
+"chosen": "tetris"
+}
+},
+"24|0.6|P|barredo": {
+"AtomSort v5": {
+"expected_loss": 2.97,
+"moves": 88,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 2.93,
+"moves": 27,
+"chosen": "tetris"
+}
+},
+"24|0.6|U|spec": {
+"AtomSort v5": {
+"expected_loss": 1.71,
+"moves": 106,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 2.66,
+"moves": 95,
+"chosen": "tetris"
+}
+},
+"24|0.6|U|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 2.23,
+"moves": 111,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 3.13,
+"moves": 95,
+"chosen": "tetris"
+}
+},
+"24|0.6|U|barredo": {
+"AtomSort v5": {
+"expected_loss": 3.22,
+"moves": 111,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 3.94,
+"moves": 95,
+"chosen": "tetris"
+}
+},
+"32|0.5|P|spec": {
+"AtomSort v5": {
+"expected_loss": 6.74,
+"moves": 101,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 7.61,
+"moves": 42,
+"chosen": "tetris"
+}
+},
+"32|0.5|P|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 7.57,
+"moves": 42,
+"chosen": "lr1"
+},
+"Tetris": {
+"expected_loss": 7.95,
+"moves": 42,
+"chosen": "tetris"
+}
+},
+"32|0.5|P|barredo": {
+"AtomSort v5": {
+"expected_loss": 8.22,
+"moves": 42,
+"chosen": "lr1"
+},
+"Tetris": {
+"expected_loss": 8.59,
+"moves": 42,
+"chosen": "tetris"
+}
+},
+"32|0.5|U|spec": {
+"AtomSort v5": {
+"expected_loss": 7.17,
+"moves": 225,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 8.05,
+"moves": 248,
+"chosen": "tetris"
+}
+},
+"32|0.5|U|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 8.83,
+"moves": 231,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 10.05,
+"moves": 248,
+"chosen": "tetris"
+}
+},
+"32|0.5|U|barredo": {
+"AtomSort v5": {
+"expected_loss": 11.53,
+"moves": 190,
+"chosen": "lr1"
+},
+"Tetris": {
+"expected_loss": 13.1,
+"moves": 248,
+"chosen": "tetris"
+}
+},
+"32|0.55|P|spec": {
+"AtomSort v5": {
+"expected_loss": 5.13,
+"moves": 28,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 5.44,
+"moves": 40,
+"chosen": "tetris"
+}
+},
+"32|0.55|P|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 5.46,
+"moves": 28,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 5.8,
+"moves": 40,
+"chosen": "tetris"
+}
+},
+"32|0.55|P|barredo": {
+"AtomSort v5": {
+"expected_loss": 5.97,
+"moves": 28,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 6.43,
+"moves": 40,
+"chosen": "tetris"
+}
+},
+"32|0.55|U|spec": {
+"AtomSort v5": {
+"expected_loss": 5.55,
+"moves": 134,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 5.76,
+"moves": 169,
+"chosen": "tetris"
+}
+},
+"32|0.55|U|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 6.68,
+"moves": 134,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 7.31,
+"moves": 169,
+"chosen": "tetris"
+}
+},
+"32|0.55|U|barredo": {
+"AtomSort v5": {
+"expected_loss": 8.67,
+"moves": 134,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 9.83,
+"moves": 169,
+"chosen": "tetris"
+}
+},
+"32|0.6|P|spec": {
+"AtomSort v5": {
+"expected_loss": 4.73,
+"moves": 27,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 5.58,
+"moves": 40,
+"chosen": "tetris"
+}
+},
+"32|0.6|P|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 5.07,
+"moves": 27,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 5.95,
+"moves": 40,
+"chosen": "tetris"
+}
+},
+"32|0.6|P|barredo": {
+"AtomSort v5": {
+"expected_loss": 5.61,
+"moves": 27,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 6.58,
+"moves": 40,
+"chosen": "tetris"
+}
+},
+"32|0.6|U|spec": {
+"AtomSort v5": {
+"expected_loss": 5.02,
+"moves": 135,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 5.9,
+"moves": 162,
+"chosen": "tetris"
+}
+},
+"32|0.6|U|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 6.28,
+"moves": 135,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 7.4,
+"moves": 162,
+"chosen": "tetris"
+}
+},
+"32|0.6|U|barredo": {
+"AtomSort v5": {
+"expected_loss": 8.47,
+"moves": 135,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 9.94,
+"moves": 162,
+"chosen": "tetris"
+}
+},
+"46|0.5|P|spec": {
+"AtomSort v5": {
+"expected_loss": 16.77,
+"moves": 237,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 18.96,
+"moves": 63,
+"chosen": "tetris"
+}
+},
+"46|0.5|P|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 19.27,
+"moves": 63,
+"chosen": "lr1"
+},
+"Tetris": {
+"expected_loss": 19.86,
+"moves": 63,
+"chosen": "tetris"
+}
+},
+"46|0.5|P|barredo": {
+"AtomSort v5": {
+"expected_loss": 21.55,
+"moves": 63,
+"chosen": "lr1"
+},
+"Tetris": {
+"expected_loss": 22.2,
+"moves": 63,
+"chosen": "tetris"
+}
+},
+"46|0.5|U|spec": {
+"AtomSort v5": {
+"expected_loss": 18.72,
+"moves": 489,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 21.23,
+"moves": 559,
+"chosen": "tetris"
+}
+},
+"46|0.5|U|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 27.76,
+"moves": 456,
+"chosen": "lr1"
+},
+"Tetris": {
+"expected_loss": 30.6,
+"moves": 559,
+"chosen": "tetris"
+}
+},
+"46|0.5|U|barredo": {
+"AtomSort v5": {
+"expected_loss": 41.67,
+"moves": 456,
+"chosen": "lr1"
+},
+"Tetris": {
+"expected_loss": 47.21,
+"moves": 559,
+"chosen": "tetris"
+}
+},
+"46|0.55|P|spec": {
+"AtomSort v5": {
+"expected_loss": 14.17,
+"moves": 142,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 16.7,
+"moves": 60,
+"chosen": "tetris"
+}
+},
+"46|0.55|P|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 17.69,
+"moves": 60,
+"chosen": "lr1"
+},
+"Tetris": {
+"expected_loss": 17.68,
+"moves": 60,
+"chosen": "tetris"
+}
+},
+"46|0.55|P|barredo": {
+"AtomSort v5": {
+"expected_loss": 19.73,
+"moves": 60,
+"chosen": "lr1"
+},
+"Tetris": {
+"expected_loss": 19.94,
+"moves": 60,
+"chosen": "tetris"
+}
+},
+"46|0.55|U|spec": {
+"AtomSort v5": {
+"expected_loss": 15.58,
+"moves": 381,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 18.64,
+"moves": 441,
+"chosen": "tetris"
+}
+},
+"46|0.55|U|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 23.1,
+"moves": 381,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 26.72,
+"moves": 441,
+"chosen": "tetris"
+}
+},
+"46|0.55|U|barredo": {
+"AtomSort v5": {
+"expected_loss": 35.57,
+"moves": 342,
+"chosen": "lr1"
+},
+"Tetris": {
+"expected_loss": 41.1,
+"moves": 441,
+"chosen": "tetris"
+}
+},
+"46|0.6|P|spec": {
+"AtomSort v5": {
+"expected_loss": 11.9,
+"moves": 47,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 14.53,
+"moves": 58,
+"chosen": "tetris"
+}
+},
+"46|0.6|P|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 13.12,
+"moves": 46,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 15.74,
+"moves": 58,
+"chosen": "tetris"
+}
+},
+"46|0.6|P|barredo": {
+"AtomSort v5": {
+"expected_loss": 15.21,
+"moves": 41,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 17.97,
+"moves": 58,
+"chosen": "tetris"
+}
+},
+"46|0.6|U|spec": {
+"AtomSort v5": {
+"expected_loss": 13.35,
+"moves": 267,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 16.32,
+"moves": 349,
+"chosen": "tetris"
+}
+},
+"46|0.6|U|darmstadt": {
+"AtomSort v5": {
+"expected_loss": 19.36,
+"moves": 267,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 23.5,
+"moves": 349,
+"chosen": "tetris"
+}
+},
+"46|0.6|U|barredo": {
+"AtomSort v5": {
+"expected_loss": 29.12,
+"moves": 267,
+"chosen": "core"
+},
+"Tetris": {
+"expected_loss": 36.06,
+"moves": 349,
+"chosen": "tetris"
+}
+}
+}

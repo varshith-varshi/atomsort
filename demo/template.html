@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AtomSort Live Demo</title>
+<style>
+  :root {
+    --deep: #003134; --teal: #007173; --mint: #3CCB9A; --bg: #F4FBF7;
+    --ink: #0d2a2c; --muted: #4d6b6c; --card: #ffffff; --line: #d3e6dd; --loss: #d6453d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { background: var(--deep); color: #fff; padding: 18px 16px 14px; }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: .2px; }
+  header p { margin: 4px 0 0; color: #bfe5d6; font-size: 14px; max-width: 900px; }
+  main { max-width: 1180px; margin: 0 auto; padding: 14px 16px 40px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; background: var(--card);
+              border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .controls label { display: flex; flex-direction: column; font-size: 12px; color: var(--muted); gap: 3px; }
+  select, button, input[type=range] { font: inherit; }
+  select { padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); }
+  button { padding: 7px 14px; border-radius: 6px; border: 0; background: var(--teal); color: #fff; cursor: pointer; }
+  button.secondary { background: #e2f2ea; color: var(--deep); }
+  button:focus-visible, select:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+  .clock { margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; }
+  .clock b { font-size: 20px; color: var(--deep); }
+  .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  @media (max-width: 760px) { .panels { grid-template-columns: 1fr; } .clock { margin-left: 0; text-align: left; } }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .panel h2 { margin: 0 0 2px; font-size: 17px; color: var(--deep); }
+  .stage { font-size: 13px; color: var(--teal); min-height: 1.4em; font-weight: 600; }
+  canvas { width: 100%; height: auto; display: block; margin: 8px 0; border-radius: 6px; background: #f9fdfb; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .stat { background: var(--bg); border-radius: 6px; padding: 6px 8px; }
+  .stat span { display: block; font-size: 11px; color: var(--muted); }
+  .stat b { font-size: 17px; font-variant-numeric: tabular-nums; color: var(--deep); }
+  .stat.loss b { color: var(--loss); }
+  .done { font-size: 13px; margin-top: 6px; min-height: 1.4em; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 12px; }
+  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+  .note { font-size: 12.5px; color: var(--muted); margin-top: 14px; max-width: 900px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AtomSort: from random loading to a defect-free atom array</h1>
+  <p>Each dot is a single atom in an optical tweezer. Loading fills about half the sites at random; the planner then moves
+  atoms with AOD tweezers to fill the centre square. Every pick-up and every millisecond costs atoms.</p>
+</header>
+<main>
+  <div class="controls">
+    <label>Array size <select id="N"></select></label>
+    <label>Loading probability <select id="p"></select></label>
+    <label>Move model <select id="model">
+      <option value="P">P: per-tone displacements</option><option value="U">U: one shared displacement</option></select></label>
+    <label>Hardware timing <select id="prof">
+      <option value="spec">spec (15 µs ramps, fast)</option>
+      <option value="darmstadt">Darmstadt-like (175 µs ramps)</option>
+      <option value="barredo">Barredo 2016-like (300 µs, slow)</option></select></label>
+    <label>Speed <select id="speed">
+      <option value="0.05">0.05 ms per frame</option><option value="0.2" selected>0.2 ms per frame</option>
+      <option value="1">1 ms per frame</option><option value="5">5 ms per frame</option></select></label>
+    <button id="play">Play</button>
+    <button id="reset" class="secondary">Reset</button>
+    <div class="clock"><span style="font-size:12px;color:var(--muted)">hardware clock</span><br><b id="clock">0.0 ms</b></div>
+  </div>
+  <div class="panels" id="panels"></div>
+  <div class="legend">
+    <span><i style="background:var(--deep)"></i>atom</span>
+    <span><i style="background:var(--mint)"></i>atom being moved</span>
+    <span><i style="background:var(--loss)"></i>atom lost</span>
+    <span><i style="background:#cfeee0;border-radius:2px"></i>target region</span>
+  </div>
+  <p class="note">Simulation, not hardware. Plans are computed by the real planners in this repository; atom losses are one
+  random draw from the paper's loss model (0.5% per pick-up or drop, 0.1% per site moved, vacuum lifetime 30 s), with the
+  planning time charged as waiting time. "Expected loss" is the analytic average over many draws. Both planners start from
+  the same loaded array.</p>
+</main>
+<script>
+const DATA = /*__DATA__*/null;
+const NAMES = ["AtomSort v5", "Tetris"];
+const $ = id => document.getElementById(id);
+const sizes = [...new Set(Object.keys(DATA).map(k => +k.split("|")[0]))].sort((a, b) => a - b);
+const ps = [...new Set(Object.keys(DATA).map(k => k.split("|")[1]))];
+sizes.forEach(n => $("N").add(new Option(`${n} × ${n} sites`, n)));
+ps.forEach(p => $("p").add(new Option(p, p)));
+$("N").value = 32; $("p").value = "0.5";
+
+let state = null, playing = false, raf = null;
+
+function key() { return `${$("N").value}|${$("p").value}|${$("model").value}|${$("prof").value}`; }
+
+function makePanel(name) {
+  const d = document.createElement("div");
+  d.className = "panel";
+  d.innerHTML = `<h2>${name}</h2><div class="stage">ready</div><canvas width="560" height="560"></canvas>
+    <div class="stats"><div class="stat loss"><span>atoms lost</span><b class="lost">0</b></div>
+    <div class="stat"><span>moves</span><b class="mv">0</b></div>
+    <div class="stat"><span>elapsed (hardware)</span><b class="el">0 ms</b></div>
+    <div class="stat"><span>expected loss</span><b class="ex">–</b></div></div><div class="done"></div>`;
+  return d;
+}
+
+function setup() {
+  const e = DATA[key()];
+  const panels = $("panels"); panels.innerHTML = "";
+  state = { N: e.N, clock: 0, sides: [] };
+  for (const name of NAMES) {
+    const pl = e.planners[name];
+    const el = makePanel(name + (name.startsWith("AtomSort") && pl.chosen !== "core" ? ` (selector chose ${pl.chosen})` : ""));
+    panels.appendChild(el);
+    const grid = new Int8Array(e.N * e.N);
+    for (const [r, c] of e.occ) grid[r * e.N + c] = 1;
+    const tg = new Uint8Array(e.N * e.N);
+    for (const [r, c] of e.tgt) tg[r * e.N + c] = 1;
+    state.sides.push({ name, pl, el, grid, tg, k: 0, lost: 0, flashes: [], planDone: false,
+      ctx: el.querySelector("canvas").getContext("2d") });
+    el.querySelector(".ex").textContent = pl.expected_loss.toFixed(1);
+  }
+  draw();
+}
+
+function applyMove(s, m) {
+  const N = state.N, [R, C, dR, dC, , , lost] = m;
+  const dr = i => Array.isArray(dR) ? dR[i] : dR, dc = j => Array.isArray(dC) ? dC[j] : dC;
+  const picked = [];
+  R.forEach((r, i) => C.forEach((c, j) => { if (s.grid[r * N + c]) picked.push([r + dr(i), c + dc(j)]); s.grid[r * N + c] = 0; }));
+  for (const [r, c] of picked) s.grid[r * N + c] = 2;          // 2 = just moved (drawn mint)
+  for (const [r, c] of lost) { if (s.grid[r * N + c]) { s.grid[r * N + c] = 0; } s.flashes.push([r, c, 18]); s.lost++; }
+}
+
+function step() {
+  const dt = +$("speed").value;
+  state.clock += dt;
+  let anyLeft = false;
+  for (const s of state.sides) {
+    for (let i = 0; i < s.grid.length; i++) if (s.grid[i] === 2) s.grid[i] = 1;
+    if (!s.planDone && state.clock >= s.pl.t_plan_ms) {
+      s.planDone = true;
+      for (const [r, c] of s.pl.lost_planning) { s.grid[r * state.N + c] = 0; s.flashes.push([r, c, 18]); s.lost++; }
+    }
+    if (s.planDone) {
+      while (s.k < s.pl.moves.length && s.pl.moves[s.k][5] <= state.clock) { applyMove(s, s.pl.moves[s.k]); s.k++; }
+    }
+    if (s.k < s.pl.moves.length || !s.planDone) anyLeft = true;
+  }
+  draw();
+  if (anyLeft && playing) raf = requestAnimationFrame(step);
+  else if (!anyLeft) { playing = false; $("play").textContent = "Play"; }
+}
+
+function draw() {
+  const N = state.N;
+  $("clock").textContent = state.clock.toFixed(1) + " ms";
+  for (const s of state.sides) {
+    const ctx = s.ctx, W = ctx.canvas.width, cell = W / N;
+    ctx.clearRect(0, 0, W, W);
+    ctx.fillStyle = "#cfeee0";
+    for (let i = 0; i < N * N; i++) if (s.tg[i]) ctx.fillRect((i % N) * cell, Math.floor(i / N) * cell, cell, cell);
+    const rad = Math.max(1.2, cell * 0.33);
+    for (let i = 0; i < N * N; i++) {
+      if (!s.grid[i]) continue;
+      ctx.fillStyle = s.grid[i] === 2 ? "#3CCB9A" : "#003134";
+      ctx.beginPath(); ctx.arc((i % N + .5) * cell, (Math.floor(i / N) + .5) * cell, rad, 0, 7); ctx.fill();
+    }
+    s.flashes = s.flashes.filter(f => f[2]-- > 0);
+    ctx.strokeStyle = "#d6453d"; ctx.lineWidth = Math.max(1.5, cell * 0.12);
+    for (const [r, c] of s.flashes) {
+      const x = (c + .5) * cell, y = (r + .5) * cell, h = cell * 0.4;
+      ctx.beginPath(); ctx.moveTo(x - h, y - h); ctx.lineTo(x + h, y + h); ctx.moveTo(x + h, y - h); ctx.lineTo(x - h, y + h); ctx.stroke();
+    }
+    const el = s.el;
+    el.querySelector(".lost").textContent = s.lost;
+    el.querySelector(".mv").textContent = `${s.k} / ${s.pl.moves.length}`;
+    const tEnd = s.pl.moves.length ? s.pl.moves[s.pl.moves.length - 1][5] : s.pl.t_plan_ms;
+    el.querySelector(".el").textContent = Math.min(state.clock, tEnd).toFixed(1) + " ms";
+    el.querySelector(".stage").textContent = !s.planDone ? `planning… (${s.pl.t_plan_ms.toFixed(1)} ms)` :
+      (s.k === 0 ? "starting" : (s.k >= s.pl.moves.length ? "done" : s.pl.moves[s.k][4]));
+    let full = true; for (let i = 0; i < N * N; i++) if (s.tg[i] && !s.grid[i]) { full = false; break; }
+    el.querySelector(".done").innerHTML = s.k >= s.pl.moves.length && s.planDone ?
+      (full ? `<b style="color:var(--teal)">Defect-free target</b> after ${tEnd.toFixed(1)} ms` :
+              `<b style="color:var(--loss)">Target has holes</b> in this draw: a real machine would image again and repair`) : "";
+  }
+}
+
+$("play").onclick = () => { playing = !playing; $("play").textContent = playing ? "Pause" : "Play"; if (playing) step(); };
+$("reset").onclick = () => { playing = false; $("play").textContent = "Play"; cancelAnimationFrame(raf); setup(); };
+for (const id of ["N", "p", "model", "prof"]) $(id).onchange = () => $("reset").onclick();
+// URL presets for presenting, e.g. index.html?N=46&p=0.5&model=P&prof=darmstadt&speed=1&auto=1
+const q = new URLSearchParams(location.search);
+for (const id of ["N", "p", "model", "prof", "speed"]) if (q.has(id)) $(id).value = q.get(id);
+setup();
+if (q.get("auto") === "1") $("play").onclick();
+</script>
+</body>
+</html>
