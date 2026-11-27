@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "atomsort"
-version = "4.0.0"
+version = "5.0.0"
 description = "Neutral-atom tweezer-array rearrangement planner (2D AOD), simulation-validated"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
-dependencies = ["numpy<2.1", "scipy", "numba", "matplotlib", "pillow", "pandas"]
+dependencies = ["numpy>=2.0", "scipy", "numba", "matplotlib", "pillow", "pandas"]
 
 [project.optional-dependencies]
 test = ["pytest", "hypothesis"]
@@ -24,3 +24,4 @@ include = ["atomsort*"]
 
 [tool.setuptools.package-data]
 "atomsort.v4" = ["profiles/*.json"]
+"atomsort.v5" = ["*.json"]

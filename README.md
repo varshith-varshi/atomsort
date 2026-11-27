@@ -1,92 +1,140 @@
-# atomsort — atom rearrangement planner for neutral-atom tweezer arrays
+# AtomSort — loss-aware rearrangement planning for neutral-atom tweezer arrays
+
+[![tests](https://github.com/[AUTHOR-TO-FILL]/atomsort/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
+· MIT licence · **simulation only — no result here has been run on hardware**
 
 > **Paper (branch `paper`):** `paper/main.tex` / `paper/main.pdf` — *Loss-aware parallel rearrangement planning for
-> neutral-atom tweezer arrays with planning time charged as atom loss*. Reproduce every table and figure with
-> `paper/reproduce.sh` (from the archived raw results in `results/raw_archive/`, ~2 min) or `paper/reproduce.sh --rerun`
-> (re-runs the held-out experiments; tens of CPU-hours). Claims are traced to data in [CLAIMS_CHECK.md](CLAIMS_CHECK.md);
-> references are verified in `paper/refcheck/REFCHECK.md`. **All results are from simulation; nothing has been run on hardware.**
-> License: MIT ([LICENSE](LICENSE)).
->
-> Requirements: Python ≥ 3.10 (tested 3.12.3), `pip install -r requirements.txt` (or `./run_all.sh` creates `.venv`);
-> the atommovr baselines need `git clone https://github.com/bernienlab/atommovr external/atommovr` (commit `cca2553`);
-> building the PDF needs pdflatex + revtex4-2 (`paper/build.sh`).
+> neutral-atom tweezer arrays with planning time charged as atom loss*. Paper tables and figures:
+> `paper/reproduce.sh` (v1–v4) and `paper/scripts/paper_v5.py` (v5). Claims are traced to data in
+> [CLAIMS_CHECK.md](CLAIMS_CHECK.md); references are verified live in `paper/refcheck/verify_report.md`.
 
-> **v4 (hardware-ready engine, simulation-validated only):** `pip install -e .`, then
-> `atomsort plan --grid random:46,0.55,1 --target center:28 --json s.json`, or in Python
-> `from atomsort.v4 import plan; plan(occ, "center:28", profile="spec_default")`.
-> Start with [LAB_SUMMARY.md](LAB_SUMMARY.md), then [INTEGRATION.md](INTEGRATION.md), [API.md](API.md),
-> [RESULTS.md](RESULTS.md) and `examples/*.ipynb`. Hardware profiles live in `atomsort/v4/profiles/`;
-> v4 tests are in `tests/test_v4.py`. v1–v3 below are unchanged.
+## The problem in plain English
 
-Plans legal parallel AOD moves that turn a randomly loaded tweezer array into a
-defect-free target. It also simulates the plans with stochastic loss and benchmarks
-them against published methods (including the atommovr library) and against lower
-bounds.
+A neutral-atom quantum computer holds one atom in each of hundreds to thousands of laser "tweezers" on a grid.
+Loading is random: each trap gets an atom only about half the time. Before every computation the machine takes a
+picture and **moves atoms** with steerable laser beams (crossed acousto-optic deflectors, AODs) until a target block
+is completely filled. Every pick-up, every millisecond of moving — and every millisecond the computer spends
+*planning* — costs a little probability of losing atoms. AtomSort plans those moves so that as few atoms as possible
+are lost, and checks every move against the hardware's rules (tones never cross, no tweezer sweeps over a stored atom,
+every atom at a row/column intersection moves).
 
-## One-command quick start
+Built on, and benchmarked against, Bernien Lab's [atommovr](https://github.com/bernienlab/atommovr).
+
+## Install
 
 ```bash
-./run_all.sh            # setup venv -> tests -> all benchmarks -> figures (several hours on 16 cores)
-./run_all.sh quick      # setup -> tests -> 2-minute benchmark -> figures
+git clone https://github.com/[AUTHOR-TO-FILL]/atomsort && cd atomsort
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-lock.txt      # exact versions used for every result (Python 3.12)
+.venv/bin/pip install -e . --no-deps
+# optional, for the atommovr reference planners:
+git clone https://github.com/bernienlab/atommovr.git external/atommovr && git -C external/atommovr checkout cca2553
 ```
 
-`run_all.sh` creates `.venv` from `requirements.txt` (numpy, scipy, matplotlib,
-pillow, pytest, numba, plus pandas/xarray/imageio/setuptools for atommovr). It clones
-atommovr into `external/` if missing and runs everything with fixed seeds. If your
-shell exports a `PYTHONPATH` (e.g. ROS), the script clears it.
-
-## Use it from Python
+## Quickstart
 
 ```python
 import numpy as np
-from atomsort.config import Config
-from atomsort.model import random_occupancy, centered_square, validate_plan, analyse_plan
-from atomsort.planners import get_planner
-from atomsort.viz import before_after, animate_plan
+from atomsort.config_v2 import V2Config
+from atomsort.model import random_occupancy, centered_square
+from atomsort.model.v2_eval import v2_validate
+from atomsort.v5.planner import plan_v5
+from atomsort.v5.timemodel import TimeProfile, digest, CompactDigest
 
-cfg  = Config()                         # every physical parameter; Config(uniform_displacement=False) = per-tone AOD
-occ  = random_occupancy(30, 0.55, rng=1)
-tgt  = centered_square(30, 18)
-plan = get_planner("lr1")(occ, tgt, cfg)
-print(validate_plan(occ, plan, cfg, tgt)["legal"], analyse_plan(occ, plan, tgt, cfg)["sort_time"])
-animate_plan(occ, plan, tgt, "plan.gif", cfg)
+occ = random_occupancy(46, 0.55, rng=1)                 # random loading, 46 x 46 sites
+tgt = centered_square(46, 28)                           # 28 x 28 target
+cfg = V2Config(uniform_displacement=False)              # P model: one displacement per AOD tone
+hw  = TimeProfile(t_pick=175e-6, t_drop=175e-6, a_max=891.0)   # your hardware's move timing
+plan = plan_v5(occ, tgt, cfg, hw)                       # AtomSort v5 (adapts to the timing)
+print(plan.info["chosen"], len(plan.moves), v2_validate(occ, plan.moves, cfg, tgt)["legal"])
+print(CompactDigest.of(digest(occ, plan.moves, tgt, cfg)).evaluate(hw, plan.info["plan_time_s"]))
 ```
 
-## Planners (`plan(grid, target, cfg) -> Plan`)
+**One command reproduces the headline table:**
 
-| name | what it is |
-|---|---|
-| `endres` | Endres 2016-style compression (rows, then columns; one line per move) |
-| `tetris` | Tetris/PSCA-style balanced row sort + column compression, one line per move |
-| `tetris-repair` | the above + our batched-Hungarian repair stage (separates repair gains) |
-| `shuttle` | Aoyama et al. 2026-style unit-step lattice shuttling (simplified) |
-| `hungarian` | Lee 2017 Hungarian + Barredo 2016 domino rule, sequential |
-| `parhungarian` | the above + atommovr ParHungarian-style greedy parallelisation |
-| `amv-<Algo>` | atommovr's own algorithms (Hungarian, ParallelHungarian, ParallelLBAP, BalanceAndCompact, BCv2, GeneralizedBalance), run from its source and translated step-by-step into our legal-move model |
-| `amv-<Algo>+m` | same, with consecutive unit steps of one atom merged into one straight legal move (fairer under our √d time model) |
-| **`lr1`** | **ours**: loss-aware balanced two-phase plan + displacement-labelled rank-1 batching + batched repair; with ≤120 holes (feedback rounds) it picks between that and `hung-batch` by analytic success probability |
-| `lr1-loss`, `hung-batch` | the two plans lr1 chooses from |
-| `lr1-contig`, `lr1-min`, `lr1-res`, `lr1-portfolio3` | other variants tried during development (see DECISION_LOG) |
-| `lr1-single`, `lr1-norepair` | ablations (one line per move; no repair stage) |
+```bash
+./reproduce_all.sh headline       # tests + plan 1200 held-out arrays + idle timing + table (~30 min, 8 cores)
+./reproduce_all.sh quick          # same table in minutes if the plans/timings already exist locally
+./reproduce_all.sh                # everything: M1-M5 experiments, figures, demo (many CPU-hours)
+```
+Output: `results/m3/M3_FIXES_HELDOUT.md`. Timing passes wait for an idle machine (no other benchmark, load < 3).
 
-## Layout
+Live demo: open `demo/index.html` in a browser (no server needed), or
+`demo/index.html?N=46&p=0.5&model=P&prof=darmstadt&speed=1&auto=1`. Video: `demo/atomsort_demo.mp4`.
+
+## Results (simulation, honest summary)
+
+Metric: **charged loss** = expected atoms lost while executing the plan + atoms lost to vacuum decay while the
+planner runs (τ = 30 s). Δ = AtomSort v5 vs the best of 17 reference planners (always Tetris or Tetris + repair),
+on the **new held-out set** (1200 arrays, ≈1000–1300 atoms, seeds never used for tuning), paired bootstrap 95% CI
+within ±0.9 points. Loading p = 0.5 / 0.55 / 0.6. Source: `results/m3/M3_FIXES_HELDOUT.md`.
+
+| hardware timing (per-move ramp, acceleration) | U model (shared displacement) | P model (per-tone displacement) |
+|---|---|---|
+| fast, problem spec (15 µs, 6400 m/s²) | −15.0 / −16.9 / −15.0 % | −11.4 / −15.0 / −13.8 % |
+| Darmstadt-like (175 µs, 891 m/s²) | −9.6 / −13.6 / −16.9 % | −2.8 / −5.1 / −12.4 % |
+| Barredo 2016-like (300 µs, 80 m/s²) | −12.5 / −12.9 / −17.4 % | −2.3 / −2.0 / −10.4 % |
+
+Across all 192 timing settings swept × 3 loading values × 2 move models, v5 has a lower charged loss than the best
+reference in every cell (576/576 per model). The frozen v4 planner lost in 211 of the 576 P-model cells.
+
+**Limitations (read before quoting):**
+- Simulation only; loss and time models are literature-based approximations (`PARAMETERS.md`). Heating build-up and
+  tone-count-dependent loss are not modelled.
+- On slow hardware in the P model at loading ≤ 0.55 the margin is small (≈ 2–5%), and it comes from the selector
+  switching to our earlier planner lr1. In a closed-loop Monte Carlo (imaging errors, repair rounds) on the slowest
+  timing (Barredo-like) the P-model result is a **tie** with Tetris, and fill success at loading 0.6 is lower
+  (`results/m3/closedloop_check.md`).
+- Fill success (fraction of defect-free arrays) is not significantly better than the best reference at 200 trials.
+- SLM/hologram parallel assembly: in our simplified model it has fewer expected defects than AtomSort in every setting
+  tried (M4). AtomSort's claims are about AOD-based rearrangement.
+- The advantage needs hand-offs to be costly: with 0.999 survival per moved atom (10× better than assumed) AtomSort
+  loses to Tetris in many settings (M2).
+- Larger arrays, robustness to the loss parameters and the SLM comparison: `results/m3/SCALING.md`,
+  `results/m2/`, `results/m4/SLM_COMPARISON.md`.
+
+## Repository layout
 
 ```
-atomsort/config.py        all parameters (assumptions)    PROBLEM_SPEC.md   formal problem
-atomsort/model/           grid, moves, legality checker, time & loss models
-atomsort/simulate/        Monte Carlo executor + feedback rounds
-atomsort/planners/        all planners (lines.py = two-phase engine, singles.py = Hungarian machinery,
-                          lines_nb.py = numba twin of lines.py)
-atomsort/bounds/          EMD / bottleneck / loss lower bounds, exhaustive optimum for N ≤ 6
-atomsort/external/        atommovr adapter
-atomsort/eval/            benchmark harness, tables, plots
-atomsort/viz/             before/after figures, move-by-move GIFs
-tests/                    pytest suite (legality of every planner in both move models, MC vs analytic, ...)
-results/                  CSV tables and figures produced by the benchmarks
+atomsort/model/        rules of the game: moves, legality checker, time & loss models
+atomsort/planners/     v1–v3 planners and all reference planners (Tetris, Hungarian, Endres, ...)
+atomsort/external/     atommovr adapter
+atomsort/v4/           frozen real-time planner (tag v4-baseline), hardware profiles, API/CLI, closed loop
+atomsort/v5/           time profiles, S2 batching, overhead-aware policy + selector (production: plan_v5)
+experiments/           one folder per milestone (config + scripts); seedsets.json = dev/held-out split
+results/               tables and figures (large intermediates are regenerated, not committed)
+demo/                  interactive page + video
+docs/                  literature, idea bank, code tour, how-it-works, results explained, judge Q&A, changelog
+paper/                 LaTeX paper, generators and reference checks
+tests/                 legality, regression (frozen v4 numbers), v5 modules; run by CI
 ```
 
-Results: `results/acceptance_*.md` (target check), `results/tables.md` (all tables,
-generated by `python -m atomsort.eval.tables`), `results/figures/`.
+Start with [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) and [docs/CODE_TOUR.md](docs/CODE_TOUR.md).
+Older documents (v1–v4): `LAB_SUMMARY.md`, `INTEGRATION.md`, `API.md`, `RESULTS.md`, `DECISION_LOG.md`,
+`LEARNING_GUIDE.md`, `run_all.sh` (v1–v4 pipeline, unchanged).
 
-Documents: `PROBLEM_SPEC.md`, `LITERATURE.md` (review), `DECISION_LOG.md`, `RESULTS.md`,
-`LEARNING_GUIDE.md` (study guide), `paper/writeup.md` (technical write-up draft).
+## Legacy planners (v1–v4)
+
+All earlier planners are still available through `atomsort.eval.benchmark.get_planner(name)`: `endres`, `tetris`,
+`tetris-repair`, `tetris-rr3`, `shuttle`, `hungarian`, `parhungarian`, `amv-<Algo>` (atommovr, run from source),
+`lr1` (our v1 method), `v3b`, `v4-rt` (frozen v4), `v4-any10`. The v4 API/CLI is unchanged:
+`atomsort plan --grid random:46,0.55,1 --target center:28 --json s.json`.
+
+## Testing
+
+```bash
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests
+```
+CI runs the same on every push (`.github/workflows/ci.yml`). See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Citation
+
+```bibtex
+@misc{atomsort2026,
+  author = {Sai Varshith},
+  title  = {Loss-aware parallel rearrangement planning for neutral-atom tweezer arrays with planning time charged as atom loss},
+  year   = {2026},
+  note   = {Code: https://github.com/[AUTHOR-TO-FILL]/atomsort, commit [HASH-TO-FILL]}
+}
+```
+Please also cite atommovr (Harle, Chen, Bao, Bernien, *Quantum* 10, 2177 (2026)) when using the reference planners.

@@ -1,21 +1,29 @@
+# Exact versions of the environment that produced every v5 result (Python 3.12.3, Linux x86-64), 2026-11-27.
+# Install: pip install -r requirements-lock.txt && pip install -e . --no-deps
+numpy==2.5.5
+scipy==1.18.1
+numba==0.68.1
+llvmlite==0.50.0
+matplotlib==3.11.2
 contourpy==1.4.0
 cycler==0.12.1
 fonttools==4.69.1
-imageio==2.36.1
-iniconfig==2.3.1
 kiwisolver==1.5.1
-llvmlite==0.50.0
-matplotlib==3.11.2
-numba==0.68.1
-numpy==2.0.2
 packaging==26.4
-pandas==3.1.1
 pillow==13.0.0
+pyparsing==3.3.3
+python-dateutil==2.9.0.post0
+six==1.17.0
+pandas==3.0.6
+tzdata==2026.6
+pytest==9.2.0
+iniconfig==2.3.1
 pluggy==1.7.0
 Pygments==2.21.0
-pyparsing==3.3.3
-pytest==9.2.0
-python-dateutil==4.0.0
-scipy==1.18.1
-tzdata==2026.6
+hypothesis==6.170.17
+sortedcontainers==2.4.0
+attrs==26.1.0
+# atommovr reference planners only (external/atommovr @ cca2553)
 xarray==2026.9.0
+imageio==2.36.1
+setuptools==84.2.1
