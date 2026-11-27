@@ -1,0 +1,14 @@
+\begin{tabular}{llrllllr@{\,/\,}ll}
+\toprule
+ & & \multicolumn{3}{c}{charged loss (atoms)} & \multicolumn{2}{c}{plain loss} & \multicolumn{2}{c}{sort time (ms)} & fill $\le$3 rounds \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-10}
+model & $p$ & v4-rt & best ref. & $\Delta$ [95\% CI] & best ref. & $\Delta$ [95\% CI] & v4-rt & ref. & $\Delta$ vs tetris-rr3 \\
+\midrule
+U & 0.5 & 18.17 & tetris-repair 21.18 & $-14.2\%$ $[-14.6, -13.7]$ & tetris & $-15.3\%$ $[-15.7, -15.0]$ & 78.5 & 71.8 & $+0.100$ (0.58; $p_\mathrm{H}{=}0.30$) \\
+U & 0.55 & 15.74 & tetris 19.01 & $-17.2\%$ $[-17.7, -16.7]$ & tetris & $-17.5\%$ $[-18.0, -17.0]$ & 57.2 & 58.5 & $+0.090$ (0.62; $p_\mathrm{H}{=}0.41$) \\
+U & 0.6 & 13.60 & tetris 16.11 & $-15.6\%$ $[-16.1, -15.0]$ & tetris & $-15.5\%$ $[-16.0, -14.9]$ & 38.7 & 46.9 & $-0.010$ (0.58; $p_\mathrm{H}{=}1.00$) \\
+P & 0.5 & 16.78 & tetris 18.79 & $-10.7\%$ $[-11.2, -10.2]$ & tetris & $-12.1\%$ $[-12.5, -11.7]$ & 43.8 & 10.0 & $+0.015$ (0.54; $p_\mathrm{H}{=}1.00$) \\
+P & 0.55 & 14.33 & tetris-repair 16.79 & $-14.7\%$ $[-15.2, -14.2]$ & tetris & $-15.7\%$ $[-16.1, -15.2]$ & 24.5 & 8.9 & $+0.060$ (0.60; $p_\mathrm{H}{=}0.86$) \\
+P & 0.6 & 12.19 & tetris-repair 14.21 & $-14.2\%$ $[-14.8, -13.6]$ & tetris & $-14.3\%$ $[-14.9, -13.8]$ & 9.5 & 7.8 & $-0.070$ (0.59; $p_\mathrm{H}{=}0.68$) \\
+\bottomrule
+\end{tabular}

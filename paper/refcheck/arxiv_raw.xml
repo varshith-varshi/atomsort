@@ -1,0 +1,1270 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api//YKR6WGrg7GjDWiC+kT8OdD9TGM</id>
+  <title>arXiv Query: search_query=&amp;id_list=1607.03044,1607.03042,1704.07074,2011.06827,2210.10364,2209.08038,2212.03047,2508.02670,2403.12021,2405.19503,2509.12083,2604.05317,2401.13807,2312.03982,2112.03923,2011.10390,2203.11890,2511.16303,2604.07205,2608.12021,2506.20660,2401.16177,2402.04994,2410.22627,2402.17831,2012.03127,1803.00567,2405.15095,2501.01391,2002.07413,2109.10087,2510.11451&amp;start=0&amp;max_results=50</title>
+  <updated>2026-11-26T15:56:20Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=50&amp;id_list=1607.03044,1607.03042,1704.07074,2011.06827,2210.10364,2209.08038,2212.03047,2508.02670,2403.12021,2405.19503,2509.12083,2604.05317,2401.13807,2312.03982,2112.03923,2011.10390,2203.11890,2511.16303,2604.07205,2608.12021,2506.20660,2401.16177,2402.04994,2410.22627,2402.17831,2012.03127,1803.00567,2405.15095,2501.01391,2002.07413,2109.10087,2510.11451" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>50</opensearch:itemsPerPage>
+  <opensearch:totalResults>32</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2209.08038v2</id>
+    <title>Parallel assembly of arbitrary defect-free atom arrays with a multi-tweezer algorithm</title>
+    <updated>2022-12-20T15:30:21Z</updated>
+    <link href="https://arxiv.org/abs/2209.08038v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2209.08038v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Defect-free atom arrays are an important precursor for quantum information processing and quantum simulation. Yet, large-scale defect-free atom arrays can be challenging to realize, due to the losses encountered when rearranging stochastically loaded atoms to achieve a desired target array. Here, we demonstrate a novel parallel rearrangement algorithm that uses multiple mobile tweezers to independently sort and compress atom arrays in a way that naturally avoids atom collisions. With a high degree of parallelism, our algorithm offers a reduced move complexity compared to both single-tweezer algorithms and existing multi-tweezer algorithms. We further determine the optimal degree of parallelism to be a balance between an algorithmic speedup and multi-tweezer inhomogeneity effects. The defect-free probability for a 225-atom array is demonstrated to be as high as 33(1)% in a room temperature setup after multiple cycles of rearrangement. The algorithm presented here can be implemented for any target array geometry with an underlying periodic structure.</summary>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-09-16T16:34:29Z</published>
+    <arxiv:primary_category term="physics.atom-ph"/>
+    <arxiv:journal_ref>Phys. Rev. Applied 19, 034048 (2023)</arxiv:journal_ref>
+    <author>
+      <name>Weikun Tian</name>
+    </author>
+    <author>
+      <name>Wen Jun Wee</name>
+    </author>
+    <author>
+      <name>An Qu</name>
+    </author>
+    <author>
+      <name>Billy Jun Ming Lim</name>
+    </author>
+    <author>
+      <name>Prithvi Raj Datla</name>
+    </author>
+    <author>
+      <name>Vanessa Pei Wen Koh</name>
+    </author>
+    <author>
+      <name>Huanqian Loh</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevApplied.19.034048</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevApplied.19.034048" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1803.00567v4</id>
+    <title>Computational Optimal Transport</title>
+    <updated>2020-03-18T09:54:55Z</updated>
+    <link href="https://arxiv.org/abs/1803.00567v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1803.00567v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Optimal transport (OT) theory can be informally described using the words of the French mathematician Gaspard Monge (1746-1818): A worker with a shovel in hand has to move a large pile of sand lying on a construction site. The goal of the worker is to erect with all that sand a target pile with a prescribed shape (for example, that of a giant sand castle). Naturally, the worker wishes to minimize her total effort, quantified for instance as the total distance or time spent carrying shovelfuls of sand. Mathematicians interested in OT cast that problem as that of comparing two probability distributions, two different piles of sand of the same volume. They consider all of the many possible ways to morph, transport or reshape the first pile into the second, and associate a "global" cost to every such transport, using the "local" consideration of how much it costs to move a grain of sand from one place to another. Recent years have witnessed the spread of OT in several fields, thanks to the emergence of approximate solvers that can scale to sizes and dimensions that are relevant to data sciences. Thanks to this newfound scalability, OT is being increasingly used to unlock various problems in imaging sciences (such as color or texture processing), computer vision and graphics (for shape manipulation) or machine learning (for regression, classification and density fitting). This short book reviews OT with a bias toward numerical methods and their applications in data sciences, and sheds lights on the theoretical properties of OT that make it particularly useful for some of these applications.</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-03-01T18:28:43Z</published>
+    <arxiv:comment>new version with corrected typo in Eq. 4.43 and 4.44 (minus sign in front of f, g now changed to +) a few more corrected typos</arxiv:comment>
+    <arxiv:primary_category term="stat.ML"/>
+    <arxiv:journal_ref>Foundations and Trends in Machine Learning, vol. 11, no. 5-6, pp. 355-607, 2019</arxiv:journal_ref>
+    <author>
+      <name>Gabriel Peyré</name>
+    </author>
+    <author>
+      <name>Marco Cuturi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1607.03042v1</id>
+    <title>An atom-by-atom assembler of defect-free arbitrary 2d atomic arrays</title>
+    <updated>2016-07-11T17:19:44Z</updated>
+    <link href="https://arxiv.org/abs/1607.03042v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1607.03042v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large arrays of individually controlled atoms trapped in optical tweezers are a very promising platform for quantum engineering applications. However, to date, only disordered arrays have been demonstrated, due to the non-deterministic loading of the traps. Here, we demonstrate the preparation of fully loaded, two-dimensional arrays of up to 50 microtraps each containing a single atom, and arranged in arbitrary geometries. Starting from initially larger, half-filled matrices of randomly loaded traps, we obtain user-defined target arrays at unit filling. This is achieved with a real-time control system and a moving optical tweezers that performs a sequence of rapid atom moves depending on the initial distribution of the atoms in the arrays. These results open exciting prospects for quantum engineering with neutral atoms in tunable geometries.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-07-11T17:19:44Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Science, vol 354, Issue 6315, p. 1021 (2016)</arxiv:journal_ref>
+    <author>
+      <name>Daniel Barredo</name>
+    </author>
+    <author>
+      <name>Sylvain de Léséleuc</name>
+    </author>
+    <author>
+      <name>Vincent Lienhard</name>
+    </author>
+    <author>
+      <name>Thierry Lahaye</name>
+    </author>
+    <author>
+      <name>Antoine Browaeys</name>
+    </author>
+    <arxiv:doi>10.1126/science.aah3778</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1126/science.aah3778" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1704.07074v1</id>
+    <title>Defect-free atomic array formation using Hungarian matching algorithm</title>
+    <updated>2017-04-24T08:01:37Z</updated>
+    <link href="https://arxiv.org/abs/1704.07074v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1704.07074v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deterministic loading of single atoms onto arbitrary two-dimensional lattice points has recently been demonstrated, where by dynamically controlling the optical-dipole potential, atoms from a probabilistically loaded lattice were relocated to target lattice points to form a zero-entropy atomic lattice. In this atom rearrangement, how to pair atoms with the target sites is a combinatorial optimization problem: brute-force methods search all possible combinations so the process is slow, while heuristic methods are time-efficient but optimal solutions are not guaranteed. Here, we use the Hungarian matching algorithm as a fast and rigorous alternative to this problem of defect-free atomic lattice formation. Our approach utilizes an optimization cost function that restricts collision-free guiding paths so that atom loss due to collision is minimized during rearrangement. Experiments were performed with cold rubidium atoms that were trapped and guided with holographically controlled optical-dipole traps. The result of atom relocation from a partially filled 7-by-7 lattice to a 3-by-3 target lattice strongly agrees with the theoretical analysis: using the Hungarian algorithm minimizes the collisional and trespassing paths and results in improved performance, with over 50\% higher success probability than the heuristic shortest-move method.</summary>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-04-24T08:01:37Z</published>
+    <arxiv:comment>7 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="physics.atom-ph"/>
+    <author>
+      <name>Woojun Lee</name>
+    </author>
+    <author>
+      <name>Hyosub Kim</name>
+    </author>
+    <author>
+      <name>Jaewook Ahn</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevA.95.053424</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevA.95.053424" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2212.03047v3</id>
+    <title>Parallel compression algorithm for fast preparation of defect-free atom arrays</title>
+    <updated>2024-08-07T13:45:27Z</updated>
+    <link href="https://arxiv.org/abs/2212.03047v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2212.03047v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Defect-free atom arrays have emerged as a powerful and versatile platform for quantum sciences and technologies, offering high programmability and promising scalability. The arrays can be prepared by rearranging atoms from a partially loaded initial array to the designated target sites. However, achieving large defect-free arrays presents challenges due to atom loss during rearrangement and the vacuum-limited lifetime which is inversely proportional to the array size. Efficient rearrangement algorithms which minimize time cost and atom loss are crucial for successful atom rearrangement. Here we propose a novel parallel compression algorithm which leverages multiple mobile tweezers to transfer atoms simultaneously. The total time cost could be reduced to scale linearly with the number of target sites. This algorithm can be readily implemented in current experimental setups.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-12-06T15:20:40Z</published>
+    <arxiv:comment>7 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Shangguo Zhu</name>
+    </author>
+    <author>
+      <name>Yun Long</name>
+    </author>
+    <author>
+      <name>Mingbo Pu</name>
+    </author>
+    <author>
+      <name>Xiangang Luo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2401.16177v3</id>
+    <title>Iterative assembly of $^{171}$Yb atom arrays with cavity-enhanced optical lattices</title>
+    <updated>2024-06-18T20:55:22Z</updated>
+    <link href="https://arxiv.org/abs/2401.16177v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2401.16177v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Assembling and maintaining large arrays of individually addressable atoms is a key requirement for continued scaling of neutral-atom-based quantum computers and simulators. In this work, we demonstrate a new paradigm for assembly of atomic arrays, based on a synergistic combination of optical tweezers and cavity-enhanced optical lattices, and the incremental filling of a target array from a repetitively filled reservoir. In this protocol, the tweezers provide microscopic rearrangement of atoms, while the cavity-enhanced lattices enable the creation of large numbers of optical traps with sufficient depth for rapid low-loss imaging of atoms. We apply this protocol to demonstrate near-deterministic filling (99% per-site occupancy) of 1225-site arrays of optical traps. Because the reservoir is repeatedly filled with fresh atoms, the array can be maintained in a filled state indefinitely. We anticipate that this protocol will be compatible with mid-circuit reloading of atoms into a quantum processor, which will be a key capability for running large-scale error-corrected quantum computations whose durations exceed the lifetime of a single atom in the system.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-01-29T14:20:28Z</published>
+    <arxiv:comment>8 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>M. A. Norcia</name>
+    </author>
+    <author>
+      <name>H. Kim</name>
+    </author>
+    <author>
+      <name>W. B. Cairncross</name>
+    </author>
+    <author>
+      <name>M. Stone</name>
+    </author>
+    <author>
+      <name>A. Ryou</name>
+    </author>
+    <author>
+      <name>M. Jaffe</name>
+    </author>
+    <author>
+      <name>M. O. Brown</name>
+    </author>
+    <author>
+      <name>K. Barnes</name>
+    </author>
+    <author>
+      <name>P. Battaglino</name>
+    </author>
+    <author>
+      <name>T. C. Bohdanowicz</name>
+    </author>
+    <author>
+      <name>A. Brown</name>
+    </author>
+    <author>
+      <name>K. Cassella</name>
+    </author>
+    <author>
+      <name>C. -A. Chen</name>
+    </author>
+    <author>
+      <name>R. Coxe</name>
+    </author>
+    <author>
+      <name>D. Crow</name>
+    </author>
+    <author>
+      <name>J. Epstein</name>
+    </author>
+    <author>
+      <name>C. Griger</name>
+    </author>
+    <author>
+      <name>E. Halperin</name>
+    </author>
+    <author>
+      <name>F. Hummel</name>
+    </author>
+    <author>
+      <name>A. M. W. Jones</name>
+    </author>
+    <author>
+      <name>J. M. Kindem</name>
+    </author>
+    <author>
+      <name>J. King</name>
+    </author>
+    <author>
+      <name>K. Kotru</name>
+    </author>
+    <author>
+      <name>J. Lauigan</name>
+    </author>
+    <author>
+      <name>M. Li</name>
+    </author>
+    <author>
+      <name>M. Lu</name>
+    </author>
+    <author>
+      <name>E. Megidish</name>
+    </author>
+    <author>
+      <name>J. Marjanovic</name>
+    </author>
+    <author>
+      <name>M. McDonald</name>
+    </author>
+    <author>
+      <name>T. Mittiga</name>
+    </author>
+    <author>
+      <name>J. A. Muniz</name>
+    </author>
+    <author>
+      <name>S. Narayanaswami</name>
+    </author>
+    <author>
+      <name>C. Nishiguchi</name>
+    </author>
+    <author>
+      <name>T. Paule</name>
+    </author>
+    <author>
+      <name>K. A. Pawlak</name>
+    </author>
+    <author>
+      <name>L. S. Peng</name>
+    </author>
+    <author>
+      <name>K. L. Pudenz</name>
+    </author>
+    <author>
+      <name>D. Rodriguez Perez</name>
+    </author>
+    <author>
+      <name>A. Smull</name>
+    </author>
+    <author>
+      <name>D. Stack</name>
+    </author>
+    <author>
+      <name>M. Urbanek</name>
+    </author>
+    <author>
+      <name>R. J. M. van de Veerdonk</name>
+    </author>
+    <author>
+      <name>Z. Vendeiro</name>
+    </author>
+    <author>
+      <name>L. Wadleigh</name>
+    </author>
+    <author>
+      <name>T. Wilkason</name>
+    </author>
+    <author>
+      <name>T. -Y. Wu</name>
+    </author>
+    <author>
+      <name>X. Xie</name>
+    </author>
+    <author>
+      <name>E. Zalys-Geller</name>
+    </author>
+    <author>
+      <name>X. Zhang</name>
+    </author>
+    <author>
+      <name>B. J. Bloom</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.20660v2</id>
+    <title>Continuous operation of a coherent 3,000-qubit system</title>
+    <updated>2026-05-21T22:33:07Z</updated>
+    <link href="https://arxiv.org/abs/2506.20660v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.20660v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Neutral atoms are a promising platform for quantum science, enabling advances in areas ranging from quantum simulations and computation to metrology, atomic clocks and quantum networking. While atom losses typically limit these systems to a pulsed mode, continuous operation could substantially enhance cycle rates, remove bottlenecks in metrology, and enable deep-circuit quantum evolution through quantum error correction. Here we demonstrate an experimental architecture for high-rate reloading and continuous operation of a large-scale atom-array system while realizing coherent storage and manipulation of quantum information. Our approach utilizes a series of two optical lattice conveyor belts to transport atom reservoirs into the science region, where atoms are repeatedly extracted into optical tweezers without affecting the coherence of qubits stored nearby. Using a reloading rate of 300,000 atoms in tweezers per second, we create over 30,000 initialized qubits per second, which we leverage to assemble and maintain an array of over 3,000 atoms for more than 2 hours. Furthermore, we demonstrate persistent refilling of the array with atomic qubits in either a spin-polarized or a coherent superposition state while preserving the quantum state of stored qubits. Our results pave the way for the realization of large-scale continuously operated atomic clocks, sensors, and fault-tolerant quantum computers.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-25T17:53:56Z</published>
+    <arxiv:comment>Main text: 8 pages, 4 figures. Methods: 7 pages, 10 figures. Ancillary files: one supplementary movie and caption</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Nature 646, pages 1075-1080 (2025)</arxiv:journal_ref>
+    <author>
+      <name>Neng-Chun Chiu</name>
+    </author>
+    <author>
+      <name>Elias C. Trapp</name>
+    </author>
+    <author>
+      <name>Jinen Guo</name>
+    </author>
+    <author>
+      <name>Mohamed H. Abobeih</name>
+    </author>
+    <author>
+      <name>Luke M. Stewart</name>
+    </author>
+    <author>
+      <name>Simon Hollerith</name>
+    </author>
+    <author>
+      <name>Pavel Stroganov</name>
+    </author>
+    <author>
+      <name>Marcin Kalinowski</name>
+    </author>
+    <author>
+      <name>Alexandra A. Geim</name>
+    </author>
+    <author>
+      <name>Simon J. Evered</name>
+    </author>
+    <author>
+      <name>Sophie H. Li</name>
+    </author>
+    <author>
+      <name>Xingjian Lyu</name>
+    </author>
+    <author>
+      <name>Lisa M. Peters</name>
+    </author>
+    <author>
+      <name>Dolev Bluvstein</name>
+    </author>
+    <author>
+      <name>Tout T. Wang</name>
+    </author>
+    <author>
+      <name>Markus Greiner</name>
+    </author>
+    <author>
+      <name>Vladan Vuletić</name>
+    </author>
+    <author>
+      <name>Mikhail D. Lukin</name>
+    </author>
+    <arxiv:doi>10.1038/s41586-025-09596-6</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1038/s41586-025-09596-6" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2109.10087v2</id>
+    <title>A note on the Hausdorff dimension of uniformly non flat sets with plenty of big projections</title>
+    <updated>2021-12-02T16:54:46Z</updated>
+    <link href="https://arxiv.org/abs/2109.10087v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2109.10087v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Using a recent result of Orponen (Invent. math. '21), we show that sets with plenty of big projections (PBP) admit an Analyst's Travelling Salesman Theorem. We then show that sets with PBP which are uniformly non-flat (or wiggly) have large Hausdorff dimension. We also obtain a corollary on analytic/Lipschitz harmonic capacities.</summary>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-09-21T10:44:30Z</published>
+    <arxiv:comment>14 pages. V2: the corollary on Hausdorff dimension was incorrectly stated in the first version. Also, added a corollary on analytic and Lipschitz harmonic capacity. This preprint will be superseded by an upcoming work with D. Dabrowski</arxiv:comment>
+    <arxiv:primary_category term="math.CA"/>
+    <author>
+      <name>Michele Villa</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2210.10364v2</id>
+    <title>Accelerating the assembly of defect-free atomic arrays with maximum parallelisms</title>
+    <updated>2023-05-12T18:31:04Z</updated>
+    <link href="https://arxiv.org/abs/2210.10364v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2210.10364v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Defect-free atomic arrays have been demonstrated as a scalable and fully-controllable platform for quantum simulations and quantum computations. To push the qubit size limit of this platform further, we design an integrated measurement and feedback system, based on field programmable gate array (FPGA), to quickly assemble two-dimensional defect-free atomic array using maximum parallelisms. The total time cost of the rearrangement is first reduced by processing atom detection, atomic occupation analysis, rearrangement strategy formulation, and acousto-optic deflectors (AOD) driving signal generation in parallel in time. Then, by simultaneously moving multiple atoms in the same row (column), we save rearrangement time by parallelism in space. To best utilize these parallelisms, we propose a new algorithm named Tetris algorithm to reassemble atoms to arbitrary target array geometry from two-dimensional stochastically loaded atomic arrays. For an $L \times L$ target array geometry, the number of moves scales as $L$, and the total rearrangement time scales at most as $L^2$. We present the overall performance for different target geometries, and demonstrate a significant reduction in rearrangement time and the potential to scale up defect-free atomic array system to thousands of qubits.</summary>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-10-19T08:11:01Z</published>
+    <arxiv:primary_category term="physics.atom-ph"/>
+    <arxiv:journal_ref>Phys. Rev. Appl. 19,054032 (2023)</arxiv:journal_ref>
+    <author>
+      <name>Shuai Wang</name>
+    </author>
+    <author>
+      <name>Wenjun Zhang</name>
+    </author>
+    <author>
+      <name>Tao Zhang</name>
+    </author>
+    <author>
+      <name>Shuyao Mei</name>
+    </author>
+    <author>
+      <name>Yuqing Wang</name>
+    </author>
+    <author>
+      <name>Jiazhong Hu</name>
+    </author>
+    <author>
+      <name>Wenlan Chen</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevApplied.19.054032</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevApplied.19.054032" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2402.17831v2</id>
+    <title>Optimal control transport of neutral atoms in optical tweezers at finite temperature</title>
+    <updated>2024-08-26T08:13:25Z</updated>
+    <link href="https://arxiv.org/abs/2402.17831v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2402.17831v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The transport of neutral atoms in Rydberg quantum computers is a crucial step of the initial arrangement of the grid as well as to the dynamic connectivity, recently successfully demonstrated. We study the application of optimal control and the quantum speed limit for the transport of neutral atoms in optical tweezers at finite temperatures and analyze how laser noise affects transport fidelity. Open-loop optimal control significantly enhances transport fidelity, achieving an improvement up to $89\%$ for the lowest analyzed temperature of $1\,μ$K for a distance of three micrometers. Furthermore, we simulate how the transport fidelity behaves in release-and-capture measurements, which are realizable in the experiment to estimate transport efficiency and implement closed-loop optimal control.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-02-27T19:00:02Z</published>
+    <arxiv:comment>5 pages, 8 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Phys. Rev. Research 6, 033282 (2024)</arxiv:journal_ref>
+    <author>
+      <name>Alice Pagano</name>
+    </author>
+    <author>
+      <name>Daniel Jaschke</name>
+    </author>
+    <author>
+      <name>Werner Weiss</name>
+    </author>
+    <author>
+      <name>Simone Montangero</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevResearch.6.033282</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevResearch.6.033282" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.22627v1</id>
+    <title>Fast and reliable atom transport by optical tweezers</title>
+    <updated>2024-10-30T01:08:49Z</updated>
+    <link href="https://arxiv.org/abs/2410.22627v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.22627v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Movable single atoms have drawn significant attention for their potentials as flying quantum memory in non-local, dynamic quantum computing architectures. However, when dynamic optical tweezers are employed to control atoms opto-mechanically, conventional methods such as adiabatic controls and constant jerk controls are either inherently slow or induce mechanical heating, leading to atom loss over long distances or at high speeds. To address these challenges, we explore the method known as shortcuts to adiabaticity (STA) as an efficient alternative for fast and reliable atom transport control. We present a series of proof-of-concept experiments demonstrating that STA-based optical tweezer trajectories can achieve both rapid and reliable single-atom transport. These experiments include moving atoms between two locations, adjusting speeds en route, and navigating curved trajectories. Our results indicate that atoms can be transported with a constant acceleration on average over distances that is only limited by trap lifetime, while effectively suppressing vibrational heating. This makes STA methods particularly well-suited for long-distance atom transport, potentially spanning distances over centimeter scales, such as between quantum information devices.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.optics" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-30T01:08:49Z</published>
+    <arxiv:comment>10 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Sunhwa Hwang</name>
+    </author>
+    <author>
+      <name>Hansub Hwang</name>
+    </author>
+    <author>
+      <name>Kangjin Kim</name>
+    </author>
+    <author>
+      <name>Andrew Byun</name>
+    </author>
+    <author>
+      <name>Seokho Jeong</name>
+    </author>
+    <author>
+      <name>Maynardo Pratama Soegianto</name>
+    </author>
+    <author>
+      <name>Jaewook Ahn</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.05317v1</id>
+    <title>Square-root Time Atom Reconfiguration Plan for Lattice-shaped Mobile Tweezers</title>
+    <updated>2026-04-07T01:37:27Z</updated>
+    <link href="https://arxiv.org/abs/2604.05317v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.05317v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper proposes a scalable planning algorithm for creating defect-free atom arrays in neutral-atom systems. The algorithm generates a $\mathcal{O}(\sqrt N)$ time plan for $N$ atoms by parallelizing atom transport using a two-dimensional lattice pattern generated by acousto-optic deflectors. Our approach is based on a divide-and-conquer strategy that decomposes an arbitrary reconfiguration problem into at most three one-dimensional shuttling tasks, enabling each atom to be transported with a total transportation cost of $\mathcal{O}(\sqrt N)$. Using the Gale--Ryser theorem, the proposed algorithm provides a highly reliable solution for arbitrary target geometries. We further introduce a peephole optimization technique that improves reconfiguration efficiency for grid target geometries. Numerical simulations on a 632$\times$632 atom array demonstrate that the proposed algorithm achieves a grid configuration plan that reduces the total transportation cost to 1/7 of state-of-the-art algorithms, while resulting in 32%--35% more atom captures. We believe that our scalability improvement contributes to realizing large-scale quantum computers based on neutral atoms. Our experimental code is available from https://github.com/kotamanegi/sqrt-time-atom-reconfigure.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-07T01:37:27Z</published>
+    <arxiv:comment>30 pages, 12 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Koki Aoyama</name>
+    </author>
+    <author>
+      <name>Takafumi Tomita</name>
+    </author>
+    <author>
+      <name>Fumihiko Ino</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.16303v1</id>
+    <title>ATLAS: Efficient Atom Rearrangement for Defect-Free Neutral-Atom Quantum Arrays Under Transport Loss</title>
+    <updated>2025-11-20T12:32:35Z</updated>
+    <link href="https://arxiv.org/abs/2511.16303v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.16303v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Neutral-atom quantum computers encode qubits in individually trapped atoms arranged in optical lattices. Achieving defect-free atom configurations is essential for high-fidelity quantum gates and scalable error correction, yet stochastic loading and atom loss during rearrangement hinder reliable large-scale assembly. This work presents ATLAS, an open-source atom transport algorithm that efficiently converts a randomly loaded $W \times W$ lattice into a defect-free $L \times L$ subarray while accounting for realistic physical constraints, including finite acceleration, transfer time, and per-move loss probability. In the planning phase, optimal batches of parallel moves are computed on a lossless virtual array; during execution, these moves are replayed under probabilistic atom loss to maximize the expected number of retained atoms. Monte Carlo simulations across lattice sizes $W=10$--$100$, loading probabilities $p_{\mathrm{occ}}=0.5$--$0.9$, and loss rates $p_{\mathrm{loss}}=0$--$0.05$ demonstrate fill rates above $99\%$ within six iterations and over $90\%$ atom retention at low loss. The algorithm achieves sublinear move scaling ($\propto M^{0.55}$) and linear growth of required initial size with target dimension, outperforming prior methods in robustness and scalability -- offering a practical path toward larger neutral-atom quantum arrays.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-20T12:32:35Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Otto Savola</name>
+    </author>
+    <author>
+      <name>Alexandru Paler</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.12021v1</id>
+    <title>Efficient Assembly of a Defect-Free Quantum Register of 1024 Neutral-Atom Qubits</title>
+    <updated>2026-08-12T12:57:57Z</updated>
+    <link href="https://arxiv.org/abs/2608.12021v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.12021v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Low-entropy arrays of atomic quantum systems in optical tweezers offer unique prospects for fundamental research on few- and many-body systems as well as for extended applications in quantum technology. The significance of this approach relies on the achievable system size, its uniformity, and the rate of qubit allocation. We propel the neutral-atom quantum-technology platform by the rapid assembly of a regular two-dimensional quantum register of up to 1024 atomic qubits, enabled by a novel implementation of intensity-homogenized tweezer arrays and parallelized atom transport. Our highly efficient microoptical architecture modularizes intensity equalization and tweezer patterning in separate functional units, eliminating restrictions that arise for high-power, high-resolution, and large-scale light-field control within a single device. Arrays of precise grid structure, trap depth, and vibrational frequency with more than 3500 sites are demonstrated. Individual sites are interconnected by up to 50 parallelized transport tweezers with intensity and position control in real-time for swift qubit relocation. Multi-tweezer transport enables the operation of target patterns of up to 32 x 32 sites with sustained near-unity filling fraction. These results boost neutral-atom quantum information science above the kiloqubit level.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-12T12:57:57Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Lukas Sturm</name>
+    </author>
+    <author>
+      <name>Marcel Mittenbuehler</name>
+    </author>
+    <author>
+      <name>Tim Gollerthan</name>
+    </author>
+    <author>
+      <name>Malte Schlosser</name>
+    </author>
+    <author>
+      <name>Gerhard Birkl</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.07205v1</id>
+    <title>Defect-free arrays at the thousand-atom scale in a 4-K cryogenic environment</title>
+    <updated>2026-04-08T15:29:12Z</updated>
+    <link href="https://arxiv.org/abs/2604.07205v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.07205v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report on a cryogenic platform at 4 K incorporating high numerical aperture optics for the generation of large-scale tweezers arrays, and compatible with Rydberg-state manipulation. We achieve trapping lifetimes of around 5000 s, significantly extending the available experimental time for the preparation of large-scale arrays. By combining two trapping lasers at different wavelengths and by minimizing other atom losses during the rearrangement and imaging processes, we demonstrate the preparation of defect-free arrays with up to 1024 atoms. Our cryogenic design opens exciting prospects for analog and digital quantum computing.</summary>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-08T15:29:12Z</published>
+    <arxiv:comment>8 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="physics.atom-ph"/>
+    <arxiv:journal_ref>PRX Quantum 7, 033032 (2026)</arxiv:journal_ref>
+    <author>
+      <name>Desiree Lim</name>
+    </author>
+    <author>
+      <name>Hadriel Mamann</name>
+    </author>
+    <author>
+      <name>Grégoire Pichard</name>
+    </author>
+    <author>
+      <name>Lilian Bourachot</name>
+    </author>
+    <author>
+      <name>Arvid Lindberg</name>
+    </author>
+    <author>
+      <name>Clotilde Hamot</name>
+    </author>
+    <author>
+      <name>Hugo Le Bars</name>
+    </author>
+    <author>
+      <name>Florian Fasola</name>
+    </author>
+    <author>
+      <name>Siddhy Tan</name>
+    </author>
+    <author>
+      <name>Gwennolé Cournez</name>
+    </author>
+    <author>
+      <name>Sylvain Dutartre</name>
+    </author>
+    <author>
+      <name>Thierry Cartry</name>
+    </author>
+    <author>
+      <name>Sylvain Lemettre</name>
+    </author>
+    <author>
+      <name>Richard Hostein</name>
+    </author>
+    <author>
+      <name>Julien Paris</name>
+    </author>
+    <author>
+      <name>Franck Ferreyrol</name>
+    </author>
+    <author>
+      <name>Andréa Collardey</name>
+    </author>
+    <author>
+      <name>Adrien Signoles</name>
+    </author>
+    <author>
+      <name>Thierry Lahaye</name>
+    </author>
+    <author>
+      <name>Corentin Monmeyran</name>
+    </author>
+    <author>
+      <name>Bruno Ximenez</name>
+    </author>
+    <arxiv:doi>10.1103/45t1-vl5y</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/45t1-vl5y" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2203.11890v3</id>
+    <title>Efficient two-dimensional defect-free dual-species atom arrays rearrangement algorithm with near-fewest atom moves</title>
+    <updated>2022-06-20T03:47:54Z</updated>
+    <link href="https://arxiv.org/abs/2203.11890v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2203.11890v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Dual-species single-atom array in optical tweezers has several advantages over the single-species atom array as a platform for quantum computing and quantum simulation. Thus, creating the defect-free dual-species single-atom array with atom numbers over hundreds is essential. As recent experiments demonstrated, one of the main difficulties lies in designing an efficient algorithm to rearrange the stochastically loaded dual-species atoms arrays into arbitrary demanded configurations. We propose a heuristic connectivity optimization algorithm (HCOA) to provide the near-fewest number of atom moves. Our algorithm introduces the concept of using articulation points in an undirected graph to optimize connectivity as a critical consideration for arranging the atom moving paths. Tested in array size of hundreds atoms and various configurations, our algorithm shows a high success rate (&gt; 97%), low extra atom moves ratio, good scalability, and flexibility. Furthermore, we proposed a complementary step to solve the problem of atom loss during the rearrangement.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-03-22T17:03:09Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Zhi-Jin Tao</name>
+    </author>
+    <author>
+      <name>Li-Geng Yu</name>
+    </author>
+    <author>
+      <name> Peng-Xu</name>
+    </author>
+    <author>
+      <name>Jia-Yi Hou</name>
+    </author>
+    <author>
+      <name>Xiao-Dong He</name>
+    </author>
+    <author>
+      <name>Ming-Sheng Zhan</name>
+    </author>
+    <arxiv:doi>10.1088/0256-307X/39/8/083701</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/0256-307X/39/8/083701" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2401.13807v2</id>
+    <title>Depth-Optimal Addressing of 2D Qubit Array with 1D Controls Based on Exact Binary Matrix Factorization</title>
+    <updated>2024-03-22T23:36:10Z</updated>
+    <link href="https://arxiv.org/abs/2401.13807v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2401.13807v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Reducing control complexity is essential for achieving large-scale quantum computing. However, reducing control knobs may compromise the ability to independently address each qubit. Recent progress in neutral atom-based platforms suggests that rectangular (row-column) addressing may strike a balance between control granularity and flexibility for 2D qubit arrays. This scheme allows addressing qubits on the intersections of a set of rows and columns each time. While quadratically reducing controls, it may necessitate more depth. We formulate the depth-optimal rectangular addressing problem as exact binary matrix factorization, an NP-hard problem also appearing in communication complexity and combinatorial optimization. We introduce a satisfiability modulo theories-based solver for this problem, and a heuristic, row packing, performing close to the optimal solver on various benchmarks. Furthermore, we discuss rectangular addressing in the context of fault-tolerant quantum computing, leveraging a natural two-level structure.</summary>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-01-24T20:58:14Z</published>
+    <arxiv:primary_category term="cs.ET"/>
+    <author>
+      <name>Daniel Bochen Tan</name>
+    </author>
+    <author>
+      <name>Shuohao Ping</name>
+    </author>
+    <author>
+      <name>Jason Cong</name>
+    </author>
+    <arxiv:doi>10.23919/DATE58400.2024.10546763</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.23919/DATE58400.2024.10546763" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.15095v2</id>
+    <title>Compilation for Dynamically Field-Programmable Qubit Arrays with Efficient and Provably Near-Optimal Scheduling</title>
+    <updated>2024-11-02T05:11:35Z</updated>
+    <link href="https://arxiv.org/abs/2405.15095v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2405.15095v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Dynamically field-programmable qubit arrays based on neutral atoms feature high fidelity and highly parallel gates for quantum computing. However, it is challenging for compilers to fully leverage the novel flexibility offered by such hardware while respecting its various constraints. In this study, we break down the compilation for this architecture into three tasks: scheduling, placement, and routing. We formulate these three problems and present efficient solutions to them. Notably, our scheduling based on graph edge-coloring is provably near-optimal in terms of the number of two-qubit gate stages (at most one more than the optimum). As a result, our compiler, Enola, reduces this number of stages by 3.7x and improves the fidelity by 5.9x compared to OLSQ-DPQA, the current state of the art. Additionally, Enola is highly scalable, e.g., within 30 minutes, it can compile circuits with 10,000 qubits, a scale sufficient for the current era of quantum computing. Enola is open source at https://github.com/UCLA-VAST/Enola</summary>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-05-23T22:57:49Z</published>
+    <arxiv:comment>To appear in 0th Asia and South Pacific Design Automation Conference (ASP-DAC 2025)</arxiv:comment>
+    <arxiv:primary_category term="cs.ET"/>
+    <author>
+      <name>Daniel Bochen Tan</name>
+    </author>
+    <author>
+      <name>Wan-Hsuan Lin</name>
+    </author>
+    <author>
+      <name>Jason Cong</name>
+    </author>
+    <arxiv:doi>10.1145/3658617.3697778</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3658617.3697778" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2002.07413v1</id>
+    <title>Many-Body Physics with Individually-Controlled Rydberg Atoms</title>
+    <updated>2020-02-18T07:26:05Z</updated>
+    <link href="https://arxiv.org/abs/2002.07413v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2002.07413v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Over the last decade, systems of individually-controlled neutral atoms, interacting with each other when excited to Rydberg states, have emerged as a promising platform for quantum simulation of many-body problems, in particular spin systems. Here, we review the techniques underlying quantum gas microscopes and arrays of optical tweezers used in these experiments, explain how the different types of interactions between Rydberg atoms allow a natural mapping onto various quantum spin models, and describe recent results that were obtained with this platform to study quantum many-body physics.</summary>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-02-18T07:26:05Z</published>
+    <arxiv:comment>14 pages, 6 figures, 115 references. Invited review in Nature Physics. This is the manuscript as initially submitted; there are only very minor changes in the published version</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.quant-gas"/>
+    <arxiv:journal_ref>Nature Physics 16, 132 (2020)</arxiv:journal_ref>
+    <author>
+      <name>Antoine Browaeys</name>
+    </author>
+    <author>
+      <name>Thierry Lahaye</name>
+    </author>
+    <arxiv:doi>10.1038/s41567-019-0733-z</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1038/s41567-019-0733-z" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.19503v1</id>
+    <title>Rearrangement of single atoms in a 2000-site optical tweezers array at cryogenic temperatures</title>
+    <updated>2024-05-29T20:31:24Z</updated>
+    <link href="https://arxiv.org/abs/2405.19503v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2405.19503v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report on the trapping of single rubidium atoms in large arrays of optical tweezers comprising up to 2088 sites in a cryogenic environment at 6 K. Our approach relies on the use of microscope objectives that are in-vacuum but at room temperature, in combination with windowless thermal shields into which the objectives are protruding to ensure a cryogenic environment for the trapped atoms. To achieve enough optical power for efficient trapping, we combine two lasers at slightly different wavelengths. We discuss the performance and limitations of our design. Finally, we demonstrate atom-by-atom rearrangement of an 828-atom target array using moving optical tweezers controlled by a field-programmable gate array.</summary>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-05-29T20:31:24Z</published>
+    <arxiv:comment>6 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="physics.atom-ph"/>
+    <arxiv:journal_ref>Phys. Rev. Applied 22, 024073 (2024)</arxiv:journal_ref>
+    <author>
+      <name>Grégoire Pichard</name>
+    </author>
+    <author>
+      <name>Desiree Lim</name>
+    </author>
+    <author>
+      <name>Etienne Bloch</name>
+    </author>
+    <author>
+      <name>Julien Vaneecloo</name>
+    </author>
+    <author>
+      <name>Lilian Bourachot</name>
+    </author>
+    <author>
+      <name>Gert-Jan Both</name>
+    </author>
+    <author>
+      <name>Guillaume Mériaux</name>
+    </author>
+    <author>
+      <name>Sylvain Dutartre</name>
+    </author>
+    <author>
+      <name>Richard Hostein</name>
+    </author>
+    <author>
+      <name>Julien Paris</name>
+    </author>
+    <author>
+      <name>Bruno Ximenez</name>
+    </author>
+    <author>
+      <name>Adrien Signoles</name>
+    </author>
+    <author>
+      <name>Antoine Browaeys</name>
+    </author>
+    <author>
+      <name>Thierry Lahaye</name>
+    </author>
+    <author>
+      <name>Davide Dreon</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevApplied.22.024073</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevApplied.22.024073" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2012.03127v1</id>
+    <title>Recent Developments in Boolean Matrix Factorization</title>
+    <updated>2020-12-05T22:00:47Z</updated>
+    <link href="https://arxiv.org/abs/2012.03127v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2012.03127v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The goal of Boolean Matrix Factorization (BMF) is to approximate a given binary matrix as the product of two low-rank binary factor matrices, where the product of the factor matrices is computed under the Boolean algebra. While the problem is computationally hard, it is also attractive because the binary nature of the factor matrices makes them highly interpretable. In the last decade, BMF has received a considerable amount of attention in the data mining and formal concept analysis communities and, more recently, the machine learning and the theory communities also started studying BMF. In this survey, we give a concise summary of the efforts of all of these communities and raise some open questions which in our opinion require further investigation.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-12-05T22:00:47Z</published>
+    <arxiv:comment>This technical report is the slightly extended version of a survey which appeared at IJCAI'20</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Pauli Miettinen</name>
+    </author>
+    <author>
+      <name>Stefan Neumann</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2112.03923v1</id>
+    <title>A quantum processor based on coherent transport of entangled atom arrays</title>
+    <updated>2021-12-07T19:00:00Z</updated>
+    <link href="https://arxiv.org/abs/2112.03923v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2112.03923v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The ability to engineer parallel, programmable operations between desired qubits within a quantum processor is central for building scalable quantum information systems. In most state-of-the-art approaches, qubits interact locally, constrained by the connectivity associated with their fixed spatial layout. Here, we demonstrate a quantum processor with dynamic, nonlocal connectivity, in which entangled qubits are coherently transported in a highly parallel manner across two spatial dimensions, in between layers of single- and two-qubit operations. Our approach makes use of neutral atom arrays trapped and transported by optical tweezers; hyperfine states are used for robust quantum information storage, and excitation into Rydberg states is used for entanglement generation. We use this architecture to realize programmable generation of entangled graph states such as cluster states and a 7-qubit Steane code state. Furthermore, we shuttle entangled ancilla arrays to realize a surface code with 19 qubits and a toric code state on a torus with 24 qubits. Finally, we use this architecture to realize a hybrid analog-digital evolution and employ it for measuring entanglement entropy in quantum simulations, experimentally observing non-monotonic entanglement dynamics associated with quantum many-body scars. Realizing a long-standing goal, these results pave the way toward scalable quantum processing and enable new applications ranging from simulation to metrology.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-12-07T19:00:00Z</published>
+    <arxiv:comment>23 pages, 14 figures; movie attached as ancillary file</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Nature 604, 451-456 (2022)</arxiv:journal_ref>
+    <author>
+      <name>Dolev Bluvstein</name>
+    </author>
+    <author>
+      <name>Harry Levine</name>
+    </author>
+    <author>
+      <name>Giulia Semeghini</name>
+    </author>
+    <author>
+      <name>Tout T. Wang</name>
+    </author>
+    <author>
+      <name>Sepehr Ebadi</name>
+    </author>
+    <author>
+      <name>Marcin Kalinowski</name>
+    </author>
+    <author>
+      <name>Alexander Keesling</name>
+    </author>
+    <author>
+      <name>Nishad Maskara</name>
+    </author>
+    <author>
+      <name>Hannes Pichler</name>
+    </author>
+    <author>
+      <name>Markus Greiner</name>
+    </author>
+    <author>
+      <name>Vladan Vuletic</name>
+    </author>
+    <author>
+      <name>Mikhail D. Lukin</name>
+    </author>
+    <arxiv:doi>10.1038/s41586-022-04592-6</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1038/s41586-022-04592-6" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1607.03044v1</id>
+    <title>Cold Matter Assembled Atom-by-Atom</title>
+    <updated>2016-07-11T17:20:37Z</updated>
+    <link href="https://arxiv.org/abs/1607.03044v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1607.03044v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The realization of large-scale fully controllable quantum systems is an exciting frontier in modern physical science. We use atom-by-atom assembly to implement a novel platform for the deterministic preparation of regular arrays of individually controlled cold atoms. In our approach, a measurement and feedback procedure eliminates the entropy associated with probabilistic trap occupation and results in defect-free arrays of over 50 atoms in less than 400 ms. The technique is based on fast, real-time control of 100 optical tweezers, which we use to arrange atoms in desired geometric patterns and to maintain these configurations by replacing lost atoms with surplus atoms from a reservoir. This bottom-up approach enables controlled engineering of scalable many-body systems for quantum information processing, quantum simulations, and precision measurements.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-07-11T17:20:37Z</published>
+    <arxiv:comment>12 pages, 9 figures, 3 movies as ancillary files</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Manuel Endres</name>
+    </author>
+    <author>
+      <name>Hannes Bernien</name>
+    </author>
+    <author>
+      <name>Alexander Keesling</name>
+    </author>
+    <author>
+      <name>Harry Levine</name>
+    </author>
+    <author>
+      <name>Eric R. Anschuetz</name>
+    </author>
+    <author>
+      <name>Alexandre Krajenbrink</name>
+    </author>
+    <author>
+      <name>Crystal Senko</name>
+    </author>
+    <author>
+      <name>Vladan Vuletic</name>
+    </author>
+    <author>
+      <name>Markus Greiner</name>
+    </author>
+    <author>
+      <name>Mikhail D. Lukin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2011.06827v1</id>
+    <title>Enhanced atom-by-atom assembly of arbitrary tweezers arrays</title>
+    <updated>2020-11-13T09:33:19Z</updated>
+    <link href="https://arxiv.org/abs/2011.06827v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2011.06827v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report on improvements extending the capabilities of the atom-by-atom assembler described in [Barredo et al., Science 354, 1021 (2016)] that we use to create fully-loaded target arrays of more than 100 single atoms in optical tweezers, starting from randomly-loaded, half-filled initial arrays. We describe four variants of the sorting algorithm that (i) allow decrease the number of moves needed for assembly and (ii) enable the assembly of arbitrary, non-regular target arrays. We finally demonstrate experimentally the performance of this enhanced assembler for a variety of target arrays.</summary>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-11-13T09:33:19Z</published>
+    <arxiv:comment>10 pages, 10 figures</arxiv:comment>
+    <arxiv:primary_category term="physics.atom-ph"/>
+    <arxiv:journal_ref>Phys. Rev. A 102, 063107 (2020)</arxiv:journal_ref>
+    <author>
+      <name>Kai-Niklas Schymik</name>
+    </author>
+    <author>
+      <name>Vincent Lienhard</name>
+    </author>
+    <author>
+      <name>Daniel Barredo</name>
+    </author>
+    <author>
+      <name>Pascal Scholl</name>
+    </author>
+    <author>
+      <name>Hannah Williams</name>
+    </author>
+    <author>
+      <name>Antoine Browaeys</name>
+    </author>
+    <author>
+      <name>Thierry Lahaye</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevA.102.063107</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevA.102.063107" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2312.03982v1</id>
+    <title>Logical quantum processor based on reconfigurable atom arrays</title>
+    <updated>2023-12-07T01:54:45Z</updated>
+    <link href="https://arxiv.org/abs/2312.03982v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2312.03982v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Suppressing errors is the central challenge for useful quantum computing, requiring quantum error correction for large-scale processing. However, the overhead in the realization of error-corrected ``logical'' qubits, where information is encoded across many physical qubits for redundancy, poses significant challenges to large-scale logical quantum computing. Here we report the realization of a programmable quantum processor based on encoded logical qubits operating with up to 280 physical qubits. Utilizing logical-level control and a zoned architecture in reconfigurable neutral atom arrays, our system combines high two-qubit gate fidelities, arbitrary connectivity, as well as fully programmable single-qubit rotations and mid-circuit readout. Operating this logical processor with various types of encodings, we demonstrate improvement of a two-qubit logic gate by scaling surface code distance from d=3 to d=7, preparation of color code qubits with break-even fidelities, fault-tolerant creation of logical GHZ states and feedforward entanglement teleportation, as well as operation of 40 color code qubits. Finally, using three-dimensional [[8,3,2]] code blocks, we realize computationally complex sampling circuits with up to 48 logical qubits entangled with hypercube connectivity with 228 logical two-qubit gates and 48 logical CCZ gates. We find that this logical encoding substantially improves algorithmic performance with error detection, outperforming physical qubit fidelities at both cross-entropy benchmarking and quantum simulations of fast scrambling. These results herald the advent of early error-corrected quantum computation and chart a path toward large-scale logical processors.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-12-07T01:54:45Z</published>
+    <arxiv:comment>See ancillary files: five supplementary movies and captions. Main text + Methods</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Nature (2023)</arxiv:journal_ref>
+    <author>
+      <name>Dolev Bluvstein</name>
+    </author>
+    <author>
+      <name>Simon J. Evered</name>
+    </author>
+    <author>
+      <name>Alexandra A. Geim</name>
+    </author>
+    <author>
+      <name>Sophie H. Li</name>
+    </author>
+    <author>
+      <name>Hengyun Zhou</name>
+    </author>
+    <author>
+      <name>Tom Manovitz</name>
+    </author>
+    <author>
+      <name>Sepehr Ebadi</name>
+    </author>
+    <author>
+      <name>Madelyn Cain</name>
+    </author>
+    <author>
+      <name>Marcin Kalinowski</name>
+    </author>
+    <author>
+      <name>Dominik Hangleiter</name>
+    </author>
+    <author>
+      <name>J. Pablo Bonilla Ataides</name>
+    </author>
+    <author>
+      <name>Nishad Maskara</name>
+    </author>
+    <author>
+      <name>Iris Cong</name>
+    </author>
+    <author>
+      <name>Xun Gao</name>
+    </author>
+    <author>
+      <name>Pedro Sales Rodriguez</name>
+    </author>
+    <author>
+      <name>Thomas Karolyshyn</name>
+    </author>
+    <author>
+      <name>Giulia Semeghini</name>
+    </author>
+    <author>
+      <name>Michael J. Gullans</name>
+    </author>
+    <author>
+      <name>Markus Greiner</name>
+    </author>
+    <author>
+      <name>Vladan Vuletic</name>
+    </author>
+    <author>
+      <name>Mikhail D. Lukin</name>
+    </author>
+    <arxiv:doi>10.1038/s41586-023-06927-3</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1038/s41586-023-06927-3" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2403.12021v4</id>
+    <title>A tweezer array with 6100 highly coherent atomic qubits</title>
+    <updated>2025-07-29T17:15:46Z</updated>
+    <link href="https://arxiv.org/abs/2403.12021v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2403.12021v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Optical tweezer arrays have transformed atomic and molecular physics, now forming the backbone for a range of leading experiments in quantum computing, simulation, and metrology. Typical experiments trap tens to hundreds of atomic qubits, and recently systems with around one thousand atoms were realized without defining qubits or demonstrating coherent control. However, scaling to thousands of atomic qubits with long coherence times, low-loss, and high-fidelity imaging is an outstanding challenge and critical for progress in quantum science, particularly towards quantum error correction. Here, we experimentally realize an array of optical tweezers trapping over 6,100 neutral atoms in around 12,000 sites, simultaneously surpassing state-of-the-art performance for several metrics that underpin the success of the platform. Specifically, while scaling to such a large number of atoms, we demonstrate a coherence time of 12.6(1) seconds, a record for hyperfine qubits in an optical tweezer array. We show room-temperature trapping lifetimes of 23 minutes, enabling record-high imaging survival of 99.98952(1)% with an imaging fidelity of over 99.99%. We present a plan for zone-based quantum computing and demonstrate necessary coherence-preserving qubit transport and pick-up/drop-off operations on large spatial scales, characterized through interleaved randomized benchmarking. Our results, along with recent developments, indicate that universal quantum computing and quantum error correction with thousands to tens of thousands of physical qubits could be a near-term prospect.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-03-18T17:55:14Z</published>
+    <arxiv:comment>H.J.M., G.N., and E.B. contributed equally to this work. Added new Fig. 6 and new data on atom transfer between static and dynamic traps</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Nature 647, 60-67 (2025)</arxiv:journal_ref>
+    <author>
+      <name>Hannah J. Manetsch</name>
+    </author>
+    <author>
+      <name>Gyohei Nomura</name>
+    </author>
+    <author>
+      <name>Elie Bataille</name>
+    </author>
+    <author>
+      <name>Kon H. Leung</name>
+    </author>
+    <author>
+      <name>Xudong Lv</name>
+    </author>
+    <author>
+      <name>Manuel Endres</name>
+    </author>
+    <arxiv:doi>10.1038/s41586-025-09641-4</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1038/s41586-025-09641-4" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.11451v3</id>
+    <title>Astigmatism-free 3D Optical Tweezer Control for Rapid Atom Rearrangement</title>
+    <updated>2026-05-04T00:31:36Z</updated>
+    <link href="https://arxiv.org/abs/2510.11451v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.11451v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Reconfigurable neutral-atom arrays are a promising platform for quantum computing, quantum simulation, and quantum metrology, but atom transport using frequency-chirped acousto-optic deflectors (AODs) is limited by chirp-induced acoustic lensing and trajectory distortion. We address these limitations using a three-dimensional acousto-optic deflector lens (3D-AODL), a design predicted to reduce long-range transport times by more than a factor of two. We further introduce fading-Shepard waveforms that circumvent finite AOD bandwidth, enabling sustained axial displacement. We demonstrate unrestricted three-dimensional optical-tweezer motion over a 200 $μ$m $\times$ 200 $μ$m $\times$ 136 $μ$m volume with velocities exceeding 4.2 m/s. Arbitrary three-dimensional control of optical-tweezer trajectories enables rapid atom rearrangement and dynamical engineering of optical potentials in tweezer arrays and optical lattices. This capability advances quantum control and atom manipulation in neutral-atom quantum processors by enabling faster rearrangement, higher clock rates, and scalable sorting in complex geometries.</summary>
+    <category term="physics.optics" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-13T14:23:40Z</published>
+    <arxiv:comment>Update notes: Updated to be the same as the Optica Quantum publication version. Added contents on the Monte-Carlo simulations to include more types of frequency sweeps. Added more references. Format: (8 pages, 5 figures) in the main body; (19 pages, 10 figures) in the supplement and reference sections</arxiv:comment>
+    <arxiv:primary_category term="physics.optics"/>
+    <arxiv:journal_ref>Optica Quantum 4, 241-249 (2026)</arxiv:journal_ref>
+    <author>
+      <name>Yue-Hui Lu</name>
+    </author>
+    <author>
+      <name>Nathan Song</name>
+    </author>
+    <author>
+      <name>Tai Xiang</name>
+    </author>
+    <author>
+      <name>Jacquelyn Ho</name>
+    </author>
+    <author>
+      <name>Tsai-Chen Lee</name>
+    </author>
+    <author>
+      <name>Zhenjie Yan</name>
+    </author>
+    <author>
+      <name>Dan M. Stamper-Kurn</name>
+    </author>
+    <arxiv:doi>10.1364/OPTICAQ.583554</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1364/OPTICAQ.583554" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2011.10390v2</id>
+    <title>Efficient preparation of 2D defect-free atom arrays with near-fewest sorting-atom moves</title>
+    <updated>2020-12-03T08:25:47Z</updated>
+    <link href="https://arxiv.org/abs/2011.10390v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2011.10390v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Sorting atoms stochastically loaded in optical tweezer arrays via an auxiliary mobile tweezer is an efficient approach to preparing intermediate-scale defect-free atom arrays in arbitrary geometries. However, high filling fraction of atom-by-atom assemblers is impeded by redundant sorting moves with imperfect atom transport, especially for scaling the system size to larger atom numbers. Here, we propose a new sorting algorithm (heuristic cluster algorithm, HCA) which provides near-fewest moves in our tailored atom assembler scheme and experimentally demonstrate a $5\times6$ defect-free atom array with 98.4(7)$\%$ filling fraction for one rearrangement cycle. The feature of HCA that the number of moves $N_{m}\approx N$ ($N$ is the number of defect sites to be filled) makes the filling fraction uniform as the size of atom assembler enlarged. Our method is essential to scale hundreds of assembled atoms for bottom-up quantum computation, quantum simulation and precision measurement.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-11-20T13:08:06Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Phys. Rev. Research 3, 023008 (2021)</arxiv:journal_ref>
+    <author>
+      <name>Cheng Sheng</name>
+    </author>
+    <author>
+      <name>Jiayi Hou</name>
+    </author>
+    <author>
+      <name>Xiaodong He</name>
+    </author>
+    <author>
+      <name>Peng Xu</name>
+    </author>
+    <author>
+      <name>Kunpeng Wang</name>
+    </author>
+    <author>
+      <name>Jun Zhuang</name>
+    </author>
+    <author>
+      <name>Xiao Li</name>
+    </author>
+    <author>
+      <name>Min Liu</name>
+    </author>
+    <author>
+      <name>Jin Wang</name>
+    </author>
+    <author>
+      <name>Mingsheng Zhan</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevResearch.3.023008</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevResearch.3.023008" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2501.01391v4</id>
+    <title>Parallel assembly of neutral atom arrays with an SLM using linear phase interpolation</title>
+    <updated>2025-08-23T07:25:16Z</updated>
+    <link href="https://arxiv.org/abs/2501.01391v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2501.01391v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present fast parallel rearrangement of single atoms in optical tweezers into arbitrary geometries by updating holograms displayed by an ultra fast spatial light modulator. Using linear interpolation of the tweezer position and the optical phase between the start and end arrays, we can calculate and display holograms every few ms, limited by technology. To show the versatility of our method, we sort the same atomic sample into multiple geometries with success probabilities of 0.996(2) per rearrangement cycle. This makes the method a useful tool for rearranging large atom arrays for quantum computation and quantum simulation.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-01-02T18:06:31Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>SciPost Phys. 19, 118 (2025)</arxiv:journal_ref>
+    <author>
+      <name>Ivo H. A. Knottnerus</name>
+    </author>
+    <author>
+      <name>Yu Chih Tseng</name>
+    </author>
+    <author>
+      <name>Alexander Urech</name>
+    </author>
+    <author>
+      <name>Robert J. C. Spreeuw</name>
+    </author>
+    <author>
+      <name>Florian Schreck</name>
+    </author>
+    <arxiv:doi>10.21468/SciPostPhys.19.4.118</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.21468/SciPostPhys.19.4.118" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.12083v1</id>
+    <title>HiPARS: Highly-Parallel Atom Rearrangement Sequencer</title>
+    <updated>2025-09-15T16:12:31Z</updated>
+    <link href="https://arxiv.org/abs/2509.12083v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.12083v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Neutral atom quantum computing's great scaling potential has resulted in it emerging as a popular modality in recent years. For state preparation, atoms are loaded stochastically and have to be detected and rearranged at runtime to create a predetermined initial configuration for circuit execution. Such rearrangement schemes either suffer from low parallelizability for acousto-optic deflector (AOD)-based approaches or are comparatively slow in case of spatial light modulators (SLMs). In our work, we introduce an algorithm that can improve the parallelizability of the former. Since the transfer of atoms from static SLM traps to AOD-generated movable traps is detrimental both in terms of atom loss rates and execution time, our approach is based on highly-parallel composite moves where many atoms are picked up simultaneously and maneuvered into target positions that may be comparatively distant. We see that our algorithm outperforms its alternatives for near-term devices with up to around 1000 qubits and has the potential to scale up to several thousand with further optimizations.</summary>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-15T16:12:31Z</published>
+    <arxiv:comment>10 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.ET"/>
+    <arxiv:journal_ref>2025 IEEE International Conference on Quantum Computing and Engineering (QCE), Albuquerque, NM, United States, 2025, pp. 530-539</arxiv:journal_ref>
+    <author>
+      <name>Jonas Winklmann</name>
+    </author>
+    <author>
+      <name>Martin Schulz</name>
+    </author>
+    <arxiv:doi>10.1109/QCE65121.2025.00065</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/QCE65121.2025.00065" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2402.04994v2</id>
+    <title>Continuous operation of large-scale atom arrays in optical lattices</title>
+    <updated>2024-02-10T08:57:59Z</updated>
+    <link href="https://arxiv.org/abs/2402.04994v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2402.04994v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Scaling the size of assembled neutral-atom arrays trapped in optical lattices or optical tweezers is an enabling step for a number of applications ranging from quantum simulations to quantum metrology. However, preparation times increase with system size and constitute a severe bottleneck in the bottom-up assembly of large ordered arrays from stochastically loaded optical traps. Here, we demonstrate a novel method to circumvent this bottleneck by recycling atoms from one experimental run to the next, while continuously reloading and adding atoms to the array. Using this approach, we achieve densely-packed arrays with more than 1000 atoms stored in an optical lattice, continuously refilled with a net 2.5 seconds cycle time and about 130 atoms reloaded during each cycle. Furthermore, we show that we can continuously maintain such large arrays by simply reloading atoms that are lost from one cycle to the next. Our approach paves the way towards quantum science with large ordered atomic arrays containing thousands of atoms in continuous operation.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-02-07T16:12:49Z</published>
+    <arxiv:comment>9 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Physical Review Research 6.3 (2024): 033104</arxiv:journal_ref>
+    <author>
+      <name>Flavien Gyger</name>
+    </author>
+    <author>
+      <name>Maximilian Ammenwerth</name>
+    </author>
+    <author>
+      <name>Renhao Tao</name>
+    </author>
+    <author>
+      <name>Hendrik Timme</name>
+    </author>
+    <author>
+      <name>Stepan Snigirev</name>
+    </author>
+    <author>
+      <name>Immanuel Bloch</name>
+    </author>
+    <author>
+      <name>Johannes Zeiher</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevResearch.6.033104</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevResearch.6.033104" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.02670v2</id>
+    <title>atommovr: An open-source simulation framework for rearrangement in atomic arrays</title>
+    <updated>2026-07-21T19:28:09Z</updated>
+    <link href="https://arxiv.org/abs/2508.02670v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.02670v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The task of atom rearrangement has emerged in the last decade as a fundamental building block in the development of neutral atom-based quantum processors. As such processors grow to thousands of atoms, it becomes increasingly important to design algorithms robust to experimental sources of error. While recent progress has been made towards developing algorithms with favorable time scaling, such work has been limited to noiseless settings. Moreover, there is a lack of open-source code for reproducing and benchmarking existing algorithms. To address these deficiencies, we develop an open-source simulation framework, atommovr, and leverage it to study three distinct settings: 1) time-optimal, noiseless rearrangement, 2) noisy rearrangement under realistic error models, and 3) noiseless dual-species rearrangement. We extract lower bounds for time-optimal rearrangement, study advantageous strategies across different error regimes, and develop a novel dual-species algorithm, InsideOut, capable of avoiding 'blocked' configurations with a near-unity success rate. We hope that atommovr can serve as a common tool for the community to study rearrangement, lower the barrier to entry for new experimental groups, and stimulate progress in developing algorithms tailored to minimize atom loss in experiment.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-04T17:59:47Z</published>
+    <arxiv:comment>To be published in Quantum</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Quantum 10, 2177 (2026)</arxiv:journal_ref>
+    <author>
+      <name>Nikhil K Harle</name>
+    </author>
+    <author>
+      <name>Bo-Yu Chen</name>
+    </author>
+    <author>
+      <name>Bob Bao</name>
+    </author>
+    <author>
+      <name>Hannes Bernien</name>
+    </author>
+    <arxiv:doi>10.22331/q-2026-07-29-2177</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.22331/q-2026-07-29-2177" title="doi"/>
+  </entry>
+</feed>

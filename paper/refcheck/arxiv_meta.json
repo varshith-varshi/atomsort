@@ -1,0 +1,551 @@
+[
+ {
+  "id": "2209.08038v2",
+  "title": "Parallel assembly of arbitrary defect-free atom arrays with a multi-tweezer algorithm",
+  "authors": [
+   "Weikun Tian",
+   "Wen Jun Wee",
+   "An Qu",
+   "Billy Jun Ming Lim",
+   "Prithvi Raj Datla",
+   "Vanessa Pei Wen Koh",
+   "Huanqian Loh"
+  ],
+  "published": "2022-09-16",
+  "doi": "10.1103/PhysRevApplied.19.034048",
+  "journal": "Phys. Rev. Applied 19, 034048 (2023)"
+ },
+ {
+  "id": "1803.00567v4",
+  "title": "Computational Optimal Transport",
+  "authors": [
+   "Gabriel Peyr\u00e9",
+   "Marco Cuturi"
+  ],
+  "published": "2018-03-01",
+  "doi": null,
+  "journal": "Foundations and Trends in Machine Learning, vol. 11, no. 5-6, pp. 355-607, 2019"
+ },
+ {
+  "id": "1607.03042v1",
+  "title": "An atom-by-atom assembler of defect-free arbitrary 2d atomic arrays",
+  "authors": [
+   "Daniel Barredo",
+   "Sylvain de L\u00e9s\u00e9leuc",
+   "Vincent Lienhard",
+   "Thierry Lahaye",
+   "Antoine Browaeys"
+  ],
+  "published": "2016-07-11",
+  "doi": "10.1126/science.aah3778",
+  "journal": "Science, vol 354, Issue 6315, p. 1021 (2016)"
+ },
+ {
+  "id": "1704.07074v1",
+  "title": "Defect-free atomic array formation using Hungarian matching algorithm",
+  "authors": [
+   "Woojun Lee",
+   "Hyosub Kim",
+   "Jaewook Ahn"
+  ],
+  "published": "2017-04-24",
+  "doi": "10.1103/PhysRevA.95.053424",
+  "journal": null
+ },
+ {
+  "id": "2212.03047v3",
+  "title": "Parallel compression algorithm for fast preparation of defect-free atom arrays",
+  "authors": [
+   "Shangguo Zhu",
+   "Yun Long",
+   "Mingbo Pu",
+   "Xiangang Luo"
+  ],
+  "published": "2022-12-06",
+  "doi": null,
+  "journal": null
+ },
+ {
+  "id": "2401.16177v3",
+  "title": "Iterative assembly of $^{171}$Yb atom arrays with cavity-enhanced optical lattices",
+  "authors": [
+   "M. A. Norcia",
+   "H. Kim",
+   "W. B. Cairncross",
+   "M. Stone",
+   "A. Ryou",
+   "M. Jaffe",
+   "M. O. Brown",
+   "K. Barnes",
+   "P. Battaglino",
+   "T. C. Bohdanowicz",
+   "A. Brown",
+   "K. Cassella",
+   "C. -A. Chen",
+   "R. Coxe",
+   "D. Crow",
+   "J. Epstein",
+   "C. Griger",
+   "E. Halperin",
+   "F. Hummel",
+   "A. M. W. Jones",
+   "J. M. Kindem",
+   "J. King",
+   "K. Kotru",
+   "J. Lauigan",
+   "M. Li",
+   "M. Lu",
+   "E. Megidish",
+   "J. Marjanovic",
+   "M. McDonald",
+   "T. Mittiga",
+   "J. A. Muniz",
+   "S. Narayanaswami",
+   "C. Nishiguchi",
+   "T. Paule",
+   "K. A. Pawlak",
+   "L. S. Peng",
+   "K. L. Pudenz",
+   "D. Rodriguez Perez",
+   "A. Smull",
+   "D. Stack",
+   "M. Urbanek",
+   "R. J. M. van de Veerdonk",
+   "Z. Vendeiro",
+   "L. Wadleigh",
+   "T. Wilkason",
+   "T. -Y. Wu",
+   "X. Xie",
+   "E. Zalys-Geller",
+   "X. Zhang",
+   "B. J. Bloom"
+  ],
+  "published": "2024-01-29",
+  "doi": null,
+  "journal": null
+ },
+ {
+  "id": "2506.20660v2",
+  "title": "Continuous operation of a coherent 3,000-qubit system",
+  "authors": [
+   "Neng-Chun Chiu",
+   "Elias C. Trapp",
+   "Jinen Guo",
+   "Mohamed H. Abobeih",
+   "Luke M. Stewart",
+   "Simon Hollerith",
+   "Pavel Stroganov",
+   "Marcin Kalinowski",
+   "Alexandra A. Geim",
+   "Simon J. Evered",
+   "Sophie H. Li",
+   "Xingjian Lyu",
+   "Lisa M. Peters",
+   "Dolev Bluvstein",
+   "Tout T. Wang",
+   "Markus Greiner",
+   "Vladan Vuleti\u0107",
+   "Mikhail D. Lukin"
+  ],
+  "published": "2025-06-25",
+  "doi": "10.1038/s41586-025-09596-6",
+  "journal": "Nature 646, pages 1075-1080 (2025)"
+ },
+ {
+  "id": "2109.10087v2",
+  "title": "A note on the Hausdorff dimension of uniformly non flat sets with plenty of big projections",
+  "authors": [
+   "Michele Villa"
+  ],
+  "published": "2021-09-21",
+  "doi": null,
+  "journal": null
+ },
+ {
+  "id": "2210.10364v2",
+  "title": "Accelerating the assembly of defect-free atomic arrays with maximum parallelisms",
+  "authors": [
+   "Shuai Wang",
+   "Wenjun Zhang",
+   "Tao Zhang",
+   "Shuyao Mei",
+   "Yuqing Wang",
+   "Jiazhong Hu",
+   "Wenlan Chen"
+  ],
+  "published": "2022-10-19",
+  "doi": "10.1103/PhysRevApplied.19.054032",
+  "journal": "Phys. Rev. Appl. 19,054032 (2023)"
+ },
+ {
+  "id": "2402.17831v2",
+  "title": "Optimal control transport of neutral atoms in optical tweezers at finite temperature",
+  "authors": [
+   "Alice Pagano",
+   "Daniel Jaschke",
+   "Werner Weiss",
+   "Simone Montangero"
+  ],
+  "published": "2024-02-27",
+  "doi": "10.1103/PhysRevResearch.6.033282",
+  "journal": "Phys. Rev. Research 6, 033282 (2024)"
+ },
+ {
+  "id": "2410.22627v1",
+  "title": "Fast and reliable atom transport by optical tweezers",
+  "authors": [
+   "Sunhwa Hwang",
+   "Hansub Hwang",
+   "Kangjin Kim",
+   "Andrew Byun",
+   "Seokho Jeong",
+   "Maynardo Pratama Soegianto",
+   "Jaewook Ahn"
+  ],
+  "published": "2024-10-30",
+  "doi": null,
+  "journal": null
+ },
+ {
+  "id": "2604.05317v1",
+  "title": "Square-root Time Atom Reconfiguration Plan for Lattice-shaped Mobile Tweezers",
+  "authors": [
+   "Koki Aoyama",
+   "Takafumi Tomita",
+   "Fumihiko Ino"
+  ],
+  "published": "2026-04-07",
+  "doi": null,
+  "journal": null
+ },
+ {
+  "id": "2511.16303v1",
+  "title": "ATLAS: Efficient Atom Rearrangement for Defect-Free Neutral-Atom Quantum Arrays Under Transport Loss",
+  "authors": [
+   "Otto Savola",
+   "Alexandru Paler"
+  ],
+  "published": "2025-11-20",
+  "doi": null,
+  "journal": null
+ },
+ {
+  "id": "2608.12021v1",
+  "title": "Efficient Assembly of a Defect-Free Quantum Register of 1024 Neutral-Atom Qubits",
+  "authors": [
+   "Lukas Sturm",
+   "Marcel Mittenbuehler",
+   "Tim Gollerthan",
+   "Malte Schlosser",
+   "Gerhard Birkl"
+  ],
+  "published": "2026-08-12",
+  "doi": null,
+  "journal": null
+ },
+ {
+  "id": "2604.07205v1",
+  "title": "Defect-free arrays at the thousand-atom scale in a 4-K cryogenic environment",
+  "authors": [
+   "Desiree Lim",
+   "Hadriel Mamann",
+   "Gr\u00e9goire Pichard",
+   "Lilian Bourachot",
+   "Arvid Lindberg",
+   "Clotilde Hamot",
+   "Hugo Le Bars",
+   "Florian Fasola",
+   "Siddhy Tan",
+   "Gwennol\u00e9 Cournez",
+   "Sylvain Dutartre",
+   "Thierry Cartry",
+   "Sylvain Lemettre",
+   "Richard Hostein",
+   "Julien Paris",
+   "Franck Ferreyrol",
+   "Andr\u00e9a Collardey",
+   "Adrien Signoles",
+   "Thierry Lahaye",
+   "Corentin Monmeyran",
+   "Bruno Ximenez"
+  ],
+  "published": "2026-04-08",
+  "doi": "10.1103/45t1-vl5y",
+  "journal": "PRX Quantum 7, 033032 (2026)"
+ },
+ {
+  "id": "2203.11890v3",
+  "title": "Efficient two-dimensional defect-free dual-species atom arrays rearrangement algorithm with near-fewest atom moves",
+  "authors": [
+   "Zhi-Jin Tao",
+   "Li-Geng Yu",
+   " Peng-Xu",
+   "Jia-Yi Hou",
+   "Xiao-Dong He",
+   "Ming-Sheng Zhan"
+  ],
+  "published": "2022-03-22",
+  "doi": "10.1088/0256-307X/39/8/083701",
+  "journal": null
+ },
+ {
+  "id": "2401.13807v2",
+  "title": "Depth-Optimal Addressing of 2D Qubit Array with 1D Controls Based on Exact Binary Matrix Factorization",
+  "authors": [
+   "Daniel Bochen Tan",
+   "Shuohao Ping",
+   "Jason Cong"
+  ],
+  "published": "2024-01-24",
+  "doi": "10.23919/DATE58400.2024.10546763",
+  "journal": null
+ },
+ {
+  "id": "2405.15095v2",
+  "title": "Compilation for Dynamically Field-Programmable Qubit Arrays with Efficient and Provably Near-Optimal Scheduling",
+  "authors": [
+   "Daniel Bochen Tan",
+   "Wan-Hsuan Lin",
+   "Jason Cong"
+  ],
+  "published": "2024-05-23",
+  "doi": "10.1145/3658617.3697778",
+  "journal": null
+ },
+ {
+  "id": "2002.07413v1",
+  "title": "Many-Body Physics with Individually-Controlled Rydberg Atoms",
+  "authors": [
+   "Antoine Browaeys",
+   "Thierry Lahaye"
+  ],
+  "published": "2020-02-18",
+  "doi": "10.1038/s41567-019-0733-z",
+  "journal": "Nature Physics 16, 132 (2020)"
+ },
+ {
+  "id": "2405.19503v1",
+  "title": "Rearrangement of single atoms in a 2000-site optical tweezers array at cryogenic temperatures",
+  "authors": [
+   "Gr\u00e9goire Pichard",
+   "Desiree Lim",
+   "Etienne Bloch",
+   "Julien Vaneecloo",
+   "Lilian Bourachot",
+   "Gert-Jan Both",
+   "Guillaume M\u00e9riaux",
+   "Sylvain Dutartre",
+   "Richard Hostein",
+   "Julien Paris",
+   "Bruno Ximenez",
+   "Adrien Signoles",
+   "Antoine Browaeys",
+   "Thierry Lahaye",
+   "Davide Dreon"
+  ],
+  "published": "2024-05-29",
+  "doi": "10.1103/PhysRevApplied.22.024073",
+  "journal": "Phys. Rev. Applied 22, 024073 (2024)"
+ },
+ {
+  "id": "2012.03127v1",
+  "title": "Recent Developments in Boolean Matrix Factorization",
+  "authors": [
+   "Pauli Miettinen",
+   "Stefan Neumann"
+  ],
+  "published": "2020-12-05",
+  "doi": null,
+  "journal": null
+ },
+ {
+  "id": "2112.03923v1",
+  "title": "A quantum processor based on coherent transport of entangled atom arrays",
+  "authors": [
+   "Dolev Bluvstein",
+   "Harry Levine",
+   "Giulia Semeghini",
+   "Tout T. Wang",
+   "Sepehr Ebadi",
+   "Marcin Kalinowski",
+   "Alexander Keesling",
+   "Nishad Maskara",
+   "Hannes Pichler",
+   "Markus Greiner",
+   "Vladan Vuletic",
+   "Mikhail D. Lukin"
+  ],
+  "published": "2021-12-07",
+  "doi": "10.1038/s41586-022-04592-6",
+  "journal": "Nature 604, 451-456 (2022)"
+ },
+ {
+  "id": "1607.03044v1",
+  "title": "Cold Matter Assembled Atom-by-Atom",
+  "authors": [
+   "Manuel Endres",
+   "Hannes Bernien",
+   "Alexander Keesling",
+   "Harry Levine",
+   "Eric R. Anschuetz",
+   "Alexandre Krajenbrink",
+   "Crystal Senko",
+   "Vladan Vuletic",
+   "Markus Greiner",
+   "Mikhail D. Lukin"
+  ],
+  "published": "2016-07-11",
+  "doi": null,
+  "journal": null
+ },
+ {
+  "id": "2011.06827v1",
+  "title": "Enhanced atom-by-atom assembly of arbitrary tweezers arrays",
+  "authors": [
+   "Kai-Niklas Schymik",
+   "Vincent Lienhard",
+   "Daniel Barredo",
+   "Pascal Scholl",
+   "Hannah Williams",
+   "Antoine Browaeys",
+   "Thierry Lahaye"
+  ],
+  "published": "2020-11-13",
+  "doi": "10.1103/PhysRevA.102.063107",
+  "journal": "Phys. Rev. A 102, 063107 (2020)"
+ },
+ {
+  "id": "2312.03982v1",
+  "title": "Logical quantum processor based on reconfigurable atom arrays",
+  "authors": [
+   "Dolev Bluvstein",
+   "Simon J. Evered",
+   "Alexandra A. Geim",
+   "Sophie H. Li",
+   "Hengyun Zhou",
+   "Tom Manovitz",
+   "Sepehr Ebadi",
+   "Madelyn Cain",
+   "Marcin Kalinowski",
+   "Dominik Hangleiter",
+   "J. Pablo Bonilla Ataides",
+   "Nishad Maskara",
+   "Iris Cong",
+   "Xun Gao",
+   "Pedro Sales Rodriguez",
+   "Thomas Karolyshyn",
+   "Giulia Semeghini",
+   "Michael J. Gullans",
+   "Markus Greiner",
+   "Vladan Vuletic",
+   "Mikhail D. Lukin"
+  ],
+  "published": "2023-12-07",
+  "doi": "10.1038/s41586-023-06927-3",
+  "journal": "Nature (2023)"
+ },
+ {
+  "id": "2403.12021v4",
+  "title": "A tweezer array with 6100 highly coherent atomic qubits",
+  "authors": [
+   "Hannah J. Manetsch",
+   "Gyohei Nomura",
+   "Elie Bataille",
+   "Kon H. Leung",
+   "Xudong Lv",
+   "Manuel Endres"
+  ],
+  "published": "2024-03-18",
+  "doi": "10.1038/s41586-025-09641-4",
+  "journal": "Nature 647, 60-67 (2025)"
+ },
+ {
+  "id": "2510.11451v3",
+  "title": "Astigmatism-free 3D Optical Tweezer Control for Rapid Atom Rearrangement",
+  "authors": [
+   "Yue-Hui Lu",
+   "Nathan Song",
+   "Tai Xiang",
+   "Jacquelyn Ho",
+   "Tsai-Chen Lee",
+   "Zhenjie Yan",
+   "Dan M. Stamper-Kurn"
+  ],
+  "published": "2025-10-13",
+  "doi": "10.1364/OPTICAQ.583554",
+  "journal": "Optica Quantum 4, 241-249 (2026)"
+ },
+ {
+  "id": "2011.10390v2",
+  "title": "Efficient preparation of 2D defect-free atom arrays with near-fewest sorting-atom moves",
+  "authors": [
+   "Cheng Sheng",
+   "Jiayi Hou",
+   "Xiaodong He",
+   "Peng Xu",
+   "Kunpeng Wang",
+   "Jun Zhuang",
+   "Xiao Li",
+   "Min Liu",
+   "Jin Wang",
+   "Mingsheng Zhan"
+  ],
+  "published": "2020-11-20",
+  "doi": "10.1103/PhysRevResearch.3.023008",
+  "journal": "Phys. Rev. Research 3, 023008 (2021)"
+ },
+ {
+  "id": "2501.01391v4",
+  "title": "Parallel assembly of neutral atom arrays with an SLM using linear phase interpolation",
+  "authors": [
+   "Ivo H. A. Knottnerus",
+   "Yu Chih Tseng",
+   "Alexander Urech",
+   "Robert J. C. Spreeuw",
+   "Florian Schreck"
+  ],
+  "published": "2025-01-02",
+  "doi": "10.21468/SciPostPhys.19.4.118",
+  "journal": "SciPost Phys. 19, 118 (2025)"
+ },
+ {
+  "id": "2509.12083v1",
+  "title": "HiPARS: Highly-Parallel Atom Rearrangement Sequencer",
+  "authors": [
+   "Jonas Winklmann",
+   "Martin Schulz"
+  ],
+  "published": "2025-09-15",
+  "doi": "10.1109/QCE65121.2025.00065",
+  "journal": "2025 IEEE International Conference on Quantum Computing and Engineering (QCE), Albuquerque, NM, United States, 2025, pp. 530-539"
+ },
+ {
+  "id": "2402.04994v2",
+  "title": "Continuous operation of large-scale atom arrays in optical lattices",
+  "authors": [
+   "Flavien Gyger",
+   "Maximilian Ammenwerth",
+   "Renhao Tao",
+   "Hendrik Timme",
+   "Stepan Snigirev",
+   "Immanuel Bloch",
+   "Johannes Zeiher"
+  ],
+  "published": "2024-02-07",
+  "doi": "10.1103/PhysRevResearch.6.033104",
+  "journal": "Physical Review Research 6.3 (2024): 033104"
+ },
+ {
+  "id": "2508.02670v2",
+  "title": "atommovr: An open-source simulation framework for rearrangement in atomic arrays",
+  "authors": [
+   "Nikhil K Harle",
+   "Bo-Yu Chen",
+   "Bob Bao",
+   "Hannes Bernien"
+  ],
+  "published": "2025-08-04",
+  "doi": "10.22331/q-2026-07-29-2177",
+  "journal": "Quantum 10, 2177 (2026)"
+ }
+]

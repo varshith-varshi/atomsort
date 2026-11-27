@@ -1,5 +1,16 @@
 # atomsort — atom rearrangement planner for neutral-atom tweezer arrays
 
+> **Paper (branch `paper`):** `paper/main.tex` / `paper/main.pdf` — *Loss-aware parallel rearrangement planning for
+> neutral-atom tweezer arrays with planning time charged as atom loss*. Reproduce every table and figure with
+> `paper/reproduce.sh` (from the archived raw results in `results/raw_archive/`, ~2 min) or `paper/reproduce.sh --rerun`
+> (re-runs the held-out experiments; tens of CPU-hours). Claims are traced to data in [CLAIMS_CHECK.md](CLAIMS_CHECK.md);
+> references are verified in `paper/refcheck/REFCHECK.md`. **All results are from simulation; nothing has been run on hardware.**
+> License: MIT ([LICENSE](LICENSE)).
+>
+> Requirements: Python ≥ 3.10 (tested 3.12.3), `pip install -r requirements.txt` (or `./run_all.sh` creates `.venv`);
+> the atommovr baselines need `git clone https://github.com/bernienlab/atommovr external/atommovr` (commit `cca2553`);
+> building the PDF needs pdflatex + revtex4-2 (`paper/build.sh`).
+
 > **v4 (hardware-ready engine, simulation-validated only):** `pip install -e .`, then
 > `atomsort plan --grid random:46,0.55,1 --target center:28 --json s.json`, or in Python
 > `from atomsort.v4 import plan; plan(occ, "center:28", profile="spec_default")`.

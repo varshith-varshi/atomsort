@@ -3,3 +3,114 @@ suite=large: 1200 instances, 14 processes
   120/1200 instances  (1239s)
   180/1200 instances  (1816s)
   240/1200 instances  (2431s)
+  300/1200 instances  (3259s)
+  360/1200 instances  (4386s)
+  420/1200 instances  (22722s)
+  480/1200 instances  (23422s)
+  540/1200 instances  (24131s)
+  600/1200 instances  (24784s)
+  660/1200 instances  (25489s)
+  720/1200 instances  (27295s)
+  780/1200 instances  (59833s)
+  840/1200 instances  (60366s)
+  900/1200 instances  (61000s)
+  960/1200 instances  (61544s)
+  1020/1200 instances  (62047s)
+  1080/1200 instances  (62565s)
+  1140/1200 instances  (63221s)
+  1200/1200 instances  (63715s)
+wrote /home/white-devil/p1/results
+suite=main: 9600 instances, 14 processes
+  480/9600 instances  (1199s)
+  960/9600 instances  (2130s)
+  1440/9600 instances  (3211s)
+  1920/9600 instances  (4338s)
+  2400/9600 instances  (5271s)
+  2880/9600 instances  (5825s)
+  3360/9600 instances  (6340s)
+  3840/9600 instances  (6993s)
+  4320/9600 instances  (7707s)
+  4800/9600 instances  (8351s)
+  5280/9600 instances  (8837s)
+  5760/9600 instances  (9289s)
+  6240/9600 instances  (9787s)
+  6720/9600 instances  (10314s)
+  7200/9600 instances  (10781s)
+  7680/9600 instances  (10815s)
+  8160/9600 instances  (10840s)
+  8640/9600 instances  (10867s)
+  9120/9600 instances  (10897s)
+  9600/9600 instances  (10922s)
+wrote /home/white-devil/p1/results
+suite=large70: 300 instances, 14 processes
+  15/300 instances  (312s)
+  30/300 instances  (486s)
+  45/300 instances  (662s)
+  60/300 instances  (821s)
+  75/300 instances  (985s)
+  90/300 instances  (1137s)
+  105/300 instances  (1284s)
+  120/300 instances  (1412s)
+  135/300 instances  (1544s)
+  150/300 instances  (1679s)
+  165/300 instances  (1848s)
+  180/300 instances  (2006s)
+  195/300 instances  (2163s)
+  210/300 instances  (2307s)
+  225/300 instances  (2487s)
+  240/300 instances  (2632s)
+  255/300 instances  (2756s)
+  270/300 instances  (2870s)
+  285/300 instances  (2983s)
+  300/300 instances  (3074s)
+wrote /home/white-devil/p1/results
+suite=targets: 3200 instances, 14 processes
+  160/3200 instances  (98s)
+  320/3200 instances  (252s)
+  480/3200 instances  (486s)
+  640/3200 instances  (789s)
+  800/3200 instances  (1142s)
+  960/3200 instances  (1226s)
+  1120/3200 instances  (1349s)
+  1280/3200 instances  (1548s)
+  1440/3200 instances  (41706s)
+  1600/3200 instances  (42306s)
+  1760/3200 instances  (42431s)
+  1920/3200 instances  (42655s)
+  2080/3200 instances  (43019s)
+  2240/3200 instances  (43386s)
+  2400/3200 instances  (43773s)
+  2560/3200 instances  (43858s)
+  2720/3200 instances  (43990s)
+  2880/3200 instances  (44203s)
+  3040/3200 instances  (44521s)
+  3200/3200 instances  (44934s)
+wrote /home/white-devil/p1/results
+{'N': 4, 'L': 2, 'planner': 'endres', 'n_seeds': 34, 'p': 0.6, 'filled': 0.941, 'moves': 3.382, 'opt_moves': 1.5, 'opt_moves_exact': 1.0, 'gap_moves': 1.812, 'time_us': 274.243, 'opt_time_us': 121.948, 'opt_time_exact': 1.0, 'time_ratio': 2.358}
+{'N': 4, 'L': 2, 'planner': 'hung-batch', 'n_seeds': 34, 'p': 0.6, 'filled': 1.0, 'moves': 1.941, 'opt_moves': 1.5, 'opt_moves_exact': 1.0, 'gap_moves': 0.441, 'time_us': 158.355, 'opt_time_us': 121.948, 'opt_time_exact': 1.0, 'time_ratio': 1.356}
+{'N': 4, 'L': 2, 'planner': 'hungarian', 'n_seeds': 34, 'p': 0.6, 'filled': 1.0, 'moves': 2.059, 'opt_moves': 1.5, 'opt_moves_exact': 1.0, 'gap_moves': 0.559, 'time_us': 167.767, 'opt_time_us': 121.948, 'opt_time_exact': 1.0, 'time_ratio': 1.423}
+{'N': 4, 'L': 2, 'planner': 'lr1', 'n_seeds': 34, 'p': 0.6, 'filled': 1.0, 'moves': 1.824, 'opt_moves': 1.5, 'opt_moves_exact': 1.0, 'gap_moves': 0.324, 'time_us': 148.943, 'opt_time_us': 121.948, 'opt_time_exact': 1.0, 'time_ratio': 1.242}
+{'N': 4, 'L': 2, 'planner': 'lr1-contig', 'n_seeds': 34, 'p': 0.6, 'filled': 1.0, 'moves': 1.941, 'opt_moves': 1.5, 'opt_moves_exact': 1.0, 'gap_moves': 0.441, 'time_us': 155.903, 'opt_time_us': 121.948, 'opt_time_exact': 1.0, 'time_ratio': 1.322}
+{'N': 4, 'L': 2, 'planner': 'lr1-loss', 'n_seeds': 34, 'p': 0.6, 'filled': 1.0, 'moves': 1.941, 'opt_moves': 1.5, 'opt_moves_exact': 1.0, 'gap_moves': 0.441, 'time_us': 155.903, 'opt_time_us': 121.948, 'opt_time_exact': 1.0, 'time_ratio': 1.322}
+{'N': 4, 'L': 2, 'planner': 'parhungarian', 'n_seeds': 34, 'p': 0.6, 'filled': 1.0, 'moves': 1.941, 'opt_moves': 1.5, 'opt_moves_exact': 1.0, 'gap_moves': 0.441, 'time_us': 158.355, 'opt_time_us': 121.948, 'opt_time_exact': 1.0, 'time_ratio': 1.356}
+{'N': 4, 'L': 2, 'planner': 'shuttle', 'n_seeds': 34, 'p': 0.6, 'filled': 1.0, 'moves': 3.676, 'opt_moves': 1.5, 'opt_moves_exact': 1.0, 'gap_moves': 2.176, 'time_us': 294.118, 'opt_time_us': 121.948, 'opt_time_exact': 1.0, 'time_ratio': 2.502}
+{'N': 4, 'L': 2, 'planner': 'tetris', 'n_seeds': 34, 'p': 0.6, 'filled': 1.0, 'moves': 2.235, 'opt_moves': 1.5, 'opt_moves_exact': 1.0, 'gap_moves': 0.735, 'time_us': 179.433, 'opt_time_us': 121.948, 'opt_time_exact': 1.0, 'time_ratio': 1.514}
+{'N': 5, 'L': 3, 'planner': 'endres', 'n_seeds': 39, 'p': 0.6, 'filled': 0.718, 'moves': 5.769, 'opt_moves': 2.128, 'opt_moves_exact': 1.0, 'gap_moves': 3.536, 'time_us': 478.532, 'opt_time_us': 149.875, 'opt_time_exact': 0.615, 'time_ratio': 3.23}
+{'N': 5, 'L': 3, 'planner': 'hung-batch', 'n_seeds': 39, 'p': 0.6, 'filled': 1.0, 'moves': 3.513, 'opt_moves': 2.128, 'opt_moves_exact': 1.0, 'gap_moves': 1.385, 'time_us': 290.486, 'opt_time_us': 149.875, 'opt_time_exact': 0.615, 'time_ratio': 1.853}
+{'N': 5, 'L': 3, 'planner': 'hungarian', 'n_seeds': 39, 'p': 0.6, 'filled': 1.0, 'moves': 4.026, 'opt_moves': 2.128, 'opt_moves_exact': 1.0, 'gap_moves': 1.897, 'time_us': 331.997, 'opt_time_us': 149.875, 'opt_time_exact': 0.615, 'time_ratio': 2.038}
+{'N': 5, 'L': 3, 'planner': 'lr1', 'n_seeds': 39, 'p': 0.6, 'filled': 1.0, 'moves': 3.436, 'opt_moves': 2.128, 'opt_moves_exact': 1.0, 'gap_moves': 1.308, 'time_us': 284.332, 'opt_time_us': 149.875, 'opt_time_exact': 0.615, 'time_ratio': 1.791}
+{'N': 5, 'L': 3, 'planner': 'lr1-contig', 'n_seeds': 39, 'p': 0.6, 'filled': 1.0, 'moves': 3.41, 'opt_moves': 2.128, 'opt_moves_exact': 1.0, 'gap_moves': 1.282, 'time_us': 283.844, 'opt_time_us': 149.875, 'opt_time_exact': 0.615, 'time_ratio': 1.516}
+{'N': 5, 'L': 3, 'planner': 'lr1-loss', 'n_seeds': 39, 'p': 0.6, 'filled': 1.0, 'moves': 3.231, 'opt_moves': 2.128, 'opt_moves_exact': 1.0, 'gap_moves': 1.103, 'time_us': 262.179, 'opt_time_us': 149.875, 'opt_time_exact': 0.615, 'time_ratio': 1.533}
+{'N': 5, 'L': 3, 'planner': 'parhungarian', 'n_seeds': 39, 'p': 0.6, 'filled': 1.0, 'moves': 3.256, 'opt_moves': 2.128, 'opt_moves_exact': 1.0, 'gap_moves': 1.128, 'time_us': 269.973, 'opt_time_us': 149.875, 'opt_time_exact': 0.615, 'time_ratio': 1.654}
+{'N': 5, 'L': 3, 'planner': 'shuttle', 'n_seeds': 39, 'p': 0.6, 'filled': 1.0, 'moves': 6.0, 'opt_moves': 2.128, 'opt_moves_exact': 1.0, 'gap_moves': 3.872, 'time_us': 480.0, 'opt_time_us': 149.875, 'opt_time_exact': 0.615, 'time_ratio': 2.727}
+{'N': 5, 'L': 3, 'planner': 'tetris', 'n_seeds': 39, 'p': 0.6, 'filled': 1.0, 'moves': 3.974, 'opt_moves': 2.128, 'opt_moves_exact': 1.0, 'gap_moves': 1.846, 'time_us': 321.135, 'opt_time_us': 149.875, 'opt_time_exact': 0.615, 'time_ratio': 1.802}
+{'N': 6, 'L': 3, 'planner': 'endres', 'n_seeds': 40, 'p': 0.55, 'filled': 1.0, 'moves': 8.425, 'opt_moves': 2.125, 'opt_moves_exact': 0.95, 'gap_moves': 6.3, 'time_us': 745.872, 'opt_time_us': 152.518, 'opt_time_exact': 0.425, 'time_ratio': 4.576}
+{'N': 6, 'L': 3, 'planner': 'hung-batch', 'n_seeds': 40, 'p': 0.55, 'filled': 1.0, 'moves': 3.875, 'opt_moves': 2.125, 'opt_moves_exact': 0.95, 'gap_moves': 1.75, 'time_us': 318.604, 'opt_time_us': 152.518, 'opt_time_exact': 0.425, 'time_ratio': 1.643}
+{'N': 6, 'L': 3, 'planner': 'hungarian', 'n_seeds': 40, 'p': 0.55, 'filled': 1.0, 'moves': 4.525, 'opt_moves': 2.125, 'opt_moves_exact': 0.95, 'gap_moves': 2.4, 'time_us': 371.313, 'opt_time_us': 152.518, 'opt_time_exact': 0.425, 'time_ratio': 1.849}
+{'N': 6, 'L': 3, 'planner': 'lr1', 'n_seeds': 40, 'p': 0.55, 'filled': 1.0, 'moves': 3.7, 'opt_moves': 2.125, 'opt_moves_exact': 0.95, 'gap_moves': 1.575, 'time_us': 306.318, 'opt_time_us': 152.518, 'opt_time_exact': 0.425, 'time_ratio': 1.474}
+{'N': 6, 'L': 3, 'planner': 'lr1-contig', 'n_seeds': 40, 'p': 0.55, 'filled': 1.0, 'moves': 3.625, 'opt_moves': 2.125, 'opt_moves_exact': 0.95, 'gap_moves': 1.5, 'time_us': 311.903, 'opt_time_us': 152.518, 'opt_time_exact': 0.425, 'time_ratio': 1.529}
+{'N': 6, 'L': 3, 'planner': 'lr1-loss', 'n_seeds': 40, 'p': 0.55, 'filled': 1.0, 'moves': 3.65, 'opt_moves': 2.125, 'opt_moves_exact': 0.95, 'gap_moves': 1.525, 'time_us': 310.278, 'opt_time_us': 152.518, 'opt_time_exact': 0.425, 'time_ratio': 1.492}
+{'N': 6, 'L': 3, 'planner': 'parhungarian', 'n_seeds': 40, 'p': 0.55, 'filled': 1.0, 'moves': 3.625, 'opt_moves': 2.125, 'opt_moves_exact': 0.95, 'gap_moves': 1.5, 'time_us': 298.84, 'opt_time_us': 152.518, 'opt_time_exact': 0.425, 'time_ratio': 1.537}
+{'N': 6, 'L': 3, 'planner': 'shuttle', 'n_seeds': 40, 'p': 0.55, 'filled': 1.0, 'moves': 7.1, 'opt_moves': 2.125, 'opt_moves_exact': 0.95, 'gap_moves': 4.975, 'time_us': 568.0, 'opt_time_us': 152.518, 'opt_time_exact': 0.425, 'time_ratio': 2.775}
+{'N': 6, 'L': 3, 'planner': 'tetris', 'n_seeds': 40, 'p': 0.55, 'filled': 1.0, 'moves': 4.275, 'opt_moves': 2.125, 'opt_moves_exact': 0.95, 'gap_moves': 2.15, 'time_us': 358.725, 'opt_time_us': 152.518, 'opt_time_exact': 0.425, 'time_ratio': 1.698}
+FINAL_RUNS_DONE

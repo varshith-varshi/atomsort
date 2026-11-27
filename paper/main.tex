@@ -1,0 +1,202 @@
+\documentclass[aps,pra,twocolumn,superscriptaddress,longbibliography,nofootinbib]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newcommand{\vrt}{\texttt{v4-rt}}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+
+\begin{document}
+
+\title{Loss-aware parallel rearrangement planning for neutral-atom tweezer arrays\\with planning time charged as atom loss}
+
+\author{Sai Varshith}
+\affiliation{[COLLEGE NAME --- author to fill]}
+
+\date{\today}
+
+\begin{abstract}
+Defect-free neutral-atom arrays are assembled by imaging a stochastically loaded array and moving atoms with crossed acousto-optic deflectors (AODs). One AOD operation moves every atom at the intersections of a chosen row set and column set. At the scale of a thousand atoms, each pick-up and drop costs a fraction of a percent of survival, so the number of times atoms are handled competes with sorting time and with the vacuum loss accumulated while the controller plans. We formalize the problem with an explicit legality model (no tone crossing, clearance for loaded and empty tweezers, spectator atoms), a bounded-acceleration time model and an independent per-atom loss model, and we charge the wall-clock planning time as vacuum loss. We propose a compiled planner that combines parallel supply from reservoir rows, parallel column compression with multi-row AOD moves, and a path-domino relay repair routed by A* search. On 1200 held-out instances with 970--1328 atoms, compared on identical instances against 17 reference planners including five of the six atommovr algorithms run from source (the sixth is too slow at this size), it lowers the planning-charged expected atom loss by 14.2--17.2\% in the uniform-displacement move model and by 10.7--14.7\% in the per-tone model relative to the best reference in each cell (paired bootstrap 95\% confidence intervals within $\pm0.6$ points). Fill success within three rounds is not significantly different. The gains have clear limits: in the per-tone model sorting takes 1.2--4.4 times longer than Tetris; above about 2500 atoms the planner loses to Tetris in that model; with transfer times taken from recent experiments instead of the problem specification the margin changes as reported here; a Bayesian occupancy tracker helps only at imaging error rates of 0.3\% or more; and all results are from simulation, without hardware validation. Code and data are public.
+\end{abstract}
+
+\maketitle
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+Arrays of individually trapped neutral atoms are a leading platform for quantum simulation and quantum information processing~\cite{browaeys2020,kaufman2021}. Tweezers are loaded stochastically, each trap holding an atom with probability $p\approx 0.5$--$0.6$, so every experimental cycle begins with an image of the occupancy and a rearrangement that moves atoms into a defect-free target~\cite{endres2016,barredo2016}. Arrays have grown to thousands of sites~\cite{manetsch2025,pichard2024,lim2026,sturm2026}, and continuous-operation architectures put rearrangement on the critical path of every cycle~\cite{norcia2024,gyger2024,chiu2025}. At this scale, rearrangement planning is a sizable algorithmic problem, and its cost is paid in atoms. Recent experiments report survival probabilities of about $0.99$--$0.998$ per transfer between a static trap and a moving tweezer, or per moved atom~\cite{barredo2016,lim2026,sturm2026,manetsch2025}, every waiting atom decays with the vacuum lifetime, and the controller computes the plan while the atoms wait.
+
+\emph{Prior work.} Endres \emph{et al.}~\cite{endres2016} compacted a 1D array in a single parallel sweep of a multi-tone AOD. Barredo \emph{et al.}~\cite{barredo2016} moved atoms one at a time in 2D and resolved blocked paths with an obstacle rule, in which the obstacle atom is moved first. Lee, Kim and Ahn~\cite{lee2017} introduced Hungarian (linear-assignment) matching~\cite{kuhn1955}; Schymik \emph{et al.}~\cite{schymik2020} compared assignment-based and compression heuristics for a single moving tweezer. Parallel planners for crossed AODs move whole rows or columns per operation: the Tetris algorithm~\cite{wang2023}, the parallel sort-and-compression algorithm (PSCA)~\cite{tian2023} and the parallel compression algorithm (PCA)~\cite{zhu2022}. The two-phase row/column structure of these planners is what the 6100-site experiment of Manetsch \emph{et al.} adapts~\cite{manetsch2025}, and hardware-validated parallel passes now assemble 1024-qubit registers~\cite{sturm2026}. Fully two-dimensional parallel planners include HiPARS~\cite{winklmann2025}, a square-root-time unit-step plan~\cite{aoyama2026}, and the ATLAS planner, which accounts for transport loss in target sizing~\cite{savola2025}. The heuristic cluster algorithm (HCA)~\cite{sheng2021} and its dual-species extension (HCOA)~\cite{tao2022} reduce the number of moved atoms by routing through empty traps. The open-source atommovr framework~\cite{harle2026} implements several of these algorithms with a common loss model, including parallelised Hungarian matching and balance-and-compact variants. On the theory side, selecting a prescribed set of atoms with the fewest AOD activations is NP-complete~\cite{decataldo2026}. It is closely related to exact Boolean matrix factorization~\cite{miettinen2020,tan2024}, and the AOD packing problem of neutral-atom compilers is similar~\cite{tan2025enola}.
+
+Most of these planners optimize either the number of parallel moves and the sorting time, or the moved distance. Few treat the number of handoffs as the quantity to minimize, and none that we know of charges the time spent planning. A planner that saves ten pick-ups but needs a second of computation loses about $3\%$ of a thousand atoms to vacuum decay at a 30-s lifetime.
+
+\emph{Contributions.}
+\begin{itemize}
+\item A formal problem statement for crossed-AOD rearrangement with an explicit, tested legality checker (row$\times$column tweezers, no tone crossing, clearance for loaded \emph{and} empty tweezers, spectator atoms), two move models (common or per-tone displacement), a bounded-acceleration time model and an independent per-atom loss model. Planning time is charged as vacuum loss for every method (Sec.~\ref{sec:problem}).
+\item A real-time planner, \vrt{}. It combines parallel column supply from reservoir rows only, parallel column compression with displacement-labelled multi-row AOD moves, and a path-domino relay repair routed by A$^\ast$ search, all compiled. It also has an anytime mode with a value-of-computation stopping rule and hardware profiles (Sec.~\ref{sec:methods}).
+\item A held-out benchmark against 17 reference planners on identical instances, including five of the six atommovr algorithms run from the library's source code (raw and with merged unit steps). We report paired bootstrap confidence intervals and multiple-testing-corrected tests (Secs.~\ref{sec:setup},~\ref{sec:results}).
+\item Supporting studies, with negative results reported as such: sensitivity to the time model, hardware profiles, scaling to 7200 atoms, arbitrary target shapes, and closed-loop operation with imaging errors (Secs.~\ref{sec:results},~\ref{sec:limits}).
+\end{itemize}
+
+%=====================================================================
+\section{Problem formulation}\label{sec:problem}
+%=====================================================================
+\emph{Array and target.} Static traps sit at the integer sites $(r,c)$ of an $N\times N$ square lattice with pitch $a=4\,\mu$m. The occupancy $X\in\{0,1\}^{N\times N}$ is drawn i.i.d.\ with $\Pr[X_{rc}=1]=p$. The target $T$ is a centred $L\times L$ square, $L=\mathrm{round}(0.6N)$, unless stated otherwise. A plan succeeds if, at the end, $X\ge T$ elementwise; spare atoms may remain anywhere.
+
+\emph{AOD moves.} A move is $\mu=(R,C,\delta R,\delta C)$ with row tones $R=(r_1<\dots<r_k)$, column tones $C=(c_1<\dots<c_l)$ and integer displacements. Tweezers exist at all $k\,l$ intersections, and each travels in a straight line from $(r_i,c_j)$ to $(r_i+\delta R_i,\,c_j+\delta C_j)$. Every atom at an intersection is picked up, carried and dropped; no atom at an intersection can be skipped (Fig.~\ref{fig:moves}). We study two move models. In the \emph{U model} (the problem specification) every tweezer shares one displacement, $\delta R_i\equiv d_r$ and $\delta C_j\equiv d_c$. In the \emph{P model} each tone has its own displacement, as in Endres \emph{et al.}~\cite{endres2016}, Tetris~\cite{wang2023}, PSCA~\cite{tian2023} and the transport scheme of Bluvstein \emph{et al.}~\cite{bluvstein2024}. In both models, neighbouring tones keep a separation of at least one site at the start and at the end of the move. Because all tones ramp linearly in frequency at the same time, they never cross, so moving tweezers never collide.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/fig_moves.pdf}
+\caption{AOD move models. Row tones $R$ (blue bands) and column tones $C$ (orange bands) create tweezers (blue rings) at all intersections. Every atom (black) at an intersection moves; all others stay. (a) U model: one displacement for all tweezers. (b) P model: one displacement per tone, tone order preserved. Every destination is empty and no path passes within half a site of a stationary atom.}
+\label{fig:moves}
+\end{figure}
+
+\emph{Legality.} A move is legal for $X$ if (L1) $R,C$ are non-empty, strictly increasing and inside the grid, and not all displacements vanish; (L2) the tone rules above hold; (L3) all destinations lie inside the grid; (L4) at least one atom is moved; and (L5) every tweezer path, \emph{including empty tweezers}, stays more than $0.5$ sites from every stationary atom, endpoint included. Rule L5 forbids landing on an occupied trap, flying over one along a row or column, and sweeping an empty tweezer across a stored atom. A $(1,1)$ diagonal step, which passes $0.707$ sites from its neighbours, is allowed. Legality is monotone: a move that is legal for $X$ stays legal for any $X'\le X$ that still has an atom at an intersection. A plan therefore remains executable when atoms are lost during execution. Every plan of every method in this paper was replayed through one reference checker. An independent brute-force continuous-geometry checker agreed with it on about $22\,000$ random moves.
+
+\emph{Time model.} A move takes $t(\mu)=t_\mathrm{pick}+t_\mathrm{drop}+2\sqrt{d_\mathrm{max}\,a/a_\mathrm{max}}$, with $d_\mathrm{max}$ the longest tweezer displacement in sites (bang-bang acceleration profile, one time profile shared by all tones). The specification defaults are $t_\mathrm{pick}=t_\mathrm{drop}=15\,\mu$s and $a_\mathrm{max}=6400$\,m/s$^2$, so a one-site move takes $80\,\mu$s. Moves execute one after another, so the sorting time is $T_\mathrm{sort}=\sum_\mu t(\mu)$. Each imaging round adds $20$\,ms. Section~\ref{sec:timemodel} tests the sensitivity to these values.
+
+\emph{Loss model.} An atom carried over $d$ sites survives with probability $s_h^2\,s_t^{\,d}$ (pick-up, transport, drop), with $s_h=0.995$ and $s_t=0.999$. Every atom in the array, moving or not, survives an elapsed time $t$ with probability $e^{-t/\tau}$, $\tau=30$\,s. Events are independent. By monotonicity, the probability that the noiseless result of a plan survives is exactly $P_\mathrm{succ}=\prod_{i\in T}S_i$, where $S_i$ is the product of the survival factors of the atom that ends at target site $i$. The \emph{expected loss} of a plan is $E=\sum_i (1-S_i)$ over all atoms; it is computed exactly and checked against Monte-Carlo simulation.
+
+\emph{Planning time charged as loss.} The atoms wait while the controller plans. For a measured wall-clock planning time $t_\mathrm{plan}$ we report the \emph{planning-charged expected loss}
+\begin{equation}
+E_\mathrm{ch}=E+n_\mathrm{atoms}\left(1-e^{-t_\mathrm{plan}/\tau}\right),
+\label{eq:charged}
+\end{equation}
+for every planner. In the multi-round simulation, vacuum decay during planning is applied in every round. $E_\mathrm{ch}$ is our primary metric. The uncharged $E$ is reported alongside it, because planning times depend on the implementation and on the machine, while $E$ depends only on the plan.
+
+\emph{Feedback rounds.} A trial executes the plan stochastically, images the result (ideal imaging unless stated otherwise) and re-plans, for up to three rounds. Fill success is the fraction of trials whose target is full after at most three rounds.
+
+%=====================================================================
+\section{Methods}\label{sec:methods}
+%=====================================================================
+The planner was developed in four stages, each frozen before the next. We describe the parts that make up \vrt{} and credit the ideas they build on.
+
+\emph{Two-phase line planning (lr1).} As in Tetris and PSCA~\cite{wang2023,tian2023}, a horizontal \emph{row phase} gives every target column at least $L$ atoms, and a vertical \emph{column phase} compresses each target column into the target rows. Within a line, atoms are mapped to slots in an order-preserving way. This guarantees that the front-most mover of each line can always move, so the phase never deadlocks. Row windows are assigned by water filling: each row sends atoms to the least-supplied target columns, preferring columns where it already has an atom. The difference from the published planners lies in execution. The pending displacements of a phase form a labelled matrix, and an AOD move is a rectangle $R\times C$ whose cells are either atoms with the move's displacement label or empty sites with a clear path (``don't care''). The rectangle may contain no atom with another label. Finding a minimum cover is NP-hard~\cite{decataldo2026}, so we cover greedily in the row-packing style of Tan \emph{et al.}~\cite{tan2024}. The seed is the row with the most ready atoms of the most frequent label; every compatible row is added, and one column extension is tried. This moves many rows per AOD operation in the U model; in the P model a single move already carries a whole line. Remaining holes are filled by batched Hungarian matching with Barredo's obstacle rule~\cite{lee2017,barredo2016}. On its own, lr1 lowers the expected loss relative to Tetris by only 2--5\% on the held-out set (Table~\ref{tab:refs}).
+
+\emph{Path-domino relays (v2).} Handoffs dominate the loss: in Tetris plans on the held-out set (U, $p=0.55$), the 1214 pick-ups per instance account for about 12.1 of the 18.6 expected lost atoms. The relay planner therefore routes each hole from a spare atom with a Dijkstra search~\cite{dijkstra1959} over (site, direction) states. A straight segment through empty sites costs transport loss. Entering an occupied site costs one extra pick-up: that atom is relayed forward, front-most first, so every hop is a legal single-atom move under L5. One pick-up is weighted as $2\ln s_h/\ln s_t\approx10$ sites of transport. The relay generalizes Barredo's obstacle rule~\cite{barredo2016} and HCA's clearing of closed regions~\cite{sheng2021}. In development prototypes (2--3 seeds) it saved about 21\% of pick-ups relative to lr1. However, its moves are scattered over rows and columns and pack poorly into rank-1 AOD moves, so its execution is almost sequential and the vacuum loss of the longer sort time cancelled most of the gain.
+
+\emph{Reservoir supply with relay repair (v3).} The v3 planner keeps the parallel structure and uses relays only for the residual holes. (i) Column deficits are filled \emph{only} by horizontal chain transfers of at most two atoms inside rows outside the target rows. Target atoms are therefore never moved horizontally, and each reservoir row's transfers form one order-preserving line map, executed in parallel by the line executor. (ii) The parallel column phase compresses the target columns. (iii) The few remaining holes, typically tens, are filled by path-domino relays. In feedback rounds with at most 120 holes, only the relay repair runs. A fairness rule applies: the reference \texttt{tetris-rr3} is Tetris followed by the \emph{same} relay repair and the same repair-only feedback plans, so gains from the repair are credited to Tetris as well.
+
+\emph{Real-time core (v4).} \vrt{} is the v3 algorithm with the relay repair rewritten in compiled code (numba~\cite{lam2015}). Holes are processed deepest-first. Each is routed by an A$^\ast$ reverse search~\cite{hart1968} on the live grid, using a turn-free distance-to-spare map as the heuristic. That heuristic can underestimate costs incorrectly at cells whose spare has already been used, so it is a heuristic, not a guaranteed-admissible one. Each path is split into straight single-atom segments, and every hop is checked exactly. The U-model line phase was rewritten for speed and produces bit-identical output to the frozen v3 kernel (tested). On development seeds this lowered planning time by 35\% relative to v3 at slightly lower loss.
+
+\emph{Anytime planning and value of computation.} \texttt{v4-any}$B$ returns the \vrt{} plan immediately and, within a budget of $B$\,ms, runs further candidates (the v3 exact-turn repair, lr1 variants). Every candidate is checked by a compiled legality checker, and the plan with the lowest expected loss is kept. A candidate runs only if its predicted benefit, a prior gain measured on development seeds times the incumbent loss, exceeds the vacuum cost $n_\mathrm{atoms}(1-e^{-\hat t/\tau})$ of its predicted run time $\hat t$, in the spirit of rational metareasoning~\cite{russell1991}. At $\tau=30$\,s this rule rarely spends the budget. Without it, a 50-ms budget made the charged loss worse ($-6.4\%$ vs $-15.5\%$ relative to Tetris on development seeds).
+
+\emph{Hardware profiles.} A profile is a JSON file that fixes the pitch, the transfer and transport times, the survival factors, the lifetime, the move model, the tone budget per axis and the imaging parameters. Every value carries a source; values not found in the cited paper are marked \texttt{ASSUMPTION}. Single-tweezer machines (one tone per axis) use the compiled relay planner alone. With a finite tone budget, moves that exceed it are split perpendicular to their motion, and the whole plan is re-checked.
+
+\emph{Closed loop.} For imperfect imaging we simulate per-site false positives and negatives. The planner sees only the image. Two conservative \texttt{ASSUMPTION} rules apply: an unseen atom swept by a tweezer is lost, and two atoms dropped into one trap are both lost. A per-site Bayesian occupancy belief, predicted with the executed plan and updated with the imaging likelihood, decides which sites are planned as holes ($P(\mathrm{atom})<0.02$) and when success is declared (every target site $>0.99$).
+
+%=====================================================================
+\section{Experimental setup}\label{sec:setup}
+%=====================================================================
+\emph{Instances.} The headline set uses $N=46$, target $28\times28$ (784 sites), $p\in\{0.5,0.55,0.6\}$, both move models and 200 seeds per cell: 1200 instances with 970--1328 atoms (means 1059, 1162 and 1270). The instance generator is seeded by (seed, $N$, $p$, ratio), so every planner sees identical grids. Development and all tuning used seeds below 1000. Every reported held-out number uses seeds $100\,000$--$100\,199$; these were not examined before the planners were frozen. Supplementary studies (scaling, profiles, target shapes, closed loop) use development seeds and are labelled as such.
+
+\emph{References.} The reference set comprises our re-implementations of Endres-style compaction (\texttt{endres}), Tetris (\texttt{tetris}), Tetris with our batched repair (\texttt{tetris-repair}) and with our relay repair (\texttt{tetris-rr3}), a simplified unit-step lattice shuttle after Aoyama \emph{et al.}~\cite{aoyama2026} (\texttt{shuttle}), and Hungarian matching with the obstacle rule, sequential (\texttt{hungarian}) and greedily parallelised as in atommovr (\texttt{parhungarian}). It also includes all six algorithms of atommovr v0.2.0~\cite{harle2026,atommovr_code}: Hungarian, ParallelHungarian, ParallelLBAP, BalanceAndCompact, BCv2 and GeneralizedBalance. These are run from the library's source code, and their plans are translated step by step into our move model and re-checked; a step that is not a single legal move in our physics is split into legal pieces, never relaxed. Because atommovr moves atoms in unit steps, which our $\sqrt d$ time model penalises, we also report ``+m'' variants that merge consecutive unit steps of one atom into one straight legal move. ParallelLBAP plans for about 27\,s at $N=30$ and is run only up to $N=20$, so it is absent from the $N=46$ comparison. Counting raw and merged variants of the other five separately gives 10 atommovr variants. Ours are lr1 and its ablations, v3b, \vrt{} and \texttt{v4-any10}. ``Best reference'' means the reference with the lowest mean of the metric in that cell. This is a post-hoc maximum over 17 methods, which biases every comparison against our planner.
+
+\emph{Two harnesses.} The v1 references ran in the v1 benchmark harness, and the v3/v4 planners together with \texttt{tetris}, \texttt{tetris-rr3} and \texttt{lr1} in the v3 harness. For the 2400 instance--planner pairs present in both harnesses, $E$ and $T_\mathrm{sort}$ agree bit for bit. The v3 harness also charges planning time inside feedback rounds and uses a different random stream for execution. For that reason, fill success is compared only within the v3 harness, i.e.\ against \texttt{tetris-rr3} and \texttt{tetris}. Equation~\eqref{eq:charged} is applied to the v1 rows with their own recorded planning times.
+
+\emph{Statistics.} All comparisons are paired over identical instances. Relative differences of means carry percentile bootstrap 95\% confidence intervals (2000 resamples)~\cite{efron1993}. For fill success we use the exact McNemar test~\cite{mcnemar1947}, and for continuous metrics the Wilcoxon signed-rank test~\cite{wilcoxon1945}. Fill-success $p$-values are Holm-corrected over the six cells~\cite{holm1979}.
+
+\emph{Hardware and software.} All runs used one laptop CPU (Intel Core i7-13620H, 16 threads), Python 3.12.3, NumPy 2.5.5, numba 0.68.1 and SciPy 1.18.1. The held-out runs measured planning time while other benchmark processes ran (load average $\approx16$), so those planning times are pessimistic. Separate timing passes on the otherwise idle machine are reported in Sec.~\ref{sec:timing}.
+
+%=====================================================================
+\section{Results}\label{sec:results}
+%=====================================================================
+\subsection{Held-out comparison}
+
+\begin{table*}[t]
+\caption{Held-out headline ($N=46$, 200 seeds per row). Charged loss: Eq.~\eqref{eq:charged}, mean expected atoms lost. $\Delta$: relative difference of means, \vrt{} vs the best of 17 references in that row, with paired bootstrap 95\% CI. Sort time is for \vrt{} and for the best charged-loss reference. Fill success: difference in the three-round success fraction against \texttt{tetris-rr3} (same harness), with the \vrt{} fraction and the Holm-corrected McNemar $p$ in parentheses. Source: \texttt{paper/scripts/paper\_data.py}.}
+\label{tab:main}
+\footnotesize
+\input{generated/tab_main.tex}
+\end{table*}
+
+Table~\ref{tab:main} summarizes the held-out comparison. In the U model, \vrt{} lowers the planning-charged expected loss by $14.2\%$, $17.2\%$ and $15.6\%$ relative to the best reference at $p=0.5$, $0.55$ and $0.6$. In the P model the reductions are $10.7\%$, $14.7\%$ and $14.2\%$. Every confidence interval is narrower than $\pm0.6$ points and excludes zero. The best reference is Tetris, or Tetris with our batched repair, in every cell. No atommovr variant comes close. The best of them by plain expected loss (\texttt{amv-Hungarian+m}, 26.5 atoms in U at $p=0.55$) loses 73\% more atoms than \vrt{} (15.3), even before planning time is charged. Without the planning charge the reductions are larger in five of the six cells (plain columns; U, $p=0.6$: $15.5\%$ vs $15.6\%$), so the charge does not create the advantage. \texttt{v4-any10} is within $0.5\%$ of \vrt{} in every cell, because its value-of-computation rule almost never runs a second candidate at $\tau=30$\,s.
+
+The sorting time tells a different story. In the U model \vrt{} sorts in 78.5, 57.2 and 38.7\,ms, against 71.8, 58.5 and 46.9\,ms for the loss-best reference: about $9\%$ slower at $p=0.5$ and faster at $p=0.55$ and $0.6$. In the P model it is $4.4$, $2.8$ and $1.2$ times slower than Tetris (43.8, 24.5 and 9.5 vs 10.0, 8.9 and 7.8\,ms). The relay repair executes almost sequentially, while Tetris moves a whole line per operation with per-tone displacements. Planners optimised purely for sorting time are much faster still: the unit-step shuttle sorts in about 11\,ms and atommovr's BCv2 with merged steps in 21\,ms (U, $p=0.55$). They pay with 16 and 4 times larger plain expected losses, respectively (Fig.~\ref{fig:pareto}, Table~\ref{tab:refs}).
+
+Fill success within three rounds is $0.54$--$0.62$ for \vrt{}, against $0.48$--$0.66$ for \texttt{tetris-rr3}. No difference is significant after Holm correction; the largest point differences are $+0.10$ (U, $p=0.5$) and $-0.07$ (P, $p=0.6$). The fill-success comparison is limited by statistical power: with 200 paired trials, differences below about $0.1$ cannot be resolved.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/fig_pareto.pdf}
+\caption{Sort time vs planning-charged expected loss on the held-out set at $p=0.55$ (both axes logarithmic; lower left is better). Every point is a mean over the same 200 instances; the 95\% CIs of the means (error bars) are smaller than the markers. Ours: \vrt{} (large blue), v3b and lr1 (light blue). atommovr: the five algorithms that run at $N=46$, raw and with merged unit steps (``+m'').}
+\label{fig:pareto}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{All planners on the held-out set at $p=0.55$ (200 instances per model): mean charged and plain expected loss (atoms), mean sort time and median planning time (under load; atommovr includes the library's Python code and our translation). $^\ast$ ours.}
+\label{tab:refs}
+\footnotesize
+\input{generated/tab_refs.tex}
+\end{table*}
+
+\subsection{Sensitivity to the time model}\label{sec:timemodel}
+%PENDING-TIMEMODEL
+
+\subsection{Planning time on an idle machine}\label{sec:timing}
+%PENDING-TIMING
+
+\subsection{Scaling}
+Figure~\ref{fig:scaling} extends the comparison to 200--7200 atoms (development seeds, three per size, $p=0.5$). In the U model, \vrt{} keeps a lower charged loss than Tetris at every size, by $12$--$46\%$. In the P model its advantage shrinks with size and reverses near $2500$ atoms: the loss is $+2\%$ at 2460 atoms, $+28\%$ at 5046 and $+57\%$ at 7222. Two effects drive this. The serial relay repair grows with the number of residual holes and lengthens the sort, and planning time grows roughly as $n_\mathrm{atoms}^{1.5}$--$n_\mathrm{atoms}^{1.6}$ (power-law fit, 200--7200 atoms). The $\ge10\%$ advantage reported above therefore holds only for arrays of about $1000$--$1300$ atoms in the P model.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/fig_scaling.pdf}
+\caption{Scaling with array size ($p=0.5$, target side $0.6N$). Left: median planning time; dotted line: 10\,ms. Right: relative difference in planning-charged expected loss, \vrt{} vs Tetris (development seeds, three per size, planning measured under load). In the P model \vrt{} loses to Tetris above about 2500 atoms.}
+\label{fig:scaling}
+\end{figure*}
+
+\subsection{Hardware profiles and target shapes}
+Table~\ref{tab:profiles} evaluates five parameter sets on six development seeds ($N=46$, $p=0.55$). On every profile our planners have the lowest charged loss. The margin is largest for single-tweezer machines (Barredo-like~\cite{barredo2016} and Schymik-like~\cite{schymik2020}), where Tetris and lr1 lose their parallelism, and for the Darmstadt-like profile~\cite{sturm2026}, with P moves, at most 50 tones per axis and $\tau=10$\,s. On that profile the anytime planner with a 50-ms budget selects a budget-split lr1 plan, 20\% below \vrt{}. These profiles involve approximations, listed in Sec.~\ref{sec:limits}.
+
+\begin{table*}[t]
+\caption{Hardware profiles (development seeds 0--5, $N=46$, $p=0.55$): mean planning-charged expected loss (atoms). Bold: lowest. Profile files with sources: \texttt{atomsort/v4/profiles/}.}
+\label{tab:profiles}
+\footnotesize
+\input{generated/tab_profiles.tex}
+\end{table*}
+
+\vrt{} also filled all 100 instances of a target-shape study (ring, checkerboard, two zones, $20\times40$ rectangle and the $28\times28$ square; 10 development seeds; both models). lr1 and \texttt{tetris-rr3} cannot plan the three non-rectangular targets. Against Hungarian matching, the only reference that can, \vrt{} has an 8--46\% lower charged loss on those three shapes (e.g.\ ring 10.3 vs 18.4 atoms, two zones 13.3 vs 24.5, U model).
+
+\subsection{Closed loop with imaging errors}
+Figure~\ref{fig:closedloop} simulates the loop image $\to$ plan $\to$ execute $\to$ re-image with per-site read errors of 0.1, 0.3 and 1\% (30 development seeds per point, $N=46$, $p=0.55$). With naive planning on the raw image, the loop collapses at $\ge0.3\%$ error. Plans route tweezers over atoms that the image missed, and these collisions lose 27 (0.3\%) and 74 (1\%) atoms per run at a round cap of $k=8$. The Bayesian tracker reduces collision losses by about 95\%, raises the true success at 0.3\% error from $0.10$ to $0.47$ ($k=12$), and gives $0.20$ at 1\%. The same holds for \texttt{tetris-rr3}, so the tracker, not the planner, makes the difference. At 0.1\% error the tracker gives no measurable benefit: success is 0.60 (naive, $k=8$) and 0.73 (tracker, $k=12$), with overlapping 95\% intervals of about $\pm0.17$. False declarations of success stay at or below $0.03$ in every cell.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/fig_closedloop.pdf}
+\caption{True fill success vs round cap $k$ in closed loop with imaging errors (30 development seeds per point; Wilson 95\% intervals). Naive: plan on the raw image. Bayes tracker: plan on the per-site occupancy belief.}
+\label{fig:closedloop}
+\end{figure*}
+
+%=====================================================================
+\section{Limitations}\label{sec:limits}
+%=====================================================================
+\begin{itemize}
+\item \emph{Simulation only.} No result has been run on hardware. The legality, time and loss models are idealizations. The loss model treats losses as independent, with no heating build-up and no dependence on the number of AOD tones. Imaging errors are independent per site.
+\item \emph{Sorting time in the P model.} \vrt{} sorts 1.2--4.4 times slower than Tetris at $\approx1000$--$1300$ atoms, because the relay repair runs almost sequentially. It does not meet a criterion of ``lower loss at equal or better sorting time'' in the P model. In the U model that criterion is met at $p=0.55$ and $0.6$ only.
+\item \emph{Scale.} In the P model \vrt{} loses to Tetris above about 2500 atoms (Fig.~\ref{fig:scaling}); the $\ge10\%$ gains are established for about 1000--1300 atoms only. The scaling study uses three development seeds per size.
+\item \emph{Time model.} %PENDING-TIMEMODEL-LIMIT
+\item \emph{Imaging errors.} The Bayesian tracker gives no measurable benefit at a read error of $0.1\%$. Its benefit at $\ge0.3\%$ depends on two conservative assumptions: an unseen atom swept by a tweezer is lost, and two atoms in one trap are both lost.
+\item \emph{Profiles.} Values marked \texttt{ASSUMPTION} in the profile files (AOD frequency calibration, transfer times of the cryogenic profile, imaging error rates) are not from the cited experiments. The Darmstadt profile approximates two interleaved lattices by a square grid, and its tone cap limits tones per axis (50$\times$50 tweezers), not tweezers in total. Both are optimistic.
+\item \emph{Planning time} is laptop wall clock. An FPGA or embedded controller behaves differently, and compilation warm-up must happen before the experiment.
+\item \emph{Fill success} is not significantly better than the best reference, and the closed-loop and profile studies use 6--30 development seeds.
+\end{itemize}
+
+%=====================================================================
+\section{Conclusion and outlook}
+%=====================================================================
+Charging planning time as atom loss and counting every handoff changes which rearrangement plans are best. A planner that supplies target columns only from reservoir rows, compresses columns with multi-row AOD moves and repairs the last holes with compiled path-domino relays loses 11--17\% fewer atoms than the best of 17 references at about a thousand atoms, at similar fill success. It is, however, slower to sort in the per-tone move model and does not scale beyond a few thousand atoms in that model. Three directions follow. First, \emph{parallel relay scheduling}: packing relay hops from different holes into shared AOD moves would attack the sequential repair, the main source of both the P-model sorting time and the scaling limit. Second, \emph{loss-tolerant continuous operation}: in a short reload study (10 development seeds, 8 cycles each) repairing the target from a refilled reservoir gave 1.8 times more defect-free arrays per second than re-sorting from scratch (success 0.55 vs 0.50, cycle 0.28 vs 0.45\,s); this needs hardware-specific assumptions to become a result. Third, \emph{hardware tests}: the RF export and validator in the code produce tone schedules for a linear frequency map, which must be calibrated on a real machine.
+
+%=====================================================================
+\section*{Code and data availability}
+%=====================================================================
+All code, raw results and the scripts that generate every table and figure are at \url{https://github.com/[AUTHOR-TO-FILL]/atomsort} (commit \texttt{[HASH-TO-FILL]}; MIT license). \texttt{./run\_all.sh} reproduces the v1 benchmarks, \texttt{./run\_all.sh v4} the v4 stage, and \texttt{paper/reproduce.sh} regenerates the paper's tables and figures from the archived raw data (or, with \texttt{--rerun}, re-runs the held-out experiments). The atommovr library is used unmodified from \url{https://github.com/bernienlab/atommovr} (commit \texttt{cca2553}). Claims are traced to their sources in \texttt{CLAIMS\_CHECK.md}.
+
+\begin{acknowledgments}
+% AI-use disclosure: DRAFT WORDING FOR THE AUTHOR TO APPROVE OR EDIT.
+AI tools (Claude, Anthropic) were used for code development, literature search and drafting of this manuscript. The author verified the results and claims, including the reference list against the original sources. [Author: please confirm or edit this statement and add any other acknowledgements.]
+\end{acknowledgments}
+
+\bibliography{refs}
+
+\end{document}

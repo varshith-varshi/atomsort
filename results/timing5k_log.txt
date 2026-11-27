@@ -1,0 +1,11 @@
+U v4-rt      N=100: median    80.33 ms  p95    92.75  max   100.41
+U v3b        N=100: median   159.79 ms  p95   189.41  max   224.23
+U tetris     N=100: median   243.23 ms  p95   284.66  max   293.40
+U tetris-rr3 N=100: median   274.71 ms  p95   317.23  max   324.69
+U lr1        N=100: median    54.65 ms  p95    58.24  max    59.09
+P v4-rt      N=100: median    65.51 ms  p95    76.13  max    85.19
+P v3b        N=100: median   126.06 ms  p95   151.65  max   173.38
+P tetris     N=100: median     3.34 ms  p95     3.42  max     3.47
+P tetris-rr3 N=100: median     5.36 ms  p95     6.34  max     6.34
+P lr1        N=100: median     4.95 ms  p95     5.08  max     5.08
+wrote timing5k_raw.csv

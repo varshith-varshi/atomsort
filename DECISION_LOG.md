@@ -570,3 +570,24 @@ Findings and fixes:
   cap, so success vs k is noisy at n = 30.
 
 **V4-10 Clean re-run (commit f1dd607).** Held-out losses are identical to V4-8. With the planning charge (load-dependent): v4-rt vs Tetris U −14.7/−17.2/−15.6 %, P −10.7/−15.0/−14.4 %, still better than v3b in all six cells. The profile and closed-loop experiments were re-run after the rt_rb a_max and Bayes-rule fixes. RESULTS.md carries these numbers.
+
+## Paper phase (branch `paper`; planner code and benchmark settings frozen)
+
+**P-0 Rules.** No frozen planner code or benchmark setting was changed. New code is limited to evaluation wrappers
+(`eval/merged_heldout.py`, `eval/timemodel_check.py`, `eval/timing5k.py`) and paper scripts (`paper/scripts/`).
+All paper numbers are generated from result CSVs by `paper/scripts/paper_data.py`; CLAIMS_CHECK.md maps each claim to its source.
+
+**P-2 Merged held-out comparison (A2).** `python -m atomsort.eval.merged_heldout` merges the v4 held-out run with
+the finished v1 `large` held-out suite (all v1 references + 10 atommovr variants at N = 46 = five algorithms, raw and "+m"; ParallelLBAP only runs at N ≤ 20).
+Harness check: for the 2400 (instance, planner) pairs present in both files (tetris, lr1), expected loss and sort time
+are bit-identical. v1 rows receive the same planning charge from their own recorded planning times. Fill success is
+not comparable across the harnesses (the v3 harness charges planning inside feedback rounds and uses another RNG
+stream), so the merged report leaves success out; success is compared only against tetris / tetris-rr3 in the same harness.
+Result: the best reference by charged loss is still Tetris or tetris-repair in every cell; v4-rt vs best reference:
+U −14.2 / −17.2 / −15.6 %, P −10.7 / −14.7 / −14.2 %. (The earlier v4 report compared against Tetris only: U −14.7 at p = 0.5
+and P −15.0 / −14.4 at p = 0.55 / 0.6; tetris-repair is slightly better than Tetris there, so these three cells drop by 0.2–0.5 points.)
+No atommovr variant is close (best plain loss amv-Hungarian+m 26.5 vs v4-rt 15.3, U p = 0.55). atommovr planning times
+(0.7–70 s median) come from the library's Python code plus our adapter, so the paper puts more weight on the plain comparison for them.
+
+**P-5 Idle-timing waiter replaced.** `results/idle_timing_waiter.sh` did not wait for the time-model runs; it was stopped
+and replaced by `results/paper_pipeline.sh` (same v3/v4 idle passes, plus the 5k pass; also waits for timemodel_check and v4.bench).

@@ -1,0 +1,575 @@
+{
+ "endres2016": {
+  "doi": "10.1126/science.aah3752",
+  "title": "Atom-by-atom assembly of defect-free one-dimensional cold atom arrays",
+  "authors": [
+   [
+    "Manuel",
+    "Endres"
+   ],
+   [
+    "Hannes",
+    "Bernien"
+   ],
+   [
+    "Alexander",
+    "Keesling"
+   ],
+   [
+    "Harry",
+    "Levine"
+   ],
+   [
+    "Eric R.",
+    "Anschuetz"
+   ],
+   [
+    "Alexandre",
+    "Krajenbrink"
+   ],
+   [
+    "Crystal",
+    "Senko"
+   ],
+   [
+    "Vladan",
+    "Vuletic"
+   ],
+   [
+    "Markus",
+    "Greiner"
+   ],
+   [
+    "Mikhail D.",
+    "Lukin"
+   ]
+  ],
+  "container": "Science",
+  "volume": "354",
+  "issue": "6315",
+  "page": "1024-1027",
+  "year": 2016,
+  "publisher": "American Association for the Advancement of Science (AAAS)",
+  "type": "journal-article"
+ },
+ "bluvstein2024": {
+  "doi": "10.1038/s41586-023-06927-3",
+  "title": "Logical quantum processor based on reconfigurable atom arrays",
+  "authors": [
+   [
+    "Dolev",
+    "Bluvstein"
+   ],
+   [
+    "Simon J.",
+    "Evered"
+   ],
+   [
+    "Alexandra A.",
+    "Geim"
+   ],
+   [
+    "Sophie H.",
+    "Li"
+   ],
+   [
+    "Hengyun",
+    "Zhou"
+   ],
+   [
+    "Tom",
+    "Manovitz"
+   ],
+   [
+    "Sepehr",
+    "Ebadi"
+   ],
+   [
+    "Madelyn",
+    "Cain"
+   ],
+   [
+    "Marcin",
+    "Kalinowski"
+   ],
+   [
+    "Dominik",
+    "Hangleiter"
+   ],
+   [
+    "J. Pablo",
+    "Bonilla Ataides"
+   ],
+   [
+    "Nishad",
+    "Maskara"
+   ],
+   [
+    "Iris",
+    "Cong"
+   ],
+   [
+    "Xun",
+    "Gao"
+   ],
+   [
+    "Pedro",
+    "Sales Rodriguez"
+   ],
+   [
+    "Thomas",
+    "Karolyshyn"
+   ],
+   [
+    "Giulia",
+    "Semeghini"
+   ],
+   [
+    "Michael J.",
+    "Gullans"
+   ],
+   [
+    "Markus",
+    "Greiner"
+   ],
+   [
+    "Vladan",
+    "Vuleti\u0107"
+   ],
+   [
+    "Mikhail D.",
+    "Lukin"
+   ]
+  ],
+  "container": "Nature",
+  "volume": "626",
+  "issue": "7997",
+  "page": "58-65",
+  "year": 2023,
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "kuhn1955": {
+  "doi": "10.1002/nav.3800020109",
+  "title": "The Hungarian method for the assignment problem",
+  "authors": [
+   [
+    "H. W.",
+    "Kuhn"
+   ]
+  ],
+  "container": "Naval Research Logistics Quarterly",
+  "volume": "2",
+  "issue": "1-2",
+  "page": "83-97",
+  "year": 1955,
+  "publisher": "Wiley",
+  "type": "journal-article"
+ },
+ "hart1968": {
+  "doi": "10.1109/TSSC.1968.300136",
+  "title": "A Formal Basis for the Heuristic Determination of Minimum Cost Paths",
+  "authors": [
+   [
+    "Peter",
+    "Hart"
+   ],
+   [
+    "Nils",
+    "Nilsson"
+   ],
+   [
+    "Bertram",
+    "Raphael"
+   ]
+  ],
+  "container": "IEEE Transactions on Systems Science and Cybernetics",
+  "volume": "4",
+  "issue": "2",
+  "page": "100-107",
+  "year": 1968,
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "burkard2009": {
+  "doi": "10.1137/1.9780898717754",
+  "title": "Assignment Problems",
+  "authors": [
+   [
+    "Rainer",
+    "Burkard"
+   ],
+   [
+    "Mauro",
+    "Dell'Amico"
+   ],
+   [
+    "Silvano",
+    "Martello"
+   ]
+  ],
+  "container": "",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "year": 2009,
+  "publisher": "Society for Industrial and Applied Mathematics",
+  "type": "book"
+ },
+ "wilcoxon1945": {
+  "doi": "10.2307/3001968",
+  "title": "Individual Comparisons by Ranking Methods",
+  "authors": [
+   [
+    "Frank",
+    "Wilcoxon"
+   ]
+  ],
+  "container": "Biometrics Bulletin",
+  "volume": "1",
+  "issue": "6",
+  "page": "80",
+  "year": 1945,
+  "publisher": "JSTOR",
+  "type": "journal-article"
+ },
+ "mcnemar1947": {
+  "doi": "10.1007/BF02295996",
+  "title": "Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages",
+  "authors": [
+   [
+    "Quinn",
+    "McNemar"
+   ]
+  ],
+  "container": "Psychometrika",
+  "volume": "12",
+  "issue": "2",
+  "page": "153-157",
+  "year": 1947,
+  "publisher": "Cambridge University Press (CUP)",
+  "type": "journal-article"
+ },
+ "efron1993": {
+  "doi": "10.1201/9780429246593",
+  "title": "An Introduction to the Bootstrap",
+  "authors": [
+   [
+    "Bradley",
+    "Efron"
+   ],
+   [
+    "R.J.",
+    "Tibshirani"
+   ]
+  ],
+  "container": "",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "year": 1994,
+  "publisher": "Chapman and Hall/CRC",
+  "type": "book"
+ },
+ "lam2015": {
+  "doi": "10.1145/2833157.2833162",
+  "title": "Numba",
+  "authors": [
+   [
+    "Siu Kwan",
+    "Lam"
+   ],
+   [
+    "Antoine",
+    "Pitrou"
+   ],
+   [
+    "Stanley",
+    "Seibert"
+   ]
+  ],
+  "container": "Proceedings of the Second Workshop on the LLVM Compiler Infrastructure in HPC",
+  "volume": null,
+  "issue": null,
+  "page": "1-6",
+  "year": 2015,
+  "publisher": "ACM",
+  "type": "proceedings-article"
+ },
+ "russell1991": {
+  "doi": "10.1016/0004-3702(91)90015-C",
+  "title": "Principles of metareasoning",
+  "authors": [
+   [
+    "Stuart",
+    "Russell"
+   ],
+   [
+    "Eric",
+    "Wefald"
+   ]
+  ],
+  "container": "Artificial Intelligence",
+  "volume": "49",
+  "issue": "1-3",
+  "page": "361-395",
+  "year": 1991,
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "zilberstein1996": {
+  "doi": "10.1609/aimag.v17i3.1232",
+  "error": "HTTP Error 404: Not Found"
+ },
+ "dijkstra1959": {
+  "doi": "10.1007/BF01386390",
+  "title": "A note on two problems in connexion with graphs",
+  "authors": [
+   [
+    "E. W.",
+    "Dijkstra"
+   ]
+  ],
+  "container": "Numerische Mathematik",
+  "volume": "1",
+  "issue": "1",
+  "page": "269-271",
+  "year": 1959,
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "harle2026": {
+  "doi": "10.22331/q-2026-07-29-2177",
+  "title": "atommovr: An open-source simulation framework for rearrangement in atomic arrays",
+  "authors": [
+   [
+    "Nikhil K",
+    "Harle"
+   ],
+   [
+    "Bo-Yu",
+    "Chen"
+   ],
+   [
+    "Bob",
+    "Bao"
+   ],
+   [
+    "Hannes",
+    "Bernien"
+   ]
+  ],
+  "container": "Quantum",
+  "volume": "10",
+  "issue": null,
+  "page": "2177",
+  "year": 2026,
+  "publisher": "Verein zur Forderung des Open Access Publizierens in den Quantenwissenschaften",
+  "type": "journal-article"
+ },
+ "lim2026": {
+  "doi": "10.1103/45t1-vl5y",
+  "title": "Defect-Free Arrays at the Thousand-Atom Scale in a 4-K Cryogenic Environment",
+  "authors": [
+   [
+    "Desiree",
+    "Lim"
+   ],
+   [
+    "Hadriel",
+    "Mamann"
+   ],
+   [
+    "Gr\u00e9goire",
+    "Pichard"
+   ],
+   [
+    "Lilian",
+    "Bourachot"
+   ],
+   [
+    "Arvid",
+    "Lindberg"
+   ],
+   [
+    "Clotilde",
+    "Hamot"
+   ],
+   [
+    "Hugo",
+    "Le Bars"
+   ],
+   [
+    "Florian",
+    "Fasola"
+   ],
+   [
+    "Siddhy",
+    "Tan"
+   ],
+   [
+    "Gwennol\u00e9",
+    "Cournez"
+   ],
+   [
+    "Sylvain",
+    "Dutartre"
+   ],
+   [
+    "Thierry",
+    "Cartry"
+   ],
+   [
+    "Sylvain",
+    "Lemettre"
+   ],
+   [
+    "Richard",
+    "Hostein"
+   ],
+   [
+    "Julien",
+    "Paris"
+   ],
+   [
+    "Franck",
+    "Ferreyrol"
+   ],
+   [
+    "Andr\u00e9a",
+    "Collardey"
+   ],
+   [
+    "Adrien",
+    "Signoles"
+   ],
+   [
+    "Thierry",
+    "Lahaye"
+   ],
+   [
+    "Corentin",
+    "Monmeyran"
+   ],
+   [
+    "Bruno",
+    "Ximenez"
+   ]
+  ],
+  "container": "PRX Quantum",
+  "volume": "7",
+  "issue": "3",
+  "page": null,
+  "year": 2026,
+  "publisher": "American Physical Society (APS)",
+  "type": "journal-article"
+ },
+ "tan2024": {
+  "doi": "10.23919/DATE58400.2024.10546763",
+  "title": "Depth-Optimal Addressing of 2D Qubit Array with 1D Controls Based on Exact Binary Matrix Factorization",
+  "authors": [
+   [
+    "Daniel Bochen",
+    "Tan"
+   ],
+   [
+    "Shuohao",
+    "Ping"
+   ],
+   [
+    "Jason",
+    "Cong"
+   ]
+  ],
+  "container": "2024 Design, Automation &amp;amp; Test in Europe Conference &amp;amp; Exhibition (DATE)",
+  "volume": null,
+  "issue": null,
+  "page": "1-6",
+  "year": 2024,
+  "publisher": "IEEE",
+  "type": "proceedings-article"
+ },
+ "tan2025enola": {
+  "doi": "10.1145/3658617.3697778",
+  "title": "Compilation for Dynamically Field-Programmable Qubit Arrays with Efficient and Provably Near-Optimal Scheduling",
+  "authors": [
+   [
+    "Daniel Bochen",
+    "Tan"
+   ],
+   [
+    "Wan-Hsuan",
+    "Lin"
+   ],
+   [
+    "Jason",
+    "Cong"
+   ]
+  ],
+  "container": "Proceedings of the 30th Asia and South Pacific Design Automation Conference",
+  "volume": null,
+  "issue": null,
+  "page": "921-929",
+  "year": 2025,
+  "publisher": "ACM",
+  "type": "proceedings-article"
+ },
+ "tao2022": {
+  "doi": "10.1088/0256-307X/39/8/083701",
+  "title": "Efficient Two-Dimensional Defect-Free Dual-Species Atom Arrays Rearrangement Algorithm with Near-Fewest Atom Moves",
+  "authors": [
+   [
+    "Zhi-Jin",
+    "Tao"
+   ],
+   [
+    "Li-Geng",
+    "Yu"
+   ],
+   [
+    "Peng",
+    "Xu"
+   ],
+   [
+    "Jia-Yi",
+    "Hou"
+   ],
+   [
+    "Xiao-Dong",
+    "He"
+   ],
+   [
+    "Ming-Sheng",
+    "Zhan"
+   ]
+  ],
+  "container": "Chinese Physics Letters",
+  "volume": "39",
+  "issue": "8",
+  "page": "083701",
+  "year": 2022,
+  "publisher": "IOP Publishing",
+  "type": "journal-article"
+ },
+ "peyre2019": {
+  "doi": "10.1561/2200000073",
+  "title": "Computational Optimal Transport with Applications to Data Sciences",
+  "authors": [
+   [
+    "Gabriel",
+    "Peyr\u00e9"
+   ],
+   [
+    "Marco",
+    "Cuturi"
+   ]
+  ],
+  "container": "Foundations and Trends\u00ae in Machine Learning",
+  "volume": "11",
+  "issue": "5-6",
+  "page": "355-607",
+  "year": 2019,
+  "publisher": "Emerald",
+  "type": "journal-article"
+ }
+}

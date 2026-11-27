@@ -1,0 +1,860 @@
+{
+ "10.1126/science.aah3752": {
+  "title": "Atom-by-atom assembly of defect-free one-dimensional cold atom arrays",
+  "authors": [
+   [
+    "Manuel",
+    "Endres"
+   ],
+   [
+    "Hannes",
+    "Bernien"
+   ],
+   [
+    "Alexander",
+    "Keesling"
+   ],
+   [
+    "Harry",
+    "Levine"
+   ],
+   [
+    "Eric R.",
+    "Anschuetz"
+   ],
+   [
+    "Alexandre",
+    "Krajenbrink"
+   ],
+   [
+    "Crystal",
+    "Senko"
+   ],
+   [
+    "Vladan",
+    "Vuletic"
+   ],
+   [
+    "Markus",
+    "Greiner"
+   ],
+   [
+    "Mikhail D.",
+    "Lukin"
+   ]
+  ]
+ },
+ "10.1126/science.aah3778": {
+  "title": "An atom-by-atom assembler of defect-free arbitrary two-dimensional atomic arrays",
+  "authors": [
+   [
+    "Daniel",
+    "Barredo"
+   ],
+   [
+    "Sylvain",
+    "de L\u00e9s\u00e9leuc"
+   ],
+   [
+    "Vincent",
+    "Lienhard"
+   ],
+   [
+    "Thierry",
+    "Lahaye"
+   ],
+   [
+    "Antoine",
+    "Browaeys"
+   ]
+  ]
+ },
+ "10.1103/PhysRevA.95.053424": {
+  "title": "Defect-free atomic array formation using the Hungarian matching algorithm",
+  "authors": [
+   [
+    "Woojun",
+    "Lee"
+   ],
+   [
+    "Hyosub",
+    "Kim"
+   ],
+   [
+    "Jaewook",
+    "Ahn"
+   ]
+  ]
+ },
+ "10.1103/PhysRevA.102.063107": {
+  "title": "Enhanced atom-by-atom assembly of arbitrary tweezer arrays",
+  "authors": [
+   [
+    "Kai-Niklas",
+    "Schymik"
+   ],
+   [
+    "Vincent",
+    "Lienhard"
+   ],
+   [
+    "Daniel",
+    "Barredo"
+   ],
+   [
+    "Pascal",
+    "Scholl"
+   ],
+   [
+    "Hannah",
+    "Williams"
+   ],
+   [
+    "Antoine",
+    "Browaeys"
+   ],
+   [
+    "Thierry",
+    "Lahaye"
+   ]
+  ]
+ },
+ "10.1103/PhysRevApplied.19.054032": {
+  "title": "Accelerating the Assembly of Defect-Free Atomic Arrays with Maximum Parallelisms",
+  "authors": [
+   [
+    "Shuai",
+    "Wang"
+   ],
+   [
+    "Wenjun",
+    "Zhang"
+   ],
+   [
+    "Tao",
+    "Zhang"
+   ],
+   [
+    "Shuyao",
+    "Mei"
+   ],
+   [
+    "Yuqing",
+    "Wang"
+   ],
+   [
+    "Jiazhong",
+    "Hu"
+   ],
+   [
+    "Wenlan",
+    "Chen"
+   ]
+  ]
+ },
+ "10.1103/PhysRevApplied.19.034048": {
+  "title": "Parallel Assembly of Arbitrary Defect-Free Atom Arrays with a Multitweezer Algorithm",
+  "authors": [
+   [
+    "Weikun",
+    "Tian"
+   ],
+   [
+    "Wen Jun",
+    "Wee"
+   ],
+   [
+    "An",
+    "Qu"
+   ],
+   [
+    "Billy Jun Ming",
+    "Lim"
+   ],
+   [
+    "Prithvi Raj",
+    "Datla"
+   ],
+   [
+    "Vanessa Pei Wen",
+    "Koh"
+   ],
+   [
+    "Huanqian",
+    "Loh"
+   ]
+  ]
+ },
+ "10.22331/q-2026-07-29-2177": {
+  "title": "atommovr: An open-source simulation framework for rearrangement in atomic arrays",
+  "authors": [
+   [
+    "Nikhil K",
+    "Harle"
+   ],
+   [
+    "Bo-Yu",
+    "Chen"
+   ],
+   [
+    "Bob",
+    "Bao"
+   ],
+   [
+    "Hannes",
+    "Bernien"
+   ]
+  ]
+ },
+ "10.1038/s41586-025-09641-4": {
+  "title": "A tweezer array with 6,100 highly coherent atomic qubits",
+  "authors": [
+   [
+    "Hannah J.",
+    "Manetsch"
+   ],
+   [
+    "Gyohei",
+    "Nomura"
+   ],
+   [
+    "Elie",
+    "Bataille"
+   ],
+   [
+    "Xudong",
+    "Lv"
+   ],
+   [
+    "Kon H.",
+    "Leung"
+   ],
+   [
+    "Manuel",
+    "Endres"
+   ]
+  ]
+ },
+ "10.1103/PhysRevApplied.22.024073": {
+  "title": "Rearrangement of individual atoms in a 2000-site optical-tweezer array at cryogenic temperatures",
+  "authors": [
+   [
+    "Gr\u00e9goire",
+    "Pichard"
+   ],
+   [
+    "Desiree",
+    "Lim"
+   ],
+   [
+    "\u00c9tienne",
+    "Bloch"
+   ],
+   [
+    "Julien",
+    "Vaneecloo"
+   ],
+   [
+    "Lilian",
+    "Bourachot"
+   ],
+   [
+    "Gert-Jan",
+    "Both"
+   ],
+   [
+    "Guillaume",
+    "M\u00e9riaux"
+   ],
+   [
+    "Sylvain",
+    "Dutartre"
+   ],
+   [
+    "Richard",
+    "Hostein"
+   ],
+   [
+    "Julien",
+    "Paris"
+   ],
+   [
+    "Bruno",
+    "Ximenez"
+   ],
+   [
+    "Adrien",
+    "Signoles"
+   ],
+   [
+    "Antoine",
+    "Browaeys"
+   ],
+   [
+    "Thierry",
+    "Lahaye"
+   ],
+   [
+    "Davide",
+    "Dreon"
+   ]
+  ]
+ },
+ "10.1038/s41586-023-06927-3": {
+  "title": "Logical quantum processor based on reconfigurable atom arrays",
+  "authors": [
+   [
+    "Dolev",
+    "Bluvstein"
+   ],
+   [
+    "Simon J.",
+    "Evered"
+   ],
+   [
+    "Alexandra A.",
+    "Geim"
+   ],
+   [
+    "Sophie H.",
+    "Li"
+   ],
+   [
+    "Hengyun",
+    "Zhou"
+   ],
+   [
+    "Tom",
+    "Manovitz"
+   ],
+   [
+    "Sepehr",
+    "Ebadi"
+   ],
+   [
+    "Madelyn",
+    "Cain"
+   ],
+   [
+    "Marcin",
+    "Kalinowski"
+   ],
+   [
+    "Dominik",
+    "Hangleiter"
+   ],
+   [
+    "J. Pablo",
+    "Bonilla Ataides"
+   ],
+   [
+    "Nishad",
+    "Maskara"
+   ],
+   [
+    "Iris",
+    "Cong"
+   ],
+   [
+    "Xun",
+    "Gao"
+   ],
+   [
+    "Pedro",
+    "Sales Rodriguez"
+   ],
+   [
+    "Thomas",
+    "Karolyshyn"
+   ],
+   [
+    "Giulia",
+    "Semeghini"
+   ],
+   [
+    "Michael J.",
+    "Gullans"
+   ],
+   [
+    "Markus",
+    "Greiner"
+   ],
+   [
+    "Vladan",
+    "Vuleti\u0107"
+   ],
+   [
+    "Mikhail D.",
+    "Lukin"
+   ]
+  ]
+ },
+ "10.1038/s41586-022-04592-6": {
+  "title": "A quantum processor based on coherent transport of entangled atom arrays",
+  "authors": [
+   [
+    "Dolev",
+    "Bluvstein"
+   ],
+   [
+    "Harry",
+    "Levine"
+   ],
+   [
+    "Giulia",
+    "Semeghini"
+   ],
+   [
+    "Tout T.",
+    "Wang"
+   ],
+   [
+    "Sepehr",
+    "Ebadi"
+   ],
+   [
+    "Marcin",
+    "Kalinowski"
+   ],
+   [
+    "Alexander",
+    "Keesling"
+   ],
+   [
+    "Nishad",
+    "Maskara"
+   ],
+   [
+    "Hannes",
+    "Pichler"
+   ],
+   [
+    "Markus",
+    "Greiner"
+   ],
+   [
+    "Vladan",
+    "Vuleti\u0107"
+   ],
+   [
+    "Mikhail D.",
+    "Lukin"
+   ]
+  ]
+ },
+ "10.1103/PhysRevResearch.3.023008": {
+  "title": "Efficient preparation of two-dimensional defect-free atom arrays with near-fewest sorting-atom moves",
+  "authors": [
+   [
+    "Cheng",
+    "Sheng"
+   ],
+   [
+    "Jiayi",
+    "Hou"
+   ],
+   [
+    "Xiaodong",
+    "He"
+   ],
+   [
+    "Peng",
+    "Xu"
+   ],
+   [
+    "Kunpeng",
+    "Wang"
+   ],
+   [
+    "Jun",
+    "Zhuang"
+   ],
+   [
+    "Xiao",
+    "Li"
+   ],
+   [
+    "Min",
+    "Liu"
+   ],
+   [
+    "Jin",
+    "Wang"
+   ],
+   [
+    "Mingsheng",
+    "Zhan"
+   ]
+  ]
+ },
+ "10.1088/0256-307X/39/8/083701": {
+  "title": "Efficient Two-Dimensional Defect-Free Dual-Species Atom Arrays Rearrangement Algorithm with Near-Fewest Atom Moves",
+  "authors": [
+   [
+    "Zhi-Jin",
+    "Tao"
+   ],
+   [
+    "Li-Geng",
+    "Yu"
+   ],
+   [
+    "Peng",
+    "Xu"
+   ],
+   [
+    "Jia-Yi",
+    "Hou"
+   ],
+   [
+    "Xiao-Dong",
+    "He"
+   ],
+   [
+    "Ming-Sheng",
+    "Zhan"
+   ]
+  ]
+ },
+ "10.1103/45t1-vl5y": {
+  "title": "Defect-Free Arrays at the Thousand-Atom Scale in a 4-K Cryogenic Environment",
+  "authors": [
+   [
+    "Desiree",
+    "Lim"
+   ],
+   [
+    "Hadriel",
+    "Mamann"
+   ],
+   [
+    "Gr\u00e9goire",
+    "Pichard"
+   ],
+   [
+    "Lilian",
+    "Bourachot"
+   ],
+   [
+    "Arvid",
+    "Lindberg"
+   ],
+   [
+    "Clotilde",
+    "Hamot"
+   ],
+   [
+    "Hugo",
+    "Le Bars"
+   ],
+   [
+    "Florian",
+    "Fasola"
+   ],
+   [
+    "Siddhy",
+    "Tan"
+   ],
+   [
+    "Gwennol\u00e9",
+    "Cournez"
+   ],
+   [
+    "Sylvain",
+    "Dutartre"
+   ],
+   [
+    "Thierry",
+    "Cartry"
+   ],
+   [
+    "Sylvain",
+    "Lemettre"
+   ],
+   [
+    "Richard",
+    "Hostein"
+   ],
+   [
+    "Julien",
+    "Paris"
+   ],
+   [
+    "Franck",
+    "Ferreyrol"
+   ],
+   [
+    "Andr\u00e9a",
+    "Collardey"
+   ],
+   [
+    "Adrien",
+    "Signoles"
+   ],
+   [
+    "Thierry",
+    "Lahaye"
+   ],
+   [
+    "Corentin",
+    "Monmeyran"
+   ],
+   [
+    "Bruno",
+    "Ximenez"
+   ]
+  ]
+ },
+ "10.1038/s41586-025-09596-6": {
+  "title": "Continuous operation of a coherent 3,000-qubit system",
+  "authors": [
+   [
+    "Neng-Chun",
+    "Chiu"
+   ],
+   [
+    "Elias C.",
+    "Trapp"
+   ],
+   [
+    "Jinen",
+    "Guo"
+   ],
+   [
+    "Mohamed H.",
+    "Abobeih"
+   ],
+   [
+    "Luke M.",
+    "Stewart"
+   ],
+   [
+    "Simon",
+    "Hollerith"
+   ],
+   [
+    "Pavel L.",
+    "Stroganov"
+   ],
+   [
+    "Marcin",
+    "Kalinowski"
+   ],
+   [
+    "Alexandra A.",
+    "Geim"
+   ],
+   [
+    "Simon J.",
+    "Evered"
+   ],
+   [
+    "Sophie H.",
+    "Li"
+   ],
+   [
+    "Xingjian",
+    "Lyu"
+   ],
+   [
+    "Lisa M.",
+    "Peters"
+   ],
+   [
+    "Dolev",
+    "Bluvstein"
+   ],
+   [
+    "Tout T.",
+    "Wang"
+   ],
+   [
+    "Markus",
+    "Greiner"
+   ],
+   [
+    "Vladan",
+    "Vuleti\u0107"
+   ],
+   [
+    "Mikhail D.",
+    "Lukin"
+   ]
+  ]
+ },
+ "10.1103/PhysRevResearch.6.033104": {
+  "title": "Continuous operation of large-scale atom arrays in optical lattices",
+  "authors": [
+   [
+    "Flavien",
+    "Gyger"
+   ],
+   [
+    "Maximilian",
+    "Ammenwerth"
+   ],
+   [
+    "Renhao",
+    "Tao"
+   ],
+   [
+    "Hendrik",
+    "Timme"
+   ],
+   [
+    "Stepan",
+    "Snigirev"
+   ],
+   [
+    "Immanuel",
+    "Bloch"
+   ],
+   [
+    "Johannes",
+    "Zeiher"
+   ]
+  ]
+ },
+ "10.1364/OPTICAQ.546797": {
+  "title": "Fast and reliable atom transport by optical tweezers",
+  "authors": [
+   [
+    "Sunhwa",
+    "Hwang"
+   ],
+   [
+    "Hansub",
+    "Hwang"
+   ],
+   [
+    "Kangjin",
+    "Kim"
+   ],
+   [
+    "Andrew",
+    "Byun"
+   ],
+   [
+    "Kangheun",
+    "Kim"
+   ],
+   [
+    "Seokho",
+    "Jeong"
+   ],
+   [
+    "Maynardo",
+    "Pratama Soegianto"
+   ],
+   [
+    "Jaewook",
+    "Ahn"
+   ]
+  ]
+ },
+ "10.1103/PhysRevResearch.6.033282": {
+  "title": "Optimal control transport of neutral atoms in optical tweezers at finite temperature",
+  "authors": [
+   [
+    "Alice",
+    "Pagano"
+   ],
+   [
+    "Daniel",
+    "Jaschke"
+   ],
+   [
+    "Werner",
+    "Weiss"
+   ],
+   [
+    "Simone",
+    "Montangero"
+   ]
+  ]
+ },
+ "10.21468/SciPostPhys.19.4.118": {
+  "title": "Parallel assembly of neutral atom arrays with an SLM using linear phase interpolation",
+  "authors": [
+   [
+    "Ivo",
+    "Knottnerus"
+   ],
+   [
+    "Yu Chih",
+    "Tseng"
+   ],
+   [
+    "Alexander",
+    "Urech"
+   ],
+   [
+    "Robert",
+    "Spreeuw"
+   ],
+   [
+    "Florian",
+    "Schreck"
+   ]
+  ]
+ },
+ "10.1364/OPTICAQ.583554": {
+  "title": "Astigmatism-free 3D optical tweezer control for rapid atom rearrangement",
+  "authors": [
+   [
+    "Yue-Hui",
+    "Lu"
+   ],
+   [
+    "Nathan",
+    "Song"
+   ],
+   [
+    "Tai",
+    "Xiang"
+   ],
+   [
+    "Jacquelyn",
+    "Ho"
+   ],
+   [
+    "Tsai-Chen",
+    "Lee"
+   ],
+   [
+    "Zhenjie",
+    "Yan"
+   ],
+   [
+    "Dan\n\t\t\tM.",
+    "Stamper-Kurn"
+   ]
+  ]
+ },
+ "10.1038/s41567-019-0733-z": {
+  "title": "Many-body physics with individually controlled Rydberg atoms",
+  "authors": [
+   [
+    "Antoine",
+    "Browaeys"
+   ],
+   [
+    "Thierry",
+    "Lahaye"
+   ]
+  ]
+ },
+ "10.1561/2200000073": {
+  "title": "Computational Optimal Transport with Applications to Data Sciences",
+  "authors": [
+   [
+    "Gabriel",
+    "Peyr\u00e9"
+   ],
+   [
+    "Marco",
+    "Cuturi"
+   ]
+  ]
+ }
+}

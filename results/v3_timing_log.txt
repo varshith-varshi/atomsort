@@ -1,0 +1,81 @@
+U v3b          median     6.11 ms  p90     9.75  max    10.96
+U v3b-x        median    15.08 ms  p90    24.87  max    29.18
+U tetris       median     4.07 ms  p90     5.21  max     5.92
+U tetris-rr3   median     9.52 ms  p90    11.75  max    12.86
+U lr1          median     3.90 ms  p90     4.94  max     5.98
+U lr1-loss     median     3.88 ms  p90     4.72  max     5.03
+U endres       median     3.98 ms  p90     4.62  max     5.28
+U shuttle      median     5.50 ms  p90     5.79  max     5.90
+U hungarian    median    79.02 ms  p90    90.11  max    96.34
+U parhungarian median   205.57 ms  p90   235.36  max   249.21
+  scaling U v3b      N= 20 median     1.19 ms
+  scaling U v3b      N= 30 median     2.90 ms
+  scaling U v3b      N= 46 median     8.75 ms
+  scaling U v3b      N= 70 median    34.76 ms
+  scaling U v3b      N= 85 median    66.66 ms
+  scaling U v3b      N=100 median   159.62 ms
+  scaling U v3b-x    N= 20 median     1.11 ms
+  scaling U v3b-x    N= 30 median     4.99 ms
+  scaling U v3b-x    N= 46 median    22.46 ms
+  scaling U v3b-x    N= 70 median    99.35 ms
+  scaling U v3b-x    N= 85 median   173.62 ms
+  scaling U v3b-x    N=100 median   334.35 ms
+  scaling U tetris   N= 20 median     0.87 ms
+  scaling U tetris   N= 30 median     1.82 ms
+  scaling U tetris   N= 46 median     4.70 ms
+  scaling U tetris   N= 70 median    29.64 ms
+  scaling U tetris   N= 85 median   100.39 ms
+  scaling U tetris   N=100 median   240.51 ms
+  scaling U lr1      N= 20 median    66.27 ms
+  scaling U lr1      N= 30 median     1.85 ms
+  scaling U lr1      N= 46 median     4.54 ms
+  scaling U lr1      N= 70 median    15.29 ms
+  scaling U lr1      N= 85 median    30.26 ms
+  scaling U lr1      N=100 median    54.22 ms
+  scaling U shuttle  N= 20 median     1.98 ms
+  scaling U shuttle  N= 30 median     3.25 ms
+  scaling U shuttle  N= 46 median     5.70 ms
+  scaling U shuttle  N= 70 median    10.45 ms
+  scaling U shuttle  N= 85 median    14.11 ms
+  scaling U shuttle  N=100 median    18.99 ms
+P v3b          median     4.28 ms  p90     7.78  max     8.92
+P v3b-x        median    12.68 ms  p90    22.43  max    26.25
+P tetris       median     1.30 ms  p90     1.35  max     1.38
+P tetris-rr3   median     2.11 ms  p90     2.22  max     3.73
+P lr1          median     1.55 ms  p90     1.67  max     2.24
+P lr1-loss     median     1.55 ms  p90     1.87  max     1.91
+P endres       median     0.73 ms  p90     0.75  max     0.75
+P shuttle      median     5.49 ms  p90     5.83  max     5.98
+P hungarian    median    78.59 ms  p90    89.93  max    93.57
+P parhungarian median   202.38 ms  p90   231.70  max   243.56
+  scaling P v3b      N= 20 median     1.13 ms
+  scaling P v3b      N= 30 median     2.07 ms
+  scaling P v3b      N= 46 median     6.72 ms
+  scaling P v3b      N= 70 median    28.98 ms
+  scaling P v3b      N= 85 median    47.52 ms
+  scaling P v3b      N=100 median   125.84 ms
+  scaling P v3b-x    N= 20 median     1.13 ms
+  scaling P v3b-x    N= 30 median     4.34 ms
+  scaling P v3b-x    N= 46 median    20.17 ms
+  scaling P v3b-x    N= 70 median    91.59 ms
+  scaling P v3b-x    N= 85 median   157.32 ms
+  scaling P v3b-x    N=100 median   302.28 ms
+  scaling P tetris   N= 20 median     0.60 ms
+  scaling P tetris   N= 30 median     0.87 ms
+  scaling P tetris   N= 46 median     1.38 ms
+  scaling P tetris   N= 70 median     2.17 ms
+  scaling P tetris   N= 85 median     2.68 ms
+  scaling P tetris   N=100 median     3.29 ms
+  scaling P lr1      N= 20 median    65.65 ms
+  scaling P lr1      N= 30 median     1.00 ms
+  scaling P lr1      N= 46 median     1.65 ms
+  scaling P lr1      N= 70 median     2.82 ms
+  scaling P lr1      N= 85 median     3.70 ms
+  scaling P lr1      N=100 median     4.90 ms
+  scaling P shuttle  N= 20 median     1.97 ms
+  scaling P shuttle  N= 30 median     3.35 ms
+  scaling P shuttle  N= 46 median     5.84 ms
+  scaling P shuttle  N= 70 median    10.67 ms
+  scaling P shuttle  N= 85 median    14.46 ms
+  scaling P shuttle  N=100 median    18.97 ms
+wrote v3_timing_raw.csv
