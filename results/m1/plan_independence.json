@@ -1,0 +1,54 @@
+{
+ "plans": {
+  "v4-rt": {
+   "instances": 1200,
+   "instances_with_changed_plan": 0
+  },
+  "v4-any10": {
+   "instances": 1200,
+   "instances_with_changed_plan": 0
+  },
+  "v3b": {
+   "instances": 1200,
+   "instances_with_changed_plan": 0
+  },
+  "lr1": {
+   "instances": 1200,
+   "instances_with_changed_plan": 0
+  },
+  "tetris": {
+   "instances": 1200,
+   "instances_with_changed_plan": 0
+  },
+  "tetris-repair": {
+   "instances": 1200,
+   "instances_with_changed_plan": 0
+  },
+  "tetris-rr3": {
+   "instances": 1200,
+   "instances_with_changed_plan": 0
+  },
+  "endres": {
+   "instances": 1200,
+   "instances_with_changed_plan": 0
+  },
+  "shuttle": {
+   "instances": 1200,
+   "instances_with_changed_plan": 0
+  },
+  "hungarian": {
+   "instances": 1200,
+   "instances_with_changed_plan": 0
+  }
+ },
+ "plan_time_ratio_vs_spec": {
+  "v4-rt@(300.0, 80.0)": 0.9894181666929744,
+  "v4-rt@(175.0, 891.0)": 0.9885840797668877,
+  "v4-any10@(300.0, 80.0)": 0.9977304811524887,
+  "v4-any10@(175.0, 891.0)": 0.9979851530716344,
+  "v3b@(300.0, 80.0)": 0.9963375257126146,
+  "v3b@(175.0, 891.0)": 0.9964693388467963,
+  "lr1@(300.0, 80.0)": 0.9934963582737875,
+  "lr1@(175.0, 891.0)": 0.9932359057346722
+ }
+}

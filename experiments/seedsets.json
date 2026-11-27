@@ -1,0 +1,9 @@
+{
+  "_doc": "Seed sets for v5 (created 2026-11-27, Milestone 1, BEFORE any v5 tuning). Instance generator is unchanged: rng = numpy default_rng([seed, N, int(p*1000), int(ratio*1000)]), random_occupancy(N, p, rng), centered_square target (eval/v3_bench.run_instance). Rule: tune only on new_dev; report final v5 numbers only on new_heldout; old_heldout is evaluation-only (headline, M1 sensitivity), never used for tuning.",
+  "old_dev":     {"seed_min": 0,      "seed_max": 999,    "status": "used for v1-v4 development"},
+  "old_heldout": {"seed_min": 100000, "seed_max": 100199, "status": "v4 headline; evaluation only, never tune"},
+  "new_dev":     {"seed_min": 200000, "seeds_per_cell": 60,  "status": "v5 tuning (T2 thresholds, S1 selector)"},
+  "new_heldout": {"seed_min": 300000, "seeds_per_cell": 200, "status": "v5 final numbers; touched once per approved idea"},
+  "cells": {"models": ["U", "P"], "N": [46], "p": [0.5, 0.55, 0.6], "ratio": 0.6},
+  "scaling_cells_M3": {"N": [32, 46, 70, 100, 120], "p": [0.5, 0.55, 0.6], "seeds_per_cell_dev": 10, "seeds_per_cell_heldout": 30}
+}

@@ -1,0 +1,165 @@
+time-model check darmstadt {'t_pick': 0.000175, 't_drop': 0.000175, 'a_max': 891.0, 'tau_vacuum': 30.0}: 1200 instances x 10 planners, 3 procs, load (16.3994140625, 16.23486328125, 16.00634765625)
+  60/1200 (217s)
+  120/1200 (441s)
+  180/1200 (674s)
+  240/1200 (891s)
+  300/1200 (1105s)
+  360/1200 (1314s)
+  420/1200 (1520s)
+  480/1200 (1720s)
+  540/1200 (1932s)
+  600/1200 (2141s)
+  660/1200 (2345s)
+  720/1200 (2566s)
+  780/1200 (2780s)
+  840/1200 (2972s)
+  900/1200 (3167s)
+  960/1200 (3359s)
+  1020/1200 (3556s)
+  1080/1200 (3743s)
+  1140/1200 (3930s)
+  1200/1200 (4124s)
+wrote timemodel_darmstadt load (21.3271484375, 20.80029296875, 20.2666015625)
+time-model check barredo {'t_pick': 0.0003, 't_drop': 0.0003, 'a_max': 80.0, 'tau_vacuum': 30.0}: 1200 instances x 10 planners, 3 procs, load (21.30078125, 20.8037109375, 20.27099609375)
+  60/1200 (236s)
+  120/1200 (470s)
+  180/1200 (696s)
+  240/1200 (923s)
+  300/1200 (1151s)
+  360/1200 (1392s)
+  420/1200 (1634s)
+  480/1200 (1848s)
+  540/1200 (2059s)
+  600/1200 (2259s)
+  660/1200 (2461s)
+  720/1200 (2664s)
+  780/1200 (2862s)
+  840/1200 (3047s)
+  900/1200 (3227s)
+  960/1200 (3399s)
+  1020/1200 (3576s)
+  1080/1200 (3659s)
+  1140/1200 (3833s)
+  1200/1200 (4002s)
+wrote timemodel_barredo load (17.75341796875, 18.0029296875, 18.69287109375)
+time-model check darmstadt_tau10 {'t_pick': 0.000175, 't_drop': 0.000175, 'a_max': 891.0, 'tau_vacuum': 10.0}: 1200 instances x 10 planners, 3 procs, load (17.75341796875, 18.0029296875, 18.69287109375)
+  60/1200 (166s)
+  120/1200 (324s)
+  180/1200 (480s)
+  240/1200 (641s)
+  300/1200 (806s)
+  360/1200 (965s)
+  420/1200 (1139s)
+  480/1200 (1323s)
+  540/1200 (41353s)
+  600/1200 (41561s)
+  660/1200 (41742s)
+  720/1200 (41935s)
+  780/1200 (42126s)
+  840/1200 (42315s)
+  900/1200 (42516s)
+  960/1200 (42701s)
+Terminated
+Process ForkPoolWorker-1:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "/usr/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "/usr/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process ForkPoolWorker-3:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "/usr/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "/usr/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process ForkPoolWorker-2:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "/usr/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "/usr/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+2026-11-27: darmstadt_tau10 stopped at 960/1200 by request (superseded by M1 sweep)
