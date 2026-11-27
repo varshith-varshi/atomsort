@@ -1,0 +1,16 @@
+{
+  "_doc": "M2 physics-realism sweep on the IMPROVED planner (v5 = T2+S2+S1 gate, policy frozen from M3 dev tuning). Instances: NEW HELD-OUT, first 50 seeds per cell (seeds 300000-300049), plus p = 0.7 cells (same seeds; p = 0.7 is outside the tuning range: an extrapolation check). Loss settings are re-planned (planners read s_handoff, s_transport, tau); timings are evaluated exactly. Values and sources: PARAMETERS.md section 2.",
+  "seeds_per_cell": 50,
+  "seed_offset": 300000,
+  "models": ["U", "P"],
+  "p": [0.5, 0.55, 0.6, 0.7],
+  "default": {"s_pair": 0.99, "s_transport_per_site": 0.999, "tau_vacuum": 30.0},
+  "oat": {
+    "s_pair": [0.98, 0.995, 0.999],
+    "s_transport_per_site": [0.9999, 0.998],
+    "tau_vacuum": [10.0, 100.0, 1000.0]
+  },
+  "timings": ["spec", "psca_atlas", "darmstadt", "barredo"],
+  "imaging": {"levels": [0.001, 0.01, 0.03], "seeds_per_cell": 10, "reps": 10, "timings": ["spec", "darmstadt"], "p": [0.5, 0.6]},
+  "grid2": "chosen after the one-at-a-time sweep: the two parameters with the largest change of v5's margin (see report)"
+}
