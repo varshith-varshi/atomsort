@@ -1,0 +1,7 @@
+{
+  "_doc": "Seed sets for the QEC replacement-scheduling project (created 2026-11-27, Q1, before any policy tuning). Rule: tune only on dev; report final policy numbers only on held-out; validation and the Q1 gate use their own ranges.",
+  "validation": {"seed_offset": 450000, "status": "Perrin threshold reproduction (no tuning)"},
+  "gate":       {"seed_offset": 480000, "status": "Q1 go/no-go headroom test (no tuning; fixed policies)"},
+  "dev":        {"seed_offset": 500000, "status": "Q3 policy tuning"},
+  "heldout":    {"seed_offset": 600000, "status": "Q3/Q4 final numbers; used once per approved policy"}
+}

@@ -1,0 +1,7 @@
+slow d=7 exact ORACLE   eps=0.056% [0.038,0.075] T=279.18 ms (refill 0.00: soft 0.00, fixed 0.00, moves 0.00) atoms/rd=2.22 (10s)
+slow d=7 exact SEQ      eps=0.064% [0.044,0.084] T=308.79 ms (refill 29.61: soft 8.91, fixed 15.92, moves 4.77) atoms/rd=2.23 (11s)
+slow d=7 exact PAR      eps=0.037% [0.022,0.052] T=308.44 ms (refill 29.25: soft 8.90, fixed 15.90, moves 4.45) atoms/rd=2.23 (10s)
+slow d=7 exact AOYAMA   eps=0.040% [0.024,0.056] T=305.97 ms (refill 26.79: soft 8.92, fixed 15.94, moves 1.92) atoms/rd=3.76 (21s)
+slow d=7 exact LAZY-2   eps=0.087% [0.064,0.111] T=296.21 ms (refill 17.03: soft 4.70, fixed 8.41, moves 3.92) atoms/rd=2.09 (11s)
+slow d=7 exact LAZY-3   eps=0.089% [0.065,0.113] T=292.28 ms (refill 13.10: soft 3.33, fixed 5.95, moves 3.82) atoms/rd=2.17 (11s)
+slow d=7 exact LAZY-5   eps=0.202% [0.165,0.238] T=287.64 ms (refill 8.46: soft 1.90, fixed 3.40, moves 3.15) atoms/rd=2.02 (11s)

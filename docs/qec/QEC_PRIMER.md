@@ -110,9 +110,18 @@ Replacement costs:
 - **reservoir atoms**, which run out and must be reloaded from the magneto-optical trap (MOT).
 
 So there is a real **scheduling** question: *which* empty sites to refill, *when* (every cycle? every k cycles?),
-*how* (which reservoir atom, which parallel AOD moves), and *how much cycle time to spend* on it. The goal is not a
-low error *per cycle* but a low **logical error per second** (or a long **logical lifetime**): a cycle slowed down by
-replacement does fewer corrections per second and lets idle errors grow.
+*how* (which reservoir atom, which parallel AOD moves), and *how much cycle time to spend* on it.
+
+**What "better" means (the project's objective).** A policy is judged by two numbers together: the **logical error per
+cycle** ε_cycle and the **time per cycle** T_cycle. We plot them as a trade-off curve (a Pareto front): a policy wins
+only if it gives lower error at the same cycle time, or a faster cycle at the same error. Two summaries:
+- the **logical clock rate at a target error**: the fastest cycle (largest 1/T_cycle) with ε_cycle ≤ ε*;
+- for a computation of N cycles, the **failure probability** 1 − (1 − ε_cycle)^N together with the **wall time** N·T_cycle.
+
+Why not simply "logical error per second"? In neutral atoms almost all errors come from *operations* (gates,
+measurements), very few from waiting. A policy that just waits longer between cycles therefore gets *fewer* errors per
+second, while doing less error correction. Atom Computing even use this on purpose: a 0.5 s pause per cycle gives a
+memory that lives for tens of seconds. So errors per second, on its own, would reward slowness.
 
 ## 8. The words you will see in the papers (glossary)
 
@@ -135,7 +144,7 @@ replacement does fewer corrections per second and lets idle errors grow.
 | MOT | magneto-optical trap: the cold-atom cloud that refills the reservoir |
 | mid-circuit measurement (MCM) | measuring some qubits (ancillas) while others keep their state |
 | role swap | data and ancilla atoms exchange roles to spread heating/loss |
-| logical lifetime | expected time until the logical qubit fails |
+| logical lifetime | expected number of cycles (or time) until the logical qubit fails; in seconds it can be inflated by slow cycles |
 
 ## 9. How this maps to code we will write (preview of Q1)
 
@@ -147,7 +156,8 @@ for each cycle:
                    and how long to pause the QEC cycle
     transport model (AtomSort v5 timing): time of the moves + transfer loss + idle noise for everyone else
 decoder: PyMatching with erasure-aware weights (loss locations known up to the detection delay)
-metric: logical failures per second, logical lifetime, overhead (time, reservoir atoms)
+metrics: (ε_cycle, T_cycle) Pareto front; logical clock rate at a target error; failure probability and wall time
+        for N cycles; lifetime in cycles; overhead (refill time, reservoir atoms per cycle)
 ```
 
 Further reading in order (details in `docs/qec/LITERATURE_QEC.md`): Perrin et al. 2025 (loss + LDU + decoder),
