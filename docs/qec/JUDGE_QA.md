@@ -92,8 +92,8 @@ data atom destroys its state unless the state is transferred. As ported (re-plac
 d. With the state transfer charged (AOYAMA-ST: one gate layer of time, two CZ of error and loss) it is slower than
 BATCH2D on SLOW at every d (up to +15% at d = 11) and in the scenario at d ≤ 11, and its logical error is significantly
 worse than BATCH2D's in 4 of 11 held-out cells (slow d = 7/9/11: 121/60/36 vs 112/53/21 fails; scenario d = 7: 89 vs
-82). On FAST it is 0–1.1% faster than BATCH2D (few data atoms re-placed, no measurable error there), and in the
-timing-only model it overtakes BATCH2D at fast d ≥ 9 and scenario d ≥ 15. We
+82). On FAST it is 0–1.2% faster than BATCH2D (few data atoms re-placed, no measurable error there), and in the
+timing-only model it is faster than BATCH2D at every fast-profile distance and from scenario d = 15 on. We
 report both, and we say that a QEC-aware block planner is a promising direction, not something we have shown.
 
 **16. Why not compare against a learned / RL scheduler?**
@@ -119,7 +119,7 @@ data-first, ancilla-first and random. This is a result, so it stays, framed as a
 An empty data site is an erasure *every* round it stays empty, and a missing ancilla makes its checks random; a
 deferred hole is therefore far more expensive than the time saved, while the refill time itself costs almost nothing
 in error (ORACLE, with zero refill time, differs from SEQ by ≤ 3 shots). LAZY-2 (refill every second cycle) is
-significantly worse than SEQ in 6 of the 8 lossy held-out cells (e.g. slow d = 11: ε 0.065% vs 0.032%). Atom Computing's per-cycle refill is
+significantly worse than SEQ in 7 of the 8 lossy held-out cells (e.g. slow d = 11: ε 0.065% vs 0.032%). Atom Computing's per-cycle refill is
 already the right policy.
 
 **20. Is the effective-distance priority computed correctly?**

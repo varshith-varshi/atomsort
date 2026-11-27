@@ -15,7 +15,7 @@ move scheduler save, and does any smarter choice (refilling fewer holes, or the 
 **(1) Refilling is necessary: every lost atom must be replaced, quickly.**
 Without refilling, the logical qubit is lost almost surely within 1000 cycles in every lossy setting (NONE: 100%
 failure). Refilling only ancillas (ANC-ONLY) is still 100%. Refilling every hole every cycle (SEQ) brings ε per cycle
-down 5–350× (slow d = 9: 4.10% → 0.067%).
+down 5–360× (slow d = 9: 4.10% → 0.067%).
 
 **(2) The time spent refilling costs (almost) no logical error.**
 ORACLE (free, instantaneous refill) and SEQ (today's one-at-a-time refill, 6–31% of the cycle) fail on the same shots
@@ -30,7 +30,7 @@ Atom Computing profile and 0.2–1.0% on the fast profile, with identical failin
 
 **(4) Deferring refills never pays.**
 Leaving some holes for later saves time but costs much more error: LAZY-2 (refill every second cycle) is significantly
-worse in 6 of 8 lossy cells (up to 2× ε); our budgeted BDB with 1 batch is 4–16× worse; with 2 batches it is
+worse in 7 of 8 lossy cells (up to 2× ε); our budgeted BDB with 1 batch is 4–16× worse; with 2 batches it is
 significantly worse at scenario d = 11; with 3 batches (chosen on dev) it equals BATCH2D. Which hole is filled first
 (distance-aware, data-first, ancilla-first, boundary-first, random) makes no significant difference. Conclusion: the
 experiments' "refill everything, every cycle" is the right policy; the remaining freedom is only *how* to move.
@@ -48,8 +48,8 @@ Aoyama & Ino's parallel reloading (AOYAMA, ported faithfully) is the fastest sch
 re-places occupied atoms inside its block move for free. In a code patch that destroys the data atom's state unless
 the state is moved to the fresh atom. Charging that transfer (AOYAMA-ST: one gate layer of time plus two CZ gates of
 error) makes it slower than BATCH2D on the Atom Computing profile at every d (752 vs 655 ms at d = 11) and in the
-scenario up to d = 13, and significantly worse in ε in 4 of 11 cells. It stays 0–1.1% faster on the fast profile
-and in the timing model overtakes BATCH2D at fast d ≥ 9 and scenario d ≥ 15. A block planner that avoids re-placing
+scenario up to d = 13, and significantly worse in ε in 4 of 11 cells. It stays 0–1.2% faster on the fast profile
+and in the timing model is faster than BATCH2D at every fast-profile distance and from scenario d = 15 on. A block planner that avoids re-placing
 occupied data atoms is the natural next step.
 
 ## 4. What this means

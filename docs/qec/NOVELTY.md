@@ -166,3 +166,26 @@ two new candidates read from the arXiv HTML by a reader agent, quotes checked ag
 No paper found (search index up to late Nov 2026) that schedules refill moves under an AOD time model and evaluates
 the result with a loss-aware decoder. The gap stated above stands. Caveat: web search indexes lag arXiv by weeks;
 a direct listing scan of quant-ph Oct–Nov 2026 was not possible from this environment.
+
+## Addendum 2 (2026-11-27): arXiv quant-ph listing scan, 1 Oct – 27 Nov 2026
+
+Method: arXiv API, `cat:quant-ph` with `submittedDate:[20261001 TO 20261127]`, nine keyword queries (atom loss, atom
+replacement, reloading, replenish*, refill*, lost atoms, reservoir+atom, rearrangement+error correction,
+leakage+neutral atom+erasure) plus one broad query (neutral atom / Rydberg / tweezer × error correction / logical /
+surface code / rearrangement / transport / shuttling); 32 unique papers, abstracts read; titles filtered by loss /
+reload / refill / reservoir / vacancy / rearrangement in the abstract.
+
+| paper | topic | relevance |
+|---|---|---|
+| Murri, arXiv:2610.38283 | maximal-matching mixture decoder for correlated atom loss, [[144,12,12]] Gross code | decoding (solved layer); cited in related work |
+| Bi et al. (Puri), arXiv:2611.28219 | foliated surface codes optimal against skip-gate leakage/loss | loss-detecting circuits; cited |
+| Hou & Ravi, arXiv:2611.26173 ("Ellis") | exact Pauli-frame simulation under loss and **reloading** (per-shot masks) | supports our simulation method; cited in Model |
+| Cheng & Liang, arXiv:2611.19994 (NEAT) | AOD transport compilation between storage and entanglement zones | gate routing, not refill; cited |
+| arXiv:2610.21609, 2610.27053 | fast parallel SLM rearrangement (assembly, 2078-site array) | initial assembly; not QEC refill |
+| arXiv:2611.06613 | cryogenic suppression of correlated (avalanche) loss | reduces loss rates; context |
+| arXiv:2611.12098 | globally driven dual-species FT architecture | no loss/refill scheduling |
+| arXiv:2611.17652 (QDPU) | FPGA rearrangement unit | already cited (murali2026) |
+
+**Conclusion:** no new work schedules which vacancies to refill, when, and with which AOD moves during repeated QEC, or
+evaluates refill timing at the logical level. The gap stated above stands. Limitation: keyword search over the arXiv
+API; papers that use none of the keywords in their abstract could be missed.
