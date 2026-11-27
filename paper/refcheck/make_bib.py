@@ -93,6 +93,16 @@ art('pagano2024', '2402.17831', 'Phys. Rev. Res.', '6', '033282', '2024', '10.11
 art('knottnerus2025', '2501.01391', 'SciPost Phys.', '19', '118', '2025', '10.21468/SciPostPhys.19.4.118')
 art('lu2026', '2510.11451', 'Optica Quantum', '4', '241--249', '2026', '10.1364/OPTICAQ.583554')
 # --- context reviews
+# --- added in v5 (Milestones 0-4); metadata fetched from the arXiv API and Crossref on 2026-11-27
+art('lin2025', '2412.14647', 'Phys. Rev. Lett.', '135', '060602', '2025', '10.1103/2ym8-vs82')
+art('hoare2026', '2610.21609')
+art('engel2026', '2610.27053')
+art('elsabeh2023', '2212.05586', 'Phys. Rev. A', '108', '023108', '2023', '10.1103/PhysRevA.108.023108')
+art('zhang2026', '2604.08669')
+art('dadpour2025', '2504.06528')
+art('hu2026', '2607.08687')
+art('tu2025', '2403.15582', 'IEEE Trans. Signal Process.', '73', '2368--2382', '2025', '10.1109/TSP.2025.3574958')
+art('pause2024', '2310.09191', 'Optica', '11', '222', '2024', '10.1364/OPTICA.513551')
 art('browaeys2020', '2002.07413', 'Nat. Phys.', '16', '132--142', '2020', '10.1038/s41567-019-0733-z')
 E.append(('article', 'kaufman2021', dict(author='Adam M. Kaufman and Kang-Kuen Ni', title='{Quantum science with optical tweezer arrays of ultracold atoms and molecules}',
           journal='Nat. Phys.', volume='17', pages='1324--1333', year='2021', doi='10.1038/s41567-021-01357-2')))

@@ -174,13 +174,19 @@ def pareto_fig(d, p=0.55):
             ax.errorbar(r.st, r.ch, xerr=ex, yerr=ey, fmt=mk, ms=6 if n == "v4-rt" else 4.5, color=c, mec="white", mew=0.8,
                         ecolor=c, elinewidth=0.8, alpha=alpha, zorder=4 if n == "v4-rt" else 3)
         # hand-placed labels (offset in points, horizontal alignment) per panel; atommovr cluster named via legend
-        LAB = {"U": {"v4-rt": ("v4-rt", (14, -1), "left"), "lr1": ("lr1", (-8, 9), "right"), "tetris": ("Tetris", (2, 12), "center"),
-                     "endres": ("Endres", (9, -1), "left"), "hungarian": ("Hungarian", (9, -3), "left"),
-                     "shuttle": ("shuttle", (9, 0), "left"), "amv-BCv2+m": ("amv-BCv2+m", (0, 11), "center"),
-                     "amv-ParallelHungarian": ("amv-ParHung.", (-9, 0), "right")},
-               "P": {"v4-rt": ("v4-rt", (14, -1), "left"), "tetris": ("Tetris", (-8, 10), "right"),
+        # hand-placed labels (offset in points, horizontal alignment) per panel. Every plotted planner of ours and
+        # every two-phase reference is labelled (v5 fix: v3b, lr1 and Endres were unlabelled in the P panel;
+        # v3b and v4-rt plot on top of each other, so they share one label).
+        LAB = {"U": {"v4-rt": ("v4-rt, v3b", (14, -1), "left"), "lr1": ("lr1", (-8, 9), "right"),
+                     "tetris": ("Tetris", (2, 12), "center"), "endres": ("Endres", (9, -1), "left"),
                      "hungarian": ("Hungarian", (9, -3), "left"), "shuttle": ("shuttle", (9, 0), "left"),
-                     "amv-BCv2+m": ("amv-BCv2+m", (0, 11), "center"), "amv-ParallelHungarian": ("amv-ParHung.", (-9, 0), "right")}}
+                     "amv-BCv2+m": ("amv-BCv2+m", (0, 11), "center"),
+                     "amv-ParallelHungarian": ("amv-ParallelHungarian", (-9, 0), "right")},
+               "P": {"v4-rt": ("v4-rt, v3b", (14, -1), "left"), "lr1": ("lr1", (-14, -12), "right"),
+                     "tetris": ("Tetris", (-10, 9), "right"), "endres": ("Endres", (10, 6), "left"),
+                     "hungarian": ("Hungarian", (9, -3), "left"), "shuttle": ("shuttle", (9, 0), "left"),
+                     "amv-BCv2+m": ("amv-BCv2+m", (0, 11), "center"),
+                     "amv-ParallelHungarian": ("amv-ParallelHungarian", (-9, 0), "right")}}
         for n, (t, off, ha) in LAB[model].items():
             if n in g.index:
                 ax.annotate(t, (g.st[n], g.ch[n]), xytext=off, textcoords="offset points", fontsize=6.5, color=INK, ha=ha,

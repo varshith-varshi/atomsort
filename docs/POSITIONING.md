@@ -31,3 +31,29 @@
 6. **SLM parallel assembly** (Lin 2025: 2024 atoms in <60 ms, constant in N; Engel 2026; Hoare 2026). For a new machine "why AOD at all?" is a fair question. The honest answer is regime-dependent (M4).
 7. **Simulation only.** The loss model is independent per-event survival, with no heating accumulation, tone-count-dependent depth, or AOD intermodulation.
 8. **The 11–17% range mixes U and P models** (U 14.2–17.2%, P 10.7–14.7%). Quote them separately.
+
+## Update after Milestones 1–3 (v5, 2026-11-27)
+
+**New in v5 (what we can claim):**
+5. **Hardware-adaptive planning with an explicit overhead ratio κ** (vacuum cost of one AOD move over the array ÷ cost
+   of one extra pick-up pair). A tuned, human-readable gate switches between a few-pick-up relay planner and a
+   few-move line planner. Prior work states that the best algorithm depends on the error regime (atommovr #8) and uses
+   time-normalised move scores (HiPARS #12); we know of no planner that selects its strategy per instance from the
+   hardware's measured timing. We present this as engineering with a measured benefit, not as a theoretical result.
+6. **Commutation-based batching of relay hops (S2)**: hops with disjoint footprints are reordered and merged into one
+   AOD move whenever the merged move passes the full legality check (including empty-tweezer sweeps). Prior batching
+   (aro #42) merges only consecutive, adjacent displacements; ATLAS #11 batches with six pairwise rules on a lossless
+   copy. Our contribution is the combination with a strict spectator/clearance model, not the idea of batching.
+7. **A hardware-dependent headline**: results are published as a table over 192 timing settings plus 6 literature
+   settings, on a new held-out set, instead of one number.
+
+**Claims a referee can still challenge (updated):**
+- Claim 1 (time model) is now answered by the M1 sweep for v4 and the M3 table for v5. Remaining risk: the margin on
+  slow P-model hardware at low loading is small (≈2–5%) and comes from switching to lr1.
+- Claim 2 (P-model sort time): reduced by S2 and by the gate; still state sort time next to loss.
+- Claim 5 (scale): see `results/m3/SCALING.md`.
+- Claim 6 (SLM): in our simplified model SLM assembly has fewer expected defects in all 300 settings
+  (`results/m4/SLM_COMPARISON.md`). We claim nothing beyond AOD-based rearrangement.
+- New: hand-off survival 0.999 (10× better than the spec) removes the advantage in many settings (M2).
+- New: **selector tuned on the same instance distribution** (N = 46, 28 × 28 target). Size generalisation was checked on
+  separate scaling sets; other target shapes and loss parameters are covered only by the M2 robustness sweep.

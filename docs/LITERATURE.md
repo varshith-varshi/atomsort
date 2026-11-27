@@ -278,7 +278,7 @@ Other imaging values (**[S]**, snippet only; not used numerically): Sr lattice 9
 ## 5. Real-time control systems (idle timing, M1 §V.C)
 
 ### 39. Dadpour et al. 2025 — low-latency feedback control
-"Low-latency control system for feedback experiments with optical tweezer arrays", *Phys. Rev. Applied* (2025). arXiv:2504.06528 — **FULL**. **P/I**
+"Low-latency control system for feedback experiments with optical tweezer arrays", arXiv:2504.06528 (2025; no journal reference or DOI on arXiv as of 2026-11-27 — an earlier version of this entry wrongly said *Phys. Rev. Applied*). — **FULL**. **P/I**
 - An open-source CPU/GPU control stack with RDMA.
 - **Cycle breakdown (32×64 grid, Table 1):**
   - exposure 20 ms, acquisition 46.3 ms, image processing 0.28 ms;
@@ -292,10 +292,39 @@ arXiv:2607.08687 — **FULL**. **P**
 - An FPGA+ARM pipeline: 282(19) µs total feedback latency for 24 traps (1D); planning 0.89 µs; a counter-card transfer of 262 µs dominates.
 - Projected (not measured): <35 µs for 64 atoms and ≈400 µs for 1000 atoms.
 
-### 41. Tu & Subhankar 2024 — GPU arbitrary waveform generation (JQI)
-"Fast real-time arbitrary waveform generation using graphic processing units", arXiv:2403.15582 — **FULL**. **P**
+### 41. Tu & Subhankar 2025 — GPU arbitrary waveform generation (JQI)
+J. Tu, S. Subhankar, "Fast real-time arbitrary waveform generation using graphic processing units", *IEEE Trans. Signal Process.* 73, 2368 (2025) (Crossref, checked 2026-11-27). arXiv:2403.15582 — **FULL** (arXiv version). **P**
 - Worst-case intrinsic streaming latency 2.6 ms; ~1 ms per 2¹⁸-sample chunk at 280 MS/s. Waveform compute must stay ahead of playback.
 - **Relation:** a ms-scale floor on the control path, independent of the planner.
+
+
+## 5b. Milestone 2–4 targeted search (2026-11-27, appended)
+
+Searches: parallel batching of AOD moves / per-tone displacements; algorithm selection by array size; SLM per-frame
+loss and refresh. Hits already covered: ATLAS #11 (six batching rules), HiPARS #12 (multi-tone greedy, >50% time
+reduction), Tian 2022/PSCA #6, Knottnerus #20, Hoare #21, Engel #22, Lin #19, atommovr #8. One new paper:
+
+### 42. El Sabeh et al. 2023 — assignment-rerouting-ordering (aro), with a batching subroutine
+R. El Sabeh, J. Bohm, Z. Ding, S. Maaz, N. Nishimura, I. El Hajj, A. E. Mouawad, A. Cooper, "Efficient algorithms to
+solve atom reconfiguration problems. II. The assignment-rerouting-ordering (aro) algorithm", arXiv:2212.05586 (v2 2025);
+the arXiv page links *Phys. Rev. A* 108, 023108 (2023) [journal page not checked]. — **PARTIAL** (abstract, Secs. I–III.2
+and Algorithms 1–2 verbatim; Appendix G (batching) verbatim from the PDF text; Secs. IV–VI only as a summary [S]). **C/I**
+- aro exactly minimises displacement operations; rerouting is heuristic. Model: tokens on a grid graph,
+  extraction-displacement-implantation (EDI) cycles. [S] loss model: 60 s lifetime, 0.985 per elementary operation.
+- **Batching (App. G, verbatim):** "a batch is a maximal sequence of consecutive displacements, each of which displaces a
+  distinct atom, such that the displacements' sources are adjacent along a row/column, and the displacements' targets
+  are adjacent along the same row/column"; O(n³). No reordering. [S] no batching numbers are reported; the benchmark
+  results are without batching.
+- [S] limitations: O(n⁸) implementation on uniform grids, not optimised for runtime; red-rec preferred for real time.
+- **Relation:** prior art for IDEA S2. AtomSort's S2 differs: it reorders commuting segments (disjoint footprints),
+  is not limited to adjacent sources/targets, and accepts any merge the ground-truth checker passes (including the
+  empty-tweezer sweep rule L5). We cite aro and HiPARS/ATLAS as the sources of the batching idea.
+
+### Search notes (no new paper adopted)
+- No paper found that selects a rearrangement algorithm per instance from cheap features (S1). The closest statement
+  is atommovr #8: the best algorithm depends on the error regime. S1 is therefore presented as engineering, not novelty.
+- SLM papers report frame times (0.7–3 ms) and per-cycle survival (0.996, #20; 99.31% per atom, #21) but no loss-per-frame
+  curve in their main texts; M4 uses those two numbers as stated in PARAMETERS.md.
 
 ## 6. Tools and methods (cited for methods)
 Kuhn 1955 (Hungarian); Hart, Nilsson, Raphael 1968 (A*); Russell & Wefald 1991 (metareasoning / value of computation);

@@ -39,3 +39,18 @@ Risk: the chance it fails to help, or adds a confound.
 - **T2, S1, S2, S3, S4** are planner changes. Each goes in a new module `atomsort/v5/…` behind a flag. Thresholds are tuned on the NEW dev set only.
 - **R1–R5** belong to M2 robustness.
 - **S1 (selector) and T2 together** are the most likely way to restore the headline at realistic timing. But an honest result may be "AtomSort ties Tetris on slow hardware".
+
+## Status after Milestones 1–3 (2026-11-27)
+
+| id | status | where | what the data said |
+|---|---|---|---|
+| T1 | done (M1) | `atomsort/v5/timemodel.py` | evaluation flags; exact at spec |
+| T3 | done (M1, sensitivity only) | `results/m1/overlap_T3.csv` | changes results by ≤0.8 points (max 0.78); the headline keeps the conservative full charge |
+| T2 | done, **small effect alone** | `atomsort/v5/planner.py` (`overhead_ratio`, policy `t2_mc`, `s2_window`) | Longer supply chains (mc) cut at most ~3% at slow timing: the holes come from columns short of atoms, which only relays (or full compression) fill. Kept because it is free and tuned on dev; its main role is to drive S2's window and the S1 gate through κ. |
+| S2 | done, **largest single gain in the P model** | `atomsort/v5/batching.py` | P model, p = 0.5: moves 248 → ~171; Darmstadt-timing loss 21.1 → 19.2 atoms (dev). Prior art: aro batching (#42, consecutive adjacent moves only), ATLAS (#11), HiPARS (#12). Ours reorders commuting hops and accepts any checker-legal merge. |
+| S1 | done (gate = default); run-all mode implemented and viable with the compiled scorer, but worse on average | `atomsort/v5/planner.py` (`gate_choice`), `policy.json` | The gate picks core or **lr1** (our v1 planner, few moves); it never picks Tetris on dev or held-out. Selection costs ~12 µs. Run-all (compiled scorer, 0.2 ms per plan) also never loses to the best reference, but its ~8 ms extra planning makes it 0.6–0.8% worse than the gate on average (better by >2% in 13 U / 34 P of 576 cells). |
+| S1 size rule | tried, **no gain** | `experiments/m3/tune_scaling.py` | On scaling dev (N = 32–120) no 'n_atoms ≥ A' rule lowered the total charged loss: κ already grows with the atom count, so the base gate routes large low-fill arrays to lr1. |
+| S4 (M3 a) | tried, **no gain** | `atomsort/v5/fast_repair.py` | Refreshing the A* heuristic during relay repair did not reduce planning time (64 → 62–86 ms at 5000 atoms). Not used. The repair's ~N³ cost remains; documented as a limitation. |
+| S3 | not approved | — | — |
+| R1, R3 | approved for after M3 | — | not implemented in this release (time); listed as future work |
+| R2, R4 | not approved | — | — |

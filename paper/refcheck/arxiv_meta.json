@@ -547,5 +547,148 @@
   "published": "2025-08-04",
   "doi": "10.22331/q-2026-07-29-2177",
   "journal": "Quantum 10, 2177 (2026)"
+ },
+ {
+  "id": "2504.06528v1",
+  "title": "Low-latency control system for feedback experiments with optical tweezer arrays",
+  "authors": [
+   "Amir H. Dadpour",
+   "Timur Khayrullin",
+   "Fouad Afiouni",
+   "Remy El Sabeh",
+   "Amer E. Mouawad",
+   "Izzat El Hajj",
+   "Alexandre Cooper"
+  ],
+  "published": "2025-04-09"
+ },
+ {
+  "id": "2610.27053v1",
+  "title": "Parallel Omnidirectional Atom Rearrangement with Dynamic Holograms",
+  "authors": [
+   "Samuel A. Engel",
+   "Dewei Gong",
+   "Ziguang Lin",
+   "Lysander Christakis",
+   "Kang-Kuen Ni",
+   "Norman Y. Yao"
+  ],
+  "published": "2026-10-19"
+ },
+ {
+  "id": "2610.21609v1",
+  "title": "Fast, parallel, three-dimensional rearrangement of atom arrays using superpositions of elementary holograms",
+  "authors": [
+   "D. J. Hoare",
+   "P. Dunniece",
+   "J. Rodewald",
+   "K. K. Voges",
+   "M. R. Tarbutt"
+  ],
+  "published": "2026-10-15"
+ },
+ {
+  "id": "2403.15582v2",
+  "title": "Fast real-time arbitrary waveform generation using graphic processing units",
+  "authors": [
+   "Juntian Tu",
+   "Sarthak Subhankar"
+  ],
+  "published": "2024-03-22",
+  "doi": "10.1109/TSP.2025.3574958"
+ },
+ {
+  "id": "2412.14647v1",
+  "title": "AI-Enabled Rapid Assembly of Thousands of Defect-Free Neutral Atom Arrays with Constant-time-overhead",
+  "authors": [
+   "Rui Lin",
+   "Han-Sen Zhong",
+   "You Li",
+   "Zhang-Rui Zhao",
+   "Le-Tian Zheng",
+   "Tai-Ran Hu",
+   "Hong-Ming Wu",
+   "Zhan Wu",
+   "Wei-Jie Ma",
+   "Yan Gao",
+   "Yi-Kang Zhu",
+   "Zhao-Feng Su",
+   "Wan-Li Ouyang",
+   "Yu-Chen Zhang",
+   "Jun Rui",
+   "Ming-Cheng Chen",
+   "Chao-Yang Lu",
+   "Jian-Wei Pan"
+  ],
+  "published": "2024-12-19",
+  "doi": "10.1103/2ym8-vs82",
+  "journal": "Phys. Rev. Lett. 135, 060602 (2025)"
+ },
+ {
+  "id": "2604.08669v1",
+  "title": "An Algorithm for Fast Assembling Large-Scale Defect-Free Atom Arrays",
+  "authors": [
+   "Tao Zhang",
+   "Xiaodi Li",
+   "Hui Zhai",
+   "Linghui Chen"
+  ],
+  "published": "2026-04-09"
+ },
+ {
+  "id": "2310.09191v3",
+  "title": "Supercharged two-dimensional tweezer array with more than 1000 atomic qubits",
+  "authors": [
+   "Lars Pause",
+   "Lukas Sturm",
+   "Marcel Mittenb\u00fchler",
+   "Stephan Amann",
+   "Tilman Preuschoff",
+   "Dominik Sch\u00e4ffner",
+   "Malte Schlosser",
+   "Gerhard Birkl"
+  ],
+  "published": "2023-10-13",
+  "doi": "10.1364/OPTICA.513551",
+  "journal": "Optica vol. 11, p. 222 (2024)"
+ },
+ {
+  "id": "2212.05586v2",
+  "title": "Efficient algorithms to solve atom reconfiguration problems. II. The assignment-rerouting-ordering (aro) algorithm",
+  "authors": [
+   "Remy El Sabeh",
+   "Jessica Bohm",
+   "Zhiqian Ding",
+   "Stephanie Maaz",
+   "Naomi Nishimura",
+   "Izzat El Hajj",
+   "Amer E. Mouawad",
+   "Alexandre Cooper"
+  ],
+  "published": "2022-12-11",
+  "doi": "10.1103/PhysRevA.108.023108"
+ },
+ {
+  "id": "2607.08687v1",
+  "title": "Low-latency FPGA-based electronic control system for fast preparation of defect-free atom arrays",
+  "authors": [
+   "Ya-Dong Hu",
+   "Dong-Qi Ma",
+   "Tian-Yang Zhang",
+   "Liang Chen",
+   "Yi-Chen Zhang",
+   "Xiao-Kang Zhong",
+   "Wen-Yi Zhu",
+   "Hong-Jie Fan",
+   "Qing-Xuan Jie",
+   "Yan-Lei Zhang",
+   "Gang Li",
+   "Xi-Feng Ren",
+   "Xu-Liang Zhang",
+   "Guang-Can Guo",
+   "Zhu-Bo Wang",
+   "Chang-Ling Zou"
+  ],
+  "published": "2026-07-09"
  }
 ]

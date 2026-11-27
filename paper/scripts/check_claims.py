@@ -37,16 +37,8 @@ def claim(cid, where, snippet, values, source, results_md=()):
 U = [M[("U", p)] for p in (0.5, 0.55, 0.6)]
 P = [M[("P", p)] for p in (0.5, 0.55, 0.6)]
 dU = [r["d_charged"][0] for r in U]; dP = [r["d_charged"][0] for r in P]
-claim("H1", "abstract", "lowers the planning-charged expected atom loss by",
-      [], PD + " (main; paired bootstrap, eval/report._boot_rel)",
-      results_md=[pc(x) for x in dU + dP])
-claim("H1b", "abstract", f"by {pc(max(dU))}--{pc(min(dU))}\\% in the uniform-displacement move model and by {pc(max(dP))}--{pc(min(dP))}\\%",
-      [], PD)
-hw = max(max(r["d_charged"][0] - r["d_charged"][1], r["d_charged"][2] - r["d_charged"][0]) for r in U + P) * 100
-claim("H2", "abstract", "confidence intervals within $\\pm0.6$ points", ["0.6"] if hw <= 0.6 else [f"{hw:.1f}"],
-      f"{PD}: largest CI half-width {hw:.2f} points")
-claim("H3", "abstract", "1200 held-out instances with 970--1328 atoms", [N["atoms_range"][0], N["atoms_range"][1]],
-      "numbers.json atoms_range (v4-rt rows of results/v4_large_heldout_raw.csv)")
+# H1-H3 (v4 abstract) retired in v5: the abstract now states the v5 results; they are checked in claims_extra.py
+# (V1-V6). The v4 numbers themselves remain checked in Sec. V.A (H5, H6) and Table I.
 claim("H4", "abstract", "against 17 reference planners", [N["n_references"]], "numbers.json n_references (merged planner set)")
 claim("H5", "Sec. V.A", "In the U model, \\vrt{} lowers the planning-charged expected loss by $14.2\\%$, $17.2\\%$ and $15.6\\%$",
       [pc(x) for x in dU], PD)

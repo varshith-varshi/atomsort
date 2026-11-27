@@ -856,5 +856,169 @@
     "Cuturi"
    ]
   ]
+ },
+ "10.1103/2ym8-vs82": {
+  "title": "AI-Enabled Parallel Assembly of Thousands of Defect-Free Neutral Atom Arrays",
+  "authors": [
+   [
+    "Rui",
+    "Lin"
+   ],
+   [
+    "Han-Sen",
+    "Zhong"
+   ],
+   [
+    "You",
+    "Li"
+   ],
+   [
+    "Zhang-Rui",
+    "Zhao"
+   ],
+   [
+    "Le-Tian",
+    "Zheng"
+   ],
+   [
+    "Tai-Ran",
+    "Hu"
+   ],
+   [
+    "Hong-Ming",
+    "Wu"
+   ],
+   [
+    "Zhan",
+    "Wu"
+   ],
+   [
+    "Wei-Jie",
+    "Ma"
+   ],
+   [
+    "Yan",
+    "Gao"
+   ],
+   [
+    "Yi-Kang",
+    "Zhu"
+   ],
+   [
+    "Zhao-Feng",
+    "Su"
+   ],
+   [
+    "Wan-Li",
+    "Ouyang"
+   ],
+   [
+    "Yu-Chen",
+    "Zhang"
+   ],
+   [
+    "Jun",
+    "Rui"
+   ],
+   [
+    "Ming-Cheng",
+    "Chen"
+   ],
+   [
+    "Chao-Yang",
+    "Lu"
+   ],
+   [
+    "Jian-Wei",
+    "Pan"
+   ]
+  ]
+ },
+ "10.1103/PhysRevA.108.023108": {
+  "title": "Efficient algorithms to solve atom reconfiguration problems. II. Assignment-rerouting-ordering algorithm",
+  "authors": [
+   [
+    "Remy",
+    "El Sabeh"
+   ],
+   [
+    "Jessica",
+    "Bohm"
+   ],
+   [
+    "Zhiqian",
+    "Ding"
+   ],
+   [
+    "Stephanie",
+    "Maaz"
+   ],
+   [
+    "Naomi",
+    "Nishimura"
+   ],
+   [
+    "Izzat",
+    "El Hajj"
+   ],
+   [
+    "Amer E.",
+    "Mouawad"
+   ],
+   [
+    "Alexandre",
+    "Cooper"
+   ]
+  ]
+ },
+ "10.1109/TSP.2025.3574958": {
+  "title": "Fast Real-Time Arbitrary Waveform Generation Using Graphic Processing Units",
+  "authors": [
+   [
+    "Juntian",
+    "Tu"
+   ],
+   [
+    "Sarthak",
+    "Subhankar"
+   ]
+  ]
+ },
+ "10.1364/OPTICA.513551": {
+  "title": "Supercharged two-dimensional tweezer array with more than 1000 atomic qubits",
+  "authors": [
+   [
+    "Lars",
+    "Pause"
+   ],
+   [
+    "Lukas",
+    "Sturm"
+   ],
+   [
+    "Marcel",
+    "Mittenb\u00fchler"
+   ],
+   [
+    "Stephan",
+    "Amann"
+   ],
+   [
+    "Tilman",
+    "Preuschoff"
+   ],
+   [
+    "Dominik",
+    "Sch\u00e4ffner"
+   ],
+   [
+    "Malte",
+    "Schlosser"
+   ],
+   [
+    "Gerhard",
+    "Birkl"
+   ]
+  ]
  }
 }
