@@ -180,7 +180,7 @@ text(s, 0.45, 1.6, 5.2, 3.5, [
     [("Prototype: open Python/Numba planner, strict physics checker, closed-loop simulator, browser demo and a "
       "reproducible benchmark (simulation only).", {"color": GREY})],
 ], size=12, space_after=9, label="Brief")
-stats = [("−15 to −17 %", "atoms lost vs the best of the 17 earlier reference planners (fast hardware, U model)"),
+stats = [("−15 to −17 %", "atoms lost vs the best of 17 reference planners (fast hardware, U model)"),
          ("560 / 576", "U-model timing settings won vs all 18 references incl. PSCA (P model: 226 won, 330 lost)"),
          ("3.1 ms", "median planning time per ~1000-atom array (one CPU core)")]
 for i, (big, small) in enumerate(stats):
@@ -302,7 +302,7 @@ set_title(s, "Technologies used")
 tech = [("Python 3.12", "planner, simulator, experiments"), ("NumPy", "occupancy grids, vectorised scoring"),
         ("Numba", "compiled kernels for real-time planning"), ("SciPy", "assignment solvers (Hungarian, LSAP)"),
         ("pandas · xarray", "result tables and sweeps"), ("Matplotlib", "figures and the demo video"),
-        ("pytest · Hypothesis", "317 tests incl. property-based legality"), ("Stim", "QEC co-simulation (atom loss)"),
+        ("pytest · Hypothesis", "322 tests incl. property-based legality"), ("Stim", "QEC co-simulation (atom loss)"),
         ("HTML / JavaScript", "offline browser demo"), ("LaTeX (tectonic)", "paper with claim checker")]
 for i, (h, b) in enumerate(tech):
     r, c = divmod(i, 2)
@@ -361,7 +361,7 @@ gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(0.45), Inches(1.5
 name(gf, "Benchmark chart")
 ch = gf.chart
 ch.has_title = True
-ch.chart_title.text_frame.text = "vs best of 17 earlier references (%, p = 0.55)"
+ch.chart_title.text_frame.text = "vs best of 17 reference planners (%, p = 0.55)"
 tr = ch.chart_title.text_frame.paragraphs[0].runs[0]; tr.font.size = Pt(11); tr.font.bold = True; tr.font.name = FONT; tr.font.color.rgb = DARK
 ch.has_legend = True; ch.legend.position = XL_LEGEND_POSITION.BOTTOM; ch.legend.include_in_layout = False
 ch.legend.font.size = Pt(9); ch.legend.font.name = FONT
@@ -396,7 +396,7 @@ s = S[11]
 set_title(s, "Additional details / future development")
 fut = [("Now", "P-model gap", "Learn from PSCA's minimal transfers: it beats v5 in 330 of 576 P-model settings"),
        ("Next", "Lab validation", "Calibrate loss and timing on a real AOD system; play the exported tone schedule"),
-       ("Then", "Fix known gaps", "P model above ~2 500 atoms; fill success in the closed loop on slow hardware"),
+       ("Then", "Quality gaps", "Odd-shaped targets on slow hardware: PSCA loses fewer atoms (zones 15.5 vs 35.8, rings 18.9 vs 28.0, checkerboards 6.5 vs 10.2). P model above ~2 500 atoms"),
        ("Later", "QEC co-design", "Atom-loss replacement inside error-correction cycles (Stim co-simulator built)")]
 for i, (when, h, b) in enumerate(fut):
     x = 0.45 + i * 2.32

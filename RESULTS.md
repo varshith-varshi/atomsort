@@ -93,7 +93,7 @@ keeps the better plan.
 
 **Arbitrary and zoned targets** (`results/v4_targets.csv`, 10 dev seeds). v4-rt filled every instance:
 two-zone layout, ring, checkerboard, 20×40 rectangle and 28×28 square.
-- lr1 and tetris-rr3 **cannot plan non-rectangular targets**; they raise errors on 120 cases.
+- Our lr1 and tetris-rr3 implementations handle only rectangular targets (a limitation of our two-phase code, not of the Tetris algorithm); they raise errors on 120 cases.
 - Against Hungarian, v4-rt has 8–46% lower planning-charged loss on the three non-rectangular shapes (checkerboard, ring, two zones), e.g. ring 10.3 vs 18.4 and zones 13.3 vs 24.5 (U); 52–66% on the rectangle and square.
 
 **Scaling** (`results/v4_scaling.csv`, p = 0.5, 3 dev seeds, under load). Median planning time and planning-charged loss for v4-rt vs Tetris:

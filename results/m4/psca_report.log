@@ -15,7 +15,7 @@ PSCA implementation: `atomsort/planners/psca.py` (compiled twin `psca_nb.py`, id
 - **PSCA-multi is a stronger reference than Tetris.** It needs 10–17 % fewer pick-ups than our Tetris re-implementation (it transfers only what a column lacks) and, in the P model, 24–32 % fewer AOD moves. So v5's earlier claim "lower charged loss than the best reference in 576/576 P-model cells" does not hold once reference #18 is included.
 - **Scaling:** PSCA-multi beats v5 in 22 of the 32 P-model scaling cells with more than 2500 atoms, by up to +23.2 %. In the U model v5 keeps its lead at most sizes.
 - **Closed loop** (imaging errors, ≤ 3 rounds): v5 vs best PSCA win/tie/loss spec 6/0/0, Darmstadt 4/2/0, Barredo 3/1/2; v5's fill success is equal or higher in most cells.
-- **Non-rectangular targets:** PSCA plans every shape (0 errors) and so does v5 (0 errors in 900 (array, timing) cases). Before the S1 fix in `atomsort/v5/planner.py` (after commit 0f0d53d), v5 raised an error whenever its selector picked the rectangle-only lr1 or Tetris for such a target, i.e. on slow timings.
+- **Non-rectangular targets:** PSCA plans every shape (0 errors) and so does v5 (0 errors in 900 (array, timing) cases). Before the S1 fix in `atomsort/v5/planner.py` (after commit 0f0d53d), v5 raised an error whenever its selector picked the lr1 or Tetris for such a target (our implementations of both handle only rectangles), i.e. on slow timings.
 
 ## 1. Named hardware presets (held-out, N = 46)
 
@@ -280,40 +280,40 @@ Win / tie / loss of v5 vs the best PSCA variant per timing (6 cells each): spec 
 
 ## 6. Non-rectangular targets (N = 46, p = 0.55, 30 new arrays per shape, seeds 320000+)
 
-Mean charged loss (atoms). "err" = the planner raised an error on that many arrays (it cannot plan the shape); "unfilled" = noiseless plan leaves holes. `v5core` = v5 without its S1 selector (T2 + S2 core only).
+Mean charged loss (atoms). "err" = the planner raised an error on that many arrays; "not implemented" = our implementations of Tetris (and lr1) handle only rectangular targets. This is a limitation of our two-phase code, not of the Tetris algorithm, which is not restricted to rectangles, so no Tetris result exists for these shapes; "unfilled" = noiseless plan leaves holes. `v5core` = v5 without its S1 selector (T2 + S2 core only).
 
 | timing | model | target | v5 | v5core | psca | psca-dop7 | psca-multi | psca-repair | psca-multi-repair | tetris | tetris-repair | hungarian |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | spec | U | square28 | 15.7 | 15.6 | 22.8 | 22.9 | 16.9 | 22.8 | 16.9 | 18.9 | 18.9 | 29.5 |
 | spec | U | rect20x40 | 12.1 | 12.1 | 24.9 | 24.9 | 13.1 | 24.9 | 13.1 | 21.7 | 21.7 | 27.6 |
-| spec | U | zones2 | 13.2 | 13.2 | 20.6 | 20.7 | 14.5 | 20.6 | 14.5 | cannot plan | cannot plan | 21.8 |
-| spec | U | ring | 10.3 | 10.3 | 32.3 | 32.4 | 17.5 | 32.3 | 17.5 | cannot plan | cannot plan | 16.6 |
-| spec | U | checker | 5.0 | 5.0 | 22.9 | 22.9 | 5.4 | 22.9 | 5.4 | cannot plan | cannot plan | 5.0 |
+| spec | U | zones2 | 13.2 | 13.2 | 20.6 | 20.7 | 14.5 | 20.6 | 14.5 | not implemented | not implemented | 21.8 |
+| spec | U | ring | 10.3 | 10.3 | 32.3 | 32.4 | 17.5 | 32.3 | 17.5 | not implemented | not implemented | 16.6 |
+| spec | U | checker | 5.0 | 5.0 | 22.9 | 22.9 | 5.4 | 22.9 | 5.4 | not implemented | not implemented | 5.0 |
 | spec | P | square28 | 14.3 | 14.3 | 20.1 | 20.8 | 14.8 | 20.1 | 14.8 | 16.9 | 16.9 | 29.5 |
 | spec | P | rect20x40 | 10.9 | 10.9 | 21.2 | 22.0 | 11.4 | 21.2 | 11.4 | 18.8 | 18.8 | 27.7 |
-| spec | P | zones2 | 13.2 | 13.2 | 17.8 | 18.6 | 12.7 | 17.8 | 12.7 | cannot plan | cannot plan | 21.8 |
-| spec | P | ring | 10.3 | 10.3 | 28.3 | 29.3 | 15.5 | 28.3 | 15.5 | cannot plan | cannot plan | 16.5 |
-| spec | P | checker | 5.0 | 5.0 | 19.2 | 20.0 | 4.8 | 19.2 | 4.8 | cannot plan | cannot plan | 5.0 |
+| spec | P | zones2 | 13.2 | 13.2 | 17.8 | 18.6 | 12.7 | 17.8 | 12.7 | not implemented | not implemented | 21.8 |
+| spec | P | ring | 10.3 | 10.3 | 28.3 | 29.3 | 15.5 | 28.3 | 15.5 | not implemented | not implemented | 16.5 |
+| spec | P | checker | 5.0 | 5.0 | 19.2 | 20.0 | 4.8 | 19.2 | 4.8 | not implemented | not implemented | 5.0 |
 | darmstadt | U | square28 | 23.7 | 23.3 | 36.1 | 36.3 | 25.5 | 36.1 | 25.5 | 27.3 | 27.3 | 56.5 |
 | darmstadt | U | rect20x40 | 21.0 | 17.3 | 40.6 | 40.6 | 20.2 | 40.6 | 20.2 | 34.1 | 34.1 | 52.9 |
-| darmstadt | U | zones2 | 25.7 | 25.7 | 32.9 | 33.0 | 22.3 | 32.9 | 22.3 | cannot plan | cannot plan | 42.0 |
-| darmstadt | U | ring | 20.1 | 20.1 | 51.0 | 51.4 | 26.6 | 51.0 | 26.6 | cannot plan | cannot plan | 31.9 |
-| darmstadt | U | checker | 10.4 | 10.4 | 39.0 | 39.0 | 9.0 | 39.0 | 9.0 | cannot plan | cannot plan | 9.9 |
+| darmstadt | U | zones2 | 25.7 | 25.7 | 32.9 | 33.0 | 22.3 | 32.9 | 22.3 | not implemented | not implemented | 42.0 |
+| darmstadt | U | ring | 20.1 | 20.1 | 51.0 | 51.4 | 26.6 | 51.0 | 26.6 | not implemented | not implemented | 31.9 |
+| darmstadt | U | checker | 10.4 | 10.4 | 39.0 | 39.0 | 9.0 | 39.0 | 9.0 | not implemented | not implemented | 9.9 |
 | darmstadt | P | square28 | 17.2 | 16.7 | 22.3 | 25.6 | 15.7 | 22.3 | 15.7 | 18.1 | 18.1 | 56.4 |
 | darmstadt | P | rect20x40 | 18.0 | 11.8 | 23.0 | 26.8 | 12.3 | 23.0 | 12.3 | 20.2 | 20.2 | 53.0 |
-| darmstadt | P | zones2 | 22.1 | 22.1 | 19.3 | 22.9 | 13.6 | 19.3 | 13.6 | cannot plan | cannot plan | 42.0 |
-| darmstadt | P | ring | 17.1 | 17.1 | 31.6 | 36.3 | 16.7 | 31.6 | 16.7 | cannot plan | cannot plan | 31.8 |
-| darmstadt | P | checker | 6.9 | 6.9 | 20.9 | 24.6 | 5.4 | 20.9 | 5.4 | cannot plan | cannot plan | 9.9 |
+| darmstadt | P | zones2 | 22.1 | 22.1 | 19.3 | 22.9 | 13.6 | 19.3 | 13.6 | not implemented | not implemented | 42.0 |
+| darmstadt | P | ring | 17.1 | 17.1 | 31.6 | 36.3 | 16.7 | 31.6 | 16.7 | not implemented | not implemented | 31.8 |
+| darmstadt | P | checker | 6.9 | 6.9 | 20.9 | 24.6 | 5.4 | 20.9 | 5.4 | not implemented | not implemented | 9.9 |
 | barredo | U | square28 | 37.1 | 37.9 | 58.1 | 58.5 | 41.0 | 58.1 | 41.0 | 42.2 | 42.2 | 95.8 |
 | barredo | U | rect20x40 | 42.6 | 26.9 | 68.0 | 68.1 | 33.2 | 68.0 | 33.2 | 55.1 | 55.1 | 90.0 |
-| barredo | U | zones2 | 47.6 | 47.6 | 53.9 | 54.1 | 35.8 | 53.9 | 35.8 | cannot plan | cannot plan | 71.6 |
-| barredo | U | ring | 37.3 | 37.3 | 82.3 | 83.3 | 41.9 | 82.3 | 41.9 | cannot plan | cannot plan | 54.5 |
-| barredo | U | checker | 18.1 | 18.1 | 65.9 | 66.0 | 14.6 | 65.9 | 14.6 | cannot plan | cannot plan | 16.8 |
+| barredo | U | zones2 | 47.6 | 47.6 | 53.9 | 54.1 | 35.8 | 53.9 | 35.8 | not implemented | not implemented | 71.6 |
+| barredo | U | ring | 37.3 | 37.3 | 82.3 | 83.3 | 41.9 | 82.3 | 41.9 | not implemented | not implemented | 54.5 |
+| barredo | U | checker | 18.1 | 18.1 | 65.9 | 66.0 | 14.6 | 65.9 | 14.6 | not implemented | not implemented | 16.8 |
 | barredo | P | square28 | 20.1 | 21.3 | 26.4 | 34.3 | 17.6 | 26.4 | 17.6 | 20.3 | 20.3 | 95.7 |
 | barredo | P | rect20x40 | 20.6 | 13.7 | 26.6 | 36.1 | 14.2 | 26.6 | 14.2 | 23.1 | 23.1 | 90.1 |
-| barredo | P | zones2 | 35.8 | 35.8 | 22.1 | 31.0 | 15.5 | 22.1 | 15.5 | cannot plan | cannot plan | 71.5 |
-| barredo | P | ring | 28.0 | 28.0 | 37.5 | 49.0 | 18.9 | 37.5 | 18.9 | cannot plan | cannot plan | 54.4 |
-| barredo | P | checker | 10.2 | 10.2 | 24.1 | 33.0 | 6.5 | 24.1 | 6.5 | cannot plan | cannot plan | 16.8 |
+| barredo | P | zones2 | 35.8 | 35.8 | 22.1 | 31.0 | 15.5 | 22.1 | 15.5 | not implemented | not implemented | 71.5 |
+| barredo | P | ring | 28.0 | 28.0 | 37.5 | 49.0 | 18.9 | 37.5 | 18.9 | not implemented | not implemented | 54.4 |
+| barredo | P | checker | 10.2 | 10.2 | 24.1 | 33.0 | 6.5 | 24.1 | 6.5 | not implemented | not implemented | 16.8 |
 
-Errors: PSCA 0, v5 0 of 900 (array, timing) cases. v5's selector now uses its core planner whenever the target is not a full rectangle (lr1 and Tetris plan only rectangles); before that fix (commit 0f0d53d) v5 raised an error in those cases. `v5core` = v5 without the selector, for comparison.
+Errors: PSCA 0, v5 0 of 900 (array, timing) cases. v5's selector now uses its core planner whenever the target is not a full rectangle (our lr1 and Tetris implementations handle only rectangles); before that fix (commit 0f0d53d) v5 raised an error in those cases. `v5core` = v5 without the selector, for comparison.
 

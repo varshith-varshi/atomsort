@@ -15,7 +15,7 @@ that sequence as an AOD RF tone schedule (JSON/CSV). Everything is **simulation-
 - Fill success within 3 imaging rounds is not significantly different from the best reference (point estimates −0.07 to +0.10).
 - **Imaging errors** (0.3% per site): success 10% → 47%, and collision losses −95%, with the Bayes tracker.
 - **Single-tweezer machines:** 30–60% lower loss than Hungarian, lr1 or Tetris sequencing, with planning time 30–55 ms instead of 0.6–2 s.
-- **Arbitrary or zoned targets** (rings, checkerboards, multiple zones): supported. The Tetris and lr1 baselines are not.
+- **Arbitrary or zoned targets** (rings, checkerboards, multiple zones): supported. Our Tetris and lr1 implementations handle only rectangles (a limitation of our code, not of the Tetris algorithm).
 - **Continuous reloading** (repair and refill instead of re-sorting): ≈1.8× more defect-free arrays per second under the stated assumptions.
 
 **Where it is NOT better (honest limits).**

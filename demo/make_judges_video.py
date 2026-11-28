@@ -227,7 +227,7 @@ def main():
         scene_versus(writer, fig)
         scene_closed_loop(writer, fig)
         card(writer, fig, "Results (1200 unseen arrays)", [
-            ("Atoms lost by AtomSort v5 relative to the best of 17 published planners (loading 0.5 to 0.6)", "white", 26),
+            ("Atoms lost by AtomSort v5 relative to the best of 17 reference planners (loading 0.5 to 0.6)", "white", 26),
             (f"fast hardware:          U {h[('spec', 'U')][0]:+.0f} … {h[('spec', 'U')][1]:+.0f} %     P {h[('spec', 'P')][0]:+.0f} … {h[('spec', 'P')][1]:+.0f} %", MINT, 28),
             (f"Darmstadt-like:         U {h[('darmstadt', 'U')][0]:+.0f} … {h[('darmstadt', 'U')][1]:+.0f} %     P {h[('darmstadt', 'P')][0]:+.0f} … {h[('darmstadt', 'P')][1]:+.0f} %", MINT, 28),
             (f"slow (Barredo 2016):    U {h[('barredo', 'U')][0]:+.0f} … {h[('barredo', 'U')][1]:+.0f} %     P {h[('barredo', 'P')][0]:+.0f} … {h[('barredo', 'P')][1]:+.0f} %", MINT, 28),
