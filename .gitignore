@@ -15,3 +15,6 @@ paper/*.out
 paper/*.blg
 paper/mainNotes.bib
 paper/arxiv_bundle.tar.gz
+
+# organisers' Build 2036 template (not ours to redistribute); needed only by submission/build_deck.py
+submission/Build2036_template.pptx

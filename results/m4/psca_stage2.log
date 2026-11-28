@@ -1,0 +1,25 @@
+idle start Sat Nov 28 06:21:57 PM IST 2026 1.88 1.99 2.57 3/3433 1928607
+  heldout U done (108s, load (3.51, 2.57, 2.72))
+  heldout P done (147s, load (3.11, 2.58, 2.72))
+wrote heldout {'start': 'Sat Nov 28 18:21:58 2026', 'load_start': (1.88, 1.99, 2.57), 'cpu': 'x86_64', 'python': '3.12.3', 'reps': 3, 'method': 'median of reps, perf_counter around each planner call, 1 process, after warm-up', 'end': 'Sat Nov 28 18:24:25 2026', 'load_end': (3.11, 2.58, 2.72), 'seconds': 147.46195006370544}
+  scaling U done (142s, load (3.35, 2.87, 2.81))
+  scaling P done (175s, load (3.03, 2.85, 2.81))
+wrote scaling {'start': 'Sat Nov 28 18:24:25 2026', 'load_start': (3.11, 2.58, 2.72), 'cpu': 'x86_64', 'python': '3.12.3', 'reps': 3, 'method': 'median of reps, perf_counter around each planner call, 1 process, after warm-up', 'end': 'Sat Nov 28 18:27:20 2026', 'load_end': (3.03, 2.85, 2.81), 'seconds': 174.8737461566925}
+  targets U done (55s, load (3.5, 3.01, 2.87))
+  targets P done (108s, load (3.31, 3.07, 2.89))
+wrote targets {'start': 'Sat Nov 28 18:27:20 2026', 'load_start': (3.03, 2.85, 2.81), 'cpu': 'x86_64', 'python': '3.12.3', 'reps': 3, 'method': 'median of reps, perf_counter around each planner call, 1 process, after warm-up', 'end': 'Sat Nov 28 18:29:08 2026', 'load_end': (3.31, 3.07, 2.89), 'seconds': 107.64901661872864}
+idle done Sat Nov 28 06:29:08 PM IST 2026 3.31 3.07 2.89 1/3436 1943951
+  10/120 (65s)
+  20/120 (116s)
+  30/120 (160s)
+  40/120 (194s)
+  50/120 (225s)
+  60/120 (249s)
+  70/120 (280s)
+  80/120 (306s)
+  90/120 (329s)
+  100/120 (351s)
+  110/120 (368s)
+  120/120 (379s)
+wrote psca_closedloop.csv
+STAGE2_DONE

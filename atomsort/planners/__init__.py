@@ -14,6 +14,7 @@ Ours:
 """
 from .base import REGISTRY, register, get_planner  # noqa: F401
 from . import planners as _planners  # noqa: F401  (registers everything)
+from . import psca as _psca  # noqa: F401  (PSCA reference, Tian et al. 2023)
 
 
 def load_all():

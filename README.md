@@ -76,7 +76,15 @@ within ±0.9 points. Loading p = 0.5 / 0.55 / 0.6. Source: `results/m3/M3_FIXES_
 | Barredo 2016-like (300 µs, 80 m/s²) | −12.5 / −12.9 / −17.4 % | −2.3 / −2.0 / −10.4 % |
 
 Across all 192 timing settings swept × 3 loading values × 2 move models, v5 has a lower charged loss than the best
-reference in every cell (576/576 per model). The frozen v4 planner lost in 211 of the 576 P-model cells.
+of these 17 references in every cell (576/576 per model). The frozen v4 planner lost in 211 of the 576 P-model cells.
+
+**Reference #18: PSCA (Tian et al., PRApplied 19, 034048 (2023)), added after the v5 results above** — same instances,
+seeds and metric (`results/m4/PSCA_BENCHMARK.md`; implementation and paper reproduction in `atomsort/planners/psca.py`,
+`results/m4/PSCA_REPRODUCTION.md`, `DEVIATIONS.md`). The paper-faithful PSCA (DOP 7) loses to v5 in every setting
+(v5 −28 to −49 %). But a looser, minimal-transfer reading of PSCA (`psca-multi`) is a stronger reference than Tetris:
+in the **P model v5 wins only 226 of 576 timing cells, ties 20 and loses 330** (by up to 13 %, mostly at loading
+≤ 0.55 and on slow timings), and above ~2700 atoms it loses in most P-model cells (by up to 23 %). In the U model v5
+wins 560 of 576. So the "every cell" statement above holds only against the original 17 references.
 
 **Limitations (read before quoting):**
 - Simulation only; loss and time models are literature-based approximations (`PARAMETERS.md`). Heating build-up and

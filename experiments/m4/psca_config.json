@@ -1,0 +1,22 @@
+{
+  "_doc": "PSCA reference benchmark (Tian et al. 2023). Instances: held-out = the M3 new held-out set (experiments/m3/config.json, seeds 300000+, 200/cell); scaling = the M3 held-out scaling set (seeds 310000+, 30/cell); targets = new seeds 320000+ (never used before). Nothing is tuned on these data; v5 is frozen. 'psca' = paper-calibrated reading (one transfer per row sort, exact column balance, results/m4/PSCA_REPRODUCTION.md); 'psca-multi' = every transfer a row allows (fewer moves). '-dopK' = degree of parallelism K (no suffix = unlimited). Every variant is also run with our batched repair ('-repair'), as was done for Tetris.",
+  "variants": {
+    "heldout": ["psca", "psca-dop2", "psca-dop4", "psca-dop7", "psca-dop10", "psca-dop15", "psca-dop20",
+                "psca-multi", "psca-multi-dop2", "psca-multi-dop4", "psca-multi-dop7", "psca-multi-dop10", "psca-multi-dop15", "psca-multi-dop20"],
+    "scaling": ["psca", "psca-dop7", "psca-dop20", "psca-multi", "psca-multi-dop7", "psca-multi-dop20"],
+    "targets": ["psca", "psca-dop7", "psca-multi", "tetris", "tetris-repair", "hungarian"]
+  },
+  "targets": {
+    "p": 0.55, "seeds": 30, "seed_offset": 320000,
+    "shapes": {"square28": ["centered_rect", [28, 28]],
+               "rect20x40": ["centered_rect", [20, 40]],
+               "zones2": ["zones", [[4, 4, 12, 38], [26, 4, 12, 38]]],
+               "ring": ["ring", [34, 18]],
+               "checker": ["checkerboard", [36, 36]]}
+  },
+  "paper_preset": {"name": "psca_paper", "ramp_us": 60, "a_max": 1.0e9, "v_max": 0.13, "shape": "bangbang",
+                   "spacing_um": 4.49, "tau_s": 33.0, "imaging_survival": 0.9955,
+                   "source": "Tian et al. 2023: 60 us ramps, constant 130 um/ms transport (a_max huge = constant velocity), 4.49 um pitch, tau = 33(1) s, 99.55(1) % survival per image. Optional extra preset; our three presets are unchanged."},
+  "named_report": ["spec", "darmstadt", "barredo"],
+  "tau_s": 30.0
+}

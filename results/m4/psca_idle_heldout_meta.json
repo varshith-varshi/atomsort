@@ -1,0 +1,19 @@
+{
+ "start": "Sat Nov 28 18:21:58 2026",
+ "load_start": [
+  1.88,
+  1.99,
+  2.57
+ ],
+ "cpu": "x86_64",
+ "python": "3.12.3",
+ "reps": 3,
+ "method": "median of reps, perf_counter around each planner call, 1 process, after warm-up",
+ "end": "Sat Nov 28 18:24:25 2026",
+ "load_end": [
+  3.11,
+  2.58,
+  2.72
+ ],
+ "seconds": 147.46195006370544
+}
