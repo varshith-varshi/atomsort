@@ -12,20 +12,21 @@ from experiments.m3.gen_candidates import instance
 HERE = os.path.dirname(__file__)
 SEEDS = json.load(open(os.path.join(HERE, "..", "seedsets.json")))
 TEST = SEEDS["v6_test"]
+TESTS = {"test": SEEDS["v6_test"], "test2": SEEDS.get("v6_test2", SEEDS["v6_test"])}
 SHAPES = ["square28", "rect20x40", "zones2", "ring", "checker"]
 SCALING_N = [46, 71, 100, 141, 173, 200]      # ~1k, 2.5k, 5k, 10k, 15k, 20k atoms at p = 0.5
 
 
-def _scaling_seeds(N):
-    return TEST["scaling"]["seeds_per_cell"][str(N)]
+def _scaling_seeds(N, which="test"):
+    return TESTS[which]["scaling"]["seeds_per_cell"][str(N)]
 
 
 def jobs(which, what):
     """List of (what, model, N, p, seed, shape)."""
     out = []
     if what == "heldout":
-        off = 300000 if which == "dev" else TEST["heldout_N46"]["seed_min"]
-        n = 200 if which == "dev" else TEST["heldout_N46"]["seeds_per_cell"]
+        off = 300000 if which == "dev" else TESTS[which]["heldout_N46"]["seed_min"]
+        n = 200 if which == "dev" else TESTS[which]["heldout_N46"]["seeds_per_cell"]
         for m in "UP":
             for p in (0.5, 0.55, 0.6):
                 out += [(what, m, 46, p, off + s, None) for s in range(n)]
@@ -36,11 +37,11 @@ def jobs(which, what):
                     for p in (0.5, 0.55, 0.6):
                         out += [(what, m, N, p, 310000 + s, None) for s in range(30)]
         else:
-            off = TEST["scaling"]["seed_min"]
+            off = TESTS[which]["scaling"]["seed_min"]
             for N in sorted(SCALING_N, reverse=True):
                 for m in "UP":
-                    for p in TEST["scaling"]["p"]:
-                        out += [(what, m, N, p, off + s, None) for s in range(_scaling_seeds(N))]
+                    for p in TESTS[which]["scaling"]["p"]:
+                        out += [(what, m, N, p, off + s, None) for s in range(_scaling_seeds(N, which))]
     elif what == "frontier":                      # dev only: 10k-20k atoms for tuning in the target range
         assert which == "dev"
         for N in (200, 173, 141):
@@ -48,8 +49,8 @@ def jobs(which, what):
                 for p in (0.5, 0.55, 0.6):
                     out += [(what, m, N, p, 530000 + s, None) for s in range(10)]
     elif what == "targets":
-        off = 320000 if which == "dev" else TEST["targets"]["seed_min"]
-        n = 30 if which == "dev" else TEST["targets"]["seeds_per_shape"]
+        off = 320000 if which == "dev" else TESTS[which]["targets"]["seed_min"]
+        n = 30 if which == "dev" else TESTS[which]["targets"]["seeds_per_shape"]
         for m in "UP":
             for sh in SHAPES:
                 out += [(what, m, 46, 0.55, off + s, sh) for s in range(n)]

@@ -31,7 +31,9 @@ def load_policy(path=None):
     if path is not None:
         return json.load(open(path))
     if _POL is None:
-        _POL = json.load(open(os.path.join(HERE, "policy.json")))
+        # ATOMSORT_V6_POLICY selects another frozen policy file (used to evaluate test set 1 with the round-1 policy
+        # and test set 2 with the round-2 policy while both evaluations ran); default: the shipped policy.json
+        _POL = json.load(open(os.environ.get("ATOMSORT_V6_POLICY", os.path.join(HERE, "policy.json"))))
     return _POL
 
 
@@ -44,6 +46,8 @@ def is_rect(target):
 
 
 def decide(feat, rect, pol, v5pol):
+    """Round-2 rule (policy "_version": 2): thresholds on kappa and n_atoms depend on the loading fraction
+    f = n_atoms / n_sites (feat["fill"], from the image). Round-1 policies (no "_version") use one threshold each."""
     p = pol[feat["model"]]
     if feat["model"] == "U" and feat["n_atoms"] <= _inf(p["n_eng"]):
         lp = "lp2"
@@ -54,9 +58,15 @@ def decide(feat, rect, pol, v5pol):
     if not rect:
         return (lp, "non-rectangular target, kappa >= k_shape") if feat["kappa"] >= _inf(p["k_shape"]) else \
             ("core", "non-rectangular target, kappa < k_shape")
-    if feat["n_atoms"] >= _inf(p["n_big"]):
+    if pol.get("_version", 1) >= 2:
+        hi = feat["fill"] >= p["f_split"]
+        n_big = _inf(p["n_big_hi"] if hi else p["n_big_lo"])
+        k_lp = _inf(p["k_lp_hi"] if hi else p["k_lp_lo"])
+    else:
+        n_big, k_lp = _inf(p["n_big"]), _inf(p["k_lp"])
+    if feat["n_atoms"] >= n_big:
         return lp, "n_atoms >= n_big"
-    if feat["kappa"] >= _inf(p["k_lp"]):
+    if feat["kappa"] >= k_lp:
         return lp, "kappa >= k_lp"
     g = gate_choice(feat, v5pol)
     if g == "tetris":

@@ -29,6 +29,11 @@ HERE = os.path.dirname(__file__)
 OUT = os.path.join(HERE, "..", "..", "results", "m6")
 CFGS = {m: V2Config(uniform_displacement=(m == "U")) for m in "UP"}
 NUM = {}
+SET = "test"                       # "test" = test set 1 (round-1 policy), "test2" = test set 2 (final); set by --set
+
+
+def tag():
+    return "_test1" if SET == "test" else ""
 REFS_H = ["tetris", "tetris-repair", "tetris-rr3", "endres", "shuttle", "hungarian", "psca-multi"]
 REFS_S = ["tetris", "tetris-repair", "psca-multi"]
 
@@ -38,9 +43,9 @@ def wtl(lo, hi):
 
 
 def load(what):
-    res = pickle.load(open(os.path.join(OUT, f"test_{what}.pkl"), "rb"))["results"]
+    res = pickle.load(open(os.path.join(OUT, f"{SET}_{what}.pkl"), "rb"))["results"]
     T = {}
-    for r in csv.DictReader(open(os.path.join(OUT, f"idle_test_{what}_full.csv"))):
+    for r in csv.DictReader(open(os.path.join(OUT, f"idle_{SET}_{what}_full.csv"))):
         key = (r["model"], int(r["N"]), float(r["p"]), int(r["seed"]), r["shape"] or None)
         T[key] = {k: float(v) for k, v in r.items() if k not in ("model", "N", "p", "seed", "shape") and v not in ("", "nan")}
     return res, T
@@ -116,8 +121,9 @@ def heldout(pol5, pol6):
             rows.append(row)
             if prof.name in named:
                 named_rows.append(dict(row, V={n: V[n].mean(0) for n in V}))
-    with open(os.path.join(OUT, "v6_heldout_grid.csv"), "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+    with open(os.path.join(OUT, f"v6_heldout_grid{tag()}.csv"), "w", newline="") as fh:
+        keys = list(dict.fromkeys(k for r in rows for k in r))
+        w = csv.DictWriter(fh, fieldnames=keys); w.writeheader(); w.writerows(rows)
     return rows, named_rows, picks
 
 
@@ -167,10 +173,13 @@ def scaling(pol5, pol6):
                             "speedup_med": float(np.median(sp)), "speedup_lo": float(np.percentile(bs, 2.5)),
                             "speedup_hi": float(np.percentile(bs, 97.5))})
             row["ttfm_ms"] = float(np.nanmedian(ttfm))
+            for n in ("psca-multi", "tetris", "tetris-repair"):
+                row[f"ms|{n}"] = float(np.median([T[key_of(r)][n] for r in rs if n in T[key_of(r)]]))
             row["lp3flat_ms"] = float(np.median([T[key_of(r)]["lp3flat"] for r in rs]))
             rows.append(row)
-    with open(os.path.join(OUT, "v6_scaling_grid.csv"), "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+    with open(os.path.join(OUT, f"v6_scaling_grid{tag()}.csv"), "w", newline="") as fh:
+        keys = list(dict.fromkeys(k for r in rows for k in r))
+        w = csv.DictWriter(fh, fieldnames=keys); w.writeheader(); w.writerows(rows)
     return rows
 
 
@@ -237,19 +246,25 @@ def ablation():
     return out
 
 
-def main():
+def main(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--set", choices=["test", "test2"], default="test")
+    a = ap.parse_args(argv)
+    global SET
+    SET = a.set
     pol5, pol6 = load_v5(), load_v6()
     H, Hn, picks = heldout(pol5, pol6)
     S = scaling(pol5, pol6)
     G = targets(pol5, pol6)
     A = ablation()
-    pickle.dump(dict(H=H, Hn=Hn, picks=picks, S=S, G=G, A=A), open(os.path.join(OUT, "v6_report_data.pkl"), "wb"))
+    pickle.dump(dict(H=H, Hn=Hn, picks=picks, S=S, G=G, A=A), open(os.path.join(OUT, f"v6_report_data{tag()}.pkl"), "wb"))
     print("data written; tables in write_md()")
     write_md()
 
 
 def write_md():
-    D = pickle.load(open(os.path.join(OUT, "v6_report_data.pkl"), "rb"))
+    D = pickle.load(open(os.path.join(OUT, f"v6_report_data{tag()}.pkl"), "rb"))
     from experiments.m6.report_md import render
     render(D, OUT, NUM)
 

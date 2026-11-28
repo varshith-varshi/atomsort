@@ -17,13 +17,14 @@ def _fit(x, y):
     return float(c[0]), float(math.sqrt(s2 * np.linalg.inv(A.T @ A)[0, 0]))
 
 
-def render(D, OUT, NUM):
+def render(D, OUT, NUM, tag=""):
     H, Hn, picks, S, G, A = D["H"], D["Hn"], D["picks"], D["S"], D["G"], D["A"]
     CL = None
-    clp = os.path.join(OUT, "v6_closedloop.md")
+    clp = os.path.join(OUT, f"v6_closedloop{tag}.md")
     if os.path.exists(clp):
         CL = open(clp).read()
-    L = ["# AtomSort v6 — final benchmark on the NEW test set (1k–20k atoms)", "",
+    L = [("# AtomSort v6 — TEST SET 1 (round-1 selector; the run that revealed the selector issue)" if tag else
+          "# AtomSort v6 — final benchmark on TEST SET 2 (1k–20k atoms)"), "",
          "Scope: arrays of ~1,000 to ~20,000 atoms, the frontier of current experiments; design choices were optimised for "
          "10k–20k. All numbers below come from the TEST seeds (`experiments/seedsets.json` → `v6_test`, registered before "
          "any v6 run and not looked at during development). v6 was developed and tuned only on the DEV sets (the former "
@@ -152,6 +153,6 @@ def render(D, OUT, NUM):
     if tl:
         L.append("Non-rectangular targets where psca-multi is better: " + "; ".join(
             f"{r['model']} {r['timing']} {r['shape']} ({r['psca|rel']:+.1f} %)" for r in tl) + ".")
-    open(os.path.join(OUT, "V6_BENCHMARK.md"), "w").write("\n".join(L) + "\n")
-    json.dump(NUM, open(os.path.join(OUT, "v6_numbers.json"), "w"), indent=0, sort_keys=True)
+    open(os.path.join(OUT, f"V6_BENCHMARK{tag}.md"), "w").write("\n".join(L) + "\n")
+    json.dump(NUM, open(os.path.join(OUT, f"v6_numbers{tag}.json"), "w"), indent=0, sort_keys=True)
     print("\n".join(L[:40]))

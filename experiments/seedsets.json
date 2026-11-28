@@ -65,7 +65,7 @@
   }
  },
  "v6_test": {
-  "status": "v6 FINAL numbers only; created 2026-11-28 BEFORE any v6 run on them; not looked at during development",
+  "status": "v6 FINAL numbers only; created 2026-11-28 BEFORE any v6 run on them; not looked at during development | used once (test set 1, round-1 selector); reported as the run that revealed the selector issue",
   "heldout_N46": {
    "seed_min": 400000,
    "seeds_per_cell": 200,
@@ -99,6 +99,52 @@
   },
   "targets": {
    "seed_min": 420000,
+   "seeds_per_shape": 30,
+   "p": 0.55,
+   "shapes": [
+    "square28",
+    "rect20x40",
+    "zones2",
+    "ring",
+    "checker"
+   ]
+  },
+  "generator": "same as M3 (experiments.m3.gen_candidates.instance) for heldout/scaling; same as M4 targets"
+ },
+ "v6_test2": {
+  "status": "v6 TEST SET 2 (final numbers): created 2026-11-29 after test set 1 revealed the round-1 selector issue and BEFORE the round-2 policy was evaluated on anything; never used for development or tuning",
+  "heldout_N46": {
+   "seed_min": 600000,
+   "seeds_per_cell": 200,
+   "cells": "models U,P x p 0.5,0.55,0.6, ratio 0.6"
+  },
+  "scaling": {
+   "seed_min": 610000,
+   "N": [
+    46,
+    71,
+    100,
+    141,
+    173,
+    200
+   ],
+   "atoms_at_p0.5": "1k, 2.5k, 5k, 10k, 15k, 20k",
+   "seeds_per_cell": {
+    "46": 30,
+    "71": 30,
+    "100": 30,
+    "141": 20,
+    "173": 15,
+    "200": 12
+   },
+   "p": [
+    0.5,
+    0.55,
+    0.6
+   ]
+  },
+  "targets": {
+   "seed_min": 620000,
    "seeds_per_shape": 30,
    "p": 0.55,
    "shapes": [

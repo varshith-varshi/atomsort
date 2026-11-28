@@ -22,6 +22,11 @@ from experiments.m3.closedloop_check import loop, IMAGING, PROFS
 from experiments.m6.sets import jobs, make_instance
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "results", "m6")
+SET = "test"                       # "test" (test set 1) or "test2"; set by --set
+
+
+def _tag():
+    return "_test1" if SET == "test" else ""
 PLANNERS = ["v6", "v5", "psca-multi", "tetris", "tetris-repair"]
 
 
@@ -35,9 +40,11 @@ def fn_for(name, prof):
 
 
 def run(job):
-    model, p, seed, reps = job
+    model, p, seed, reps, which = job
     occ, tgt = make_instance("heldout", model, 46, p, seed, None)
     named = profiles()[1]
+    global SET
+    SET = which
     out = []
     for pn in PROFS:
         prof = named[pn]
@@ -53,9 +60,9 @@ def run(job):
 
 
 def report():
-    rows = list(csv.DictReader(open(os.path.join(OUT, "v6_closedloop.csv"))))
+    rows = list(csv.DictReader(open(os.path.join(OUT, f"v6_closedloop{_tag()}.csv"))))
     idle = {}
-    for r in csv.DictReader(open(os.path.join(OUT, "idle_test_heldout_full.csv"))):
+    for r in csv.DictReader(open(os.path.join(OUT, f"idle_{SET}_heldout_full.csv"))):
         idle[(r["model"], float(r["p"]), int(r["seed"]))] = r
     G = defaultdict(lambda: defaultdict(dict))
     for r in rows:
@@ -89,7 +96,7 @@ def report():
         L.append(f"| {k[0]} | {k[1]} | {k[2]} | {rel('v5')} | {rel('psca-multi')} | {rel(bt)} | "
                  f"{succ('v6').mean():.2f} / {succ('v5').mean():.2f} / {succ('psca-multi').mean():.2f} / {succ(bt).mean():.2f} | "
                  f"{sd('psca-multi')} | {sd('v5')} |")
-    open(os.path.join(OUT, "v6_closedloop.md"), "w").write("\n".join(L) + "\n")
+    open(os.path.join(OUT, f"v6_closedloop{_tag()}.md"), "w").write("\n".join(L) + "\n")
     print("\n".join(L))
 
 
@@ -99,18 +106,21 @@ def main(argv=None):
     ap.add_argument("--seeds", type=int, default=20)
     ap.add_argument("--reps", type=int, default=10)
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--set", choices=["test", "test2"], default="test")
     a = ap.parse_args(argv)
+    global SET
+    SET = a.set
     if a.report:
         return report()
-    js = [(m, p, seed, a.reps) for (_, m, N, p, seed, _) in jobs("test", "heldout")
-          if seed < jobs("test", "heldout")[0][4] + a.seeds]
+    js = [(m, p, seed, a.reps, SET) for (_, m, N, p, seed, _) in jobs(SET, "heldout")
+          if seed < jobs(SET, "heldout")[0][4] + a.seeds]
     rows, t0 = [], time.time()
     with Pool(a.procs) as pool:
         for k, r in enumerate(pool.imap_unordered(run, js)):
             rows += r
             if (k + 1) % 20 == 0:
                 print(f"  {k + 1}/{len(js)} ({time.time() - t0:.0f}s)", flush=True)
-    with open(os.path.join(OUT, "v6_closedloop.csv"), "w", newline="") as fh:
+    with open(os.path.join(OUT, f"v6_closedloop{_tag()}.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     report()
 

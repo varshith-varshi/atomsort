@@ -30,7 +30,7 @@ OUT = os.path.join(os.path.dirname(__file__), "..", "..", "results", "m6")
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", choices=["dev", "test"], required=True)
+    ap.add_argument("--set", choices=["dev", "test", "test2"], required=True)
     ap.add_argument("--what", required=True)
     ap.add_argument("--reps", type=int, default=3)
     ap.add_argument("--no-e2e", action="store_true")

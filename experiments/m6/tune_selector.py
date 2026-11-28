@@ -77,7 +77,7 @@ def items():
             ref = dict(v5=E(a["cands"][core[0] if g == "core" else g], (core[1] if g == "core" else t[g]) + gate),
                        psca=E(ps[key]["cands"]["psca-multi"], t["psca-multi"]),
                        tetris=E(a["cands"]["tetris"], t["tetris"]))
-            out.append(dict(set="heldout", model=key[0], seed=key[2], prof=prof.name, kappa=k, n_atoms=a["atoms"],
+            out.append(dict(set="heldout", model=key[0], seed=key[2], prof=prof.name, kappa=k, n_atoms=a["atoms"], N=46, p=key[1],
                             rect=True, gate=g, E=e, ref=ref))
     # ---- scaling (named timings)
     m3 = {(r["model"], r["N"], r["p"], r["seed"]): r for r in pickle.load(open(os.path.join(M3, "scaling_heldout.pkl"), "rb"))["results"]}
@@ -95,7 +95,7 @@ def items():
                      lp4=E(d["cands"]["lp4"], li["lp4"] + gate))
             ref = dict(v5=E(a["cands"][core[0] if g == "core" else g], (core[1] if g == "core" else t[g]) + gate),
                        psca=E(ps[key]["cands"]["psca-multi"], t["psca-multi"]), tetris=E(a["cands"]["tetris"], t["tetris"]))
-            out.append(dict(set="scaling", model=key[0], seed=key[3], prof=pn, kappa=k, n_atoms=a["atoms"], rect=True,
+            out.append(dict(set="scaling", model=key[0], seed=key[3], prof=pn, kappa=k, n_atoms=a["atoms"], p=key[2], rect=True,
                             gate=g, E=e, ref=ref, N=key[1]))
     # ---- targets (named timings; v5 plans per profile; 'core' = v5 without selector)
     res = pickle.load(open(os.path.join(M4, "psca_targets.pkl"), "rb"))["results"]
@@ -114,7 +114,7 @@ def items():
                      lp2=E(d["cands"]["lp2"], li["lp2"]), lp3=E(d["cands"]["lp3"], li["lp3"]), lp4=E(d["cands"]["lp4"], li["lp4"]))
             e["lr1"] = E(r["cands"][f"v5@{pn}"], t[f"v5@{pn}"]) if rect else e["core"]   # rectangles: v5 as is
             ref = dict(v5=E(r["cands"][f"v5@{pn}"], t[f"v5@{pn}"]), psca=E(r["cands"]["psca-multi"], t["psca-multi"]))
-            out.append(dict(set="targets", model=r["model"], seed=r["seed"], prof=pn, kappa=k, n_atoms=r["atoms"],
+            out.append(dict(set="targets", model=r["model"], seed=r["seed"], prof=pn, kappa=k, n_atoms=r["atoms"], N=46, p=0.55,
                             rect=rect, gate="lr1" if rect else "core", E=e, ref=ref, shape=r["shape"]))
     # ---- frontier dev set (10k-20k atoms; 4 named timings)
     fr = pickle.load(open(os.path.join(OUT, "dev_frontier.pkl"), "rb"))["results"]
@@ -134,7 +134,7 @@ def items():
             ref = dict(v5=E(a["cands"][core[0] if g == "core" else g], (core[1] if g == "core" else t[g]) + gate),
                        psca=E(a["cands"]["psca-multi"], t["psca-multi"]),
                        tetris=E(a["cands"]["tetris"], t.get("tetris", 0.0)))        # reference only, not used for tuning
-            out.append(dict(set="frontier", model=a["model"], seed=a["seed"], prof=pn, kappa=k, n_atoms=a["atoms"],
+            out.append(dict(set="frontier", model=a["model"], seed=a["seed"], prof=pn, kappa=k, n_atoms=a["atoms"], p=a["p"],
                             rect=True, gate=g, E=e, ref=ref, N=a["N"]))
     return out
 
