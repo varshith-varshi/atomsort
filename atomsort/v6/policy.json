@@ -1,0 +1,17 @@
+{
+ "U": {
+  "k_shape": 0.5,
+  "n_big": 1500,
+  "k_lp": 1,
+  "n_eng": 1500,
+  "n_orient": null
+ },
+ "P": {
+  "k_shape": 0.5,
+  "n_big": 1500,
+  "k_lp": 0.25,
+  "n_eng": 0,
+  "n_orient": null
+ },
+ "_doc": "v6 S1 parameters (experiments/m6/tune_selector.py, DEV sets only). None = infinity."
+}

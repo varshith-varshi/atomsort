@@ -105,7 +105,7 @@ def test_plan_v6_legal_every_shape_and_timing(model):
                 pl = plan_v6(occ, tgt, CFG[model], prof)
                 v = v2_validate(occ, pl.moves, CFG[model], tgt)
                 assert v["legal"], (model, name, pl.info["chosen"], v["reason"])
-                assert pl.info["chosen"] in ("core", "lr1", "lp2", "lp3")        # own planners only
+                assert pl.info["chosen"] in ("core", "lr1", "lp2", "lp3", "lp4")   # own planners only
 
 
 @pytest.mark.parametrize("model", "UP")
