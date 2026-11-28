@@ -396,7 +396,7 @@ s = S[11]
 set_title(s, "Additional details / future development")
 fut = [("Now", "P-model gap", "Learn from PSCA's minimal transfers: it beats v5 in 330 of 576 P-model settings"),
        ("Next", "Lab validation", "Calibrate loss and timing on a real AOD system; play the exported tone schedule"),
-       ("Then", "Fix known gaps", "Non-rectangular targets on slow hardware; P model above ~2 500 atoms"),
+       ("Then", "Fix known gaps", "P model above ~2 500 atoms; fill success in the closed loop on slow hardware"),
        ("Later", "QEC co-design", "Atom-loss replacement inside error-correction cycles (Stim co-simulator built)")]
 for i, (when, h, b) in enumerate(fut):
     x = 0.45 + i * 2.32

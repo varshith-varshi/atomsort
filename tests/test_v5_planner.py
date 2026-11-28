@@ -111,3 +111,29 @@ def test_property_batching_random_grids(n, p, seed, U, window):
     assert v["legal"]
     assert np.array_equal(v["final"], validate_plan(occ, base, cfg, tgt)["final"])
     assert digest(occ, out, tgt, cfg).n_handoffs == digest(occ, base, tgt, cfg).n_handoffs
+
+
+# ---- regression: S1 must not hand a non-rectangular target to a rectangle-only planner (lr1 / tetris raised
+# ValueError on rings, checkerboards and zoned targets when the gate chose them, i.e. on slow timing profiles)
+@pytest.mark.parametrize("model", ["U", "P"])
+@pytest.mark.parametrize("s1", ["gate", "all"])
+def test_plan_v5_non_rectangular_targets_on_slow_profiles(model, s1):
+    from atomsort.v4 import targets as T
+    from atomsort.v5.planner import RECT_ONLY
+    cfg = V2Config(uniform_displacement=(model == "U"))
+    shapes = [T.ring(30, 30, 22, 12), T.checkerboard(30, 30, 24, 24), T.zones(30, 30, [(2, 2, 8, 26), (18, 2, 8, 26)])]
+    for k, tgt in enumerate(shapes):
+        occ = random_occupancy(30, 0.55, np.random.default_rng([77, k]))
+        for prof in PROFS:
+            pl = plan_v5(occ, tgt, cfg, prof, s1=s1)
+            v = v2_validate(occ, pl.moves, cfg, tgt)
+            assert v["legal"] and v["filled"]
+            assert pl.info["chosen"] not in RECT_ONLY
+
+
+def test_gate_override_only_for_non_rectangles():
+    """On a rectangle the gate's choice is used unchanged (no override recorded)."""
+    cfg = V2Config(uniform_displacement=False)
+    occ, tgt = inst(30, 0.5, 3, 18)
+    for prof in PROFS:
+        assert "gate_override" not in plan_v5(occ, tgt, cfg, prof).info

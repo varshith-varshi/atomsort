@@ -1316,5 +1316,6 @@
 "sweep|psca_multi|U|win": 560.0,
 "sweep|worst_loss": 13.165686176949093,
 "targets|psca_errors": 0.0,
-"targets|v5_errors": 226.0
+"targets|v5_cases": 900.0,
+"targets|v5_errors": 0.0
 }

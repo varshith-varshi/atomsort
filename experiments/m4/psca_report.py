@@ -427,6 +427,7 @@ def targets():
     psca_err = sum(v for (n, sh), v in errs.items() if n.startswith("psca"))
     NUM["targets|psca_errors"] = psca_err
     NUM["targets|v5_errors"] = sum(v for (n, sh), v in errs.items() if n == "v5")
+    NUM["targets|v5_cases"] = len(res) * len(CONF["named_report"])
     return L, errs
 
 
@@ -474,8 +475,10 @@ def summary(rows):
          f"{int(g('cl|spec|tie'))}/{int(g('cl|spec|loss'))}, Darmstadt {int(g('cl|darmstadt|win'))}/{int(g('cl|darmstadt|tie'))}/"
          f"{int(g('cl|darmstadt|loss'))}, Barredo {int(g('cl|barredo|win'))}/{int(g('cl|barredo|tie'))}/{int(g('cl|barredo|loss'))}; "
          "v5's fill success is equal or higher in most cells.",
-         f"- **Non-rectangular targets:** PSCA plans every shape (0 errors). Shipped v5 raises an error in "
-         f"{int(g('targets|v5_errors'))} (array, timing) cases on slow timings; its core planner (`v5core`) handles them.",
+         f"- **Non-rectangular targets:** PSCA plans every shape ({int(g('targets|psca_errors'))} errors) and so does v5 "
+         f"({int(g('targets|v5_errors'))} errors in {int(g('targets|v5_cases'))} (array, timing) cases). Before the S1 fix in "
+         "`atomsort/v5/planner.py` (after commit 0f0d53d), v5 raised an error whenever its selector picked the "
+         "rectangle-only lr1 or Tetris for such a target, i.e. on slow timings.",
          ""]
     return L
 
@@ -530,10 +533,10 @@ def main():
          ["", "## 6. Non-rectangular targets (N = 46, p = 0.55, 30 new arrays per shape, seeds 320000+)", "",
           "Mean charged loss (atoms). \"err\" = the planner raised an error on that many arrays (it cannot plan the shape); "
           "\"unfilled\" = noiseless plan leaves holes. `v5core` = v5 without its S1 selector (T2 + S2 core only).", ""] + Lt + \
-         ["", f"PSCA planned every shape on every array ({NUM['targets|psca_errors']} errors). **Shipped v5 raised an error on "
-          f"{NUM['targets|v5_errors']} (array, timing) cases**: on slow timings its selector picks lr1 or Tetris, which accept "
-          "only rectangles. That is a v5 limitation; we did not change v5 in this task. `v5core` shows what v5's own core "
-          "planner does on the same arrays.", ""]
+         ["", f"Errors: PSCA {NUM['targets|psca_errors']}, v5 {NUM['targets|v5_errors']} of {NUM['targets|v5_cases']} "
+          "(array, timing) cases. v5's selector now uses its core planner whenever the target is not a full rectangle "
+          "(lr1 and Tetris plan only rectangles); before that fix (commit 0f0d53d) v5 raised an error in those cases. "
+          "`v5core` = v5 without the selector, for comparison.", ""]
     open(os.path.join(M4, "PSCA_BENCHMARK.md"), "w").write("\n".join(L) + "\n")
     json.dump({k: (float(v) if isinstance(v, (int, float, np.floating, np.integer)) else v) for k, v in NUM.items()},
               open(os.path.join(M4, "psca_numbers.json"), "w"), indent=0, sort_keys=True)

@@ -17,6 +17,9 @@ S1  Choose among {v5 core, lr1, tetris}:
       mode "all" : runs all candidates and keeps the lowest analytic expected loss, scored with the compiled v4
                    scorer under the bang-bang version of the profile (exact for profiles without velocity cap).
     The cost of selection (feature computation, or the extra planners) is inside the measured planning time.
+    lr1 and tetris plan only full rectangular targets. For any other target shape (rings, checkerboards, zones) S1 uses
+    the core instead: the gate's lr1/tetris choice is overridden (recorded in Plan.info["gate_override"]), and "all"
+    mode skips them. Rectangular targets are unaffected (plans bit-identical to before this rule).
 """
 from __future__ import annotations
 import json, math, os, time
@@ -82,6 +85,17 @@ def _ref(name):
     return get_planner(name)
 
 
+RECT_ONLY = ("lr1", "tetris")      # S1 candidates whose two-phase line planning needs a full rectangular target
+
+
+def _is_rect(target):
+    """True if the target mask is one full rectangle (the only shape lr1 and tetris can plan)."""
+    from ..model.target import target_bbox
+    if not target.any():
+        return True
+    return target_bbox(target)[4]
+
+
 def gate_choice(feat, policy):
     """S1 gate: returns 'core' | 'lr1' | 'tetris'. Rules are evaluated in order; first match wins."""
     for rule in policy["gate"][feat["model"]]:
@@ -104,8 +118,12 @@ def plan_v5(occ, target, cfg, prof: TimeProfile | None = None, t2=True, s2=True,
     f = features(occ, target, cfg, prof)
     mc = _lookup(pol["t2_mc"][f["model"]], f["kappa"]) if t2 else 2
     win = (_lookup(pol["s2_window"][f["model"]], f["kappa"]) if t2 else pol["s2_window_default"]) if s2 else 0
+    rect = _is_rect(target)
+    override = None
     if s1 == "gate":
         ch = gate_choice(f, pol)
+        if ch in RECT_ONLY and not rect:                  # lr1 / tetris accept only full rectangles
+            override, ch = f"gate chose {ch}; target is not a rectangle -> core", "core"
         best = plan_core(occ, target, cfg, mc, win, s2) if ch == "core" else _ref(ch)(occ, target, cfg)
         chosen = ch
     elif s1 == "all":
@@ -113,6 +131,8 @@ def plan_v5(occ, target, cfg, prof: TimeProfile | None = None, t2=True, s2=True,
         from ..v4.fastcheck import fast_score            # compiled scorer (bang-bang version of the profile)
         scfg = cfg.replace(t_pick=prof.t_pick, t_drop=prof.t_drop, a_max=prof.a_max, tau_vacuum=prof.tau)
         for ch in ("core", "lr1", "tetris"):
+            if ch in RECT_ONLY and not rect:
+                continue
             p = plan_core(occ, target, cfg, mc, win, s2) if ch == "core" else _ref(ch)(occ, target, cfg)
             sc = fast_score(occ, p.moves, target, scfg)
             E = sc["expected_losses"] if sc["filled"] else math.inf
@@ -122,4 +142,6 @@ def plan_v5(occ, target, cfg, prof: TimeProfile | None = None, t2=True, s2=True,
         best, chosen = plan_core(occ, target, cfg, mc, win, s2), "core"
     info = dict(getattr(best, "info", {}) or {})
     info.update(chosen=chosen, kappa=f["kappa"], mc=mc, window=win, plan_time_s=time.perf_counter() - t0)
+    if override:
+        info["gate_override"] = override
     return Plan(best.moves, "v5", info)

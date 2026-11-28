@@ -80,8 +80,8 @@ if os.path.exists(os.path.join(_M4, "psca_reproduction.json")) and os.path.exist
           [f"{_N[_k + 'rel']:+.1f}"], "results/m4/psca_numbers.json (from the held-out digests and idle timing)", doc=_BEN)
     claim("PS13", "Summary", f"Barredo {int(_N['cl|barredo|win'])}/{int(_N['cl|barredo|tie'])}/{int(_N['cl|barredo|loss'])}",
           [int(_N["cl|barredo|loss"])], "results/m4/psca_numbers.json (from results/m4/psca_closedloop.csv)", doc=_BEN)
-    claim("PS14", "Summary", f"Shipped v5 raises an error in {int(_N['targets|v5_errors'])} (array, timing) cases",
-          [int(_N["targets|v5_errors"])], "results/m4/psca_numbers.json (from results/m4/psca_targets.pkl)", doc=_BEN)
+    claim("PS14", "Summary", f"and so does v5 ({int(_N['targets|v5_errors'])} errors in {int(_N['targets|v5_cases'])} (array, timing) cases)",
+          [int(_N["targets|v5_errors"]), int(_N["targets|v5_cases"])], "results/m4/psca_numbers.json (from results/m4/psca_targets.pkl)", doc=_BEN)
     # ---- README paragraph
     _d7 = [float(r["psca_dop7|rel"]) for r in _G]
     claim("PS15", "README results", f"(v5 −{abs(max(_d7)):.0f} to −{abs(min(_d7)):.0f} %)", [f"{abs(max(_d7)):.0f}", f"{abs(min(_d7)):.0f}"],
