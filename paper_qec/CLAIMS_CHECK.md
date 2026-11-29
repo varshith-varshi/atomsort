@@ -1,6 +1,6 @@
 # QEC paper claims check
 
-68 claims, 0 failures
+71 claims, 0 failures
 
 | claim | value | ok |
 |---|---|---|
@@ -72,3 +72,6 @@
 | v6 plan time P | `4.2\,ms (per-tone` | yes |
 | v6 speed-ups | `37.4 and 5.5 times faster` | yes |
 | v6 vs v5 P 10k-24k | `5.0--25.8\%` | yes |
+| HiPARS 1k range | `34--92\%` | yes |
+| HiPARS wins every 1k cell | `[0, 0, 576]` | yes |
+| v6 wins every 10k-24k cell vs HiPARS | `[36, 0, 0]` | yes |

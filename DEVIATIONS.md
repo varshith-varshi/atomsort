@@ -39,3 +39,30 @@ paper and the paper-reproduction runs (own seed namespace, disjoint from every d
 Fig. 3a (55 % loading, MTA1 geometry): our move counts are 10 % (N = 400) to 24 % (N = 16) below the paper's, and the
 offset-fit exponent is 0.47 vs 0.39. The paper does not specify this geometry; our four guesses give 0.47–0.94. Fig. 2c
 and Fig. 2b, which correspond to the compact-target regime of our benchmark, agree within 13 % and 11 %.
+
+## ATLAS (Savola & Paler 2025, arXiv:2511.16303) — reference planner #19 (`atlas`, `atlas-par`)
+
+No public code could be found (the paper's link is "removed for review"); re-implemented from the text in
+`atomsort/planners/atlas.py`. Reproduction (`results/m7/ATLAS_REPRODUCTION.md`): move count ∝ M^0.56 / M^0.53 for
+p_occ = 0.5 / 0.7 (paper M^0.55), mean target 266.7 atoms on 20 × 20 at p_occ = 0.75 (paper 267), fill 1.0 without loss
+(paper 1.0).
+
+Choices where the paper is not specific:
+1. **Spread direction.** "Slide atoms within the band span outward" is read as in Fig. 2(d): left-half atoms of each row
+   above/below the target band are packed towards the target zone's left edge column, right-half atoms towards the right
+   edge column (order-preserving), so the following column-wise centering pulls them into the edge regions, where row
+   centering leaves the deficits.
+2. **Corner blocks** shift horizontally inward by the side margin δ (so the final column-wise centering can pull them in,
+   Fig. 2(f)-(g)); all four in one batch when legal, else pairs, else single blocks. In the U model blocks moving in
+   opposite directions cannot share a move.
+3. **Defect repair** routes each remaining defect to the nearest spare (spares outside the target band preferred) with a
+   shortest-path search; atoms on the path are relayed (each steps to the next atom's site, the one nearest the hole
+   first), so every single-atom move travels over empty sites only. An L-shaped or multi-segment path is one straight
+   move per segment (our original move model has no corner moves).
+4. **Batches → AOD moves.** One row/column batch = one AOD move with per-tone displacements (P model). In the U model a
+   batch is split into equal-displacement groups with the same rule as PSCA (`psca.split_line`).
+5. **Target sizing** (the paper's loss-aware choice of L) is used only in the reproduction; the benchmark fixes the target.
+6. **Parallel ATLAS** (`atlas-par`, Sec. 4.6): steps iterated (up to 3 rounds) and later moves merged into earlier ones
+   when the merged move passes our legality checker (at least as strict as the paper's six rules), picks exactly the
+   union of the two moves' atoms and touches no site used by the moves it overtakes.
+7. Rectangular targets only.

@@ -187,6 +187,11 @@ claim("v6 speed-ups", f"{float(_sp['U']['speedup_med']):.1f} and {float(_sp['P']
 _big = [float(r["v5|rel"]) for r in _S if r["model"] == "P" and int(r["N"]) >= 141]
 claim("v6 vs v5 P 10k-24k", f"{abs(max(_big)):.1f}--{abs(min(_big)):.1f}\\%", "its expected assembly loss is 5.0--25.8\\% below v5's")
 
+_H = json.load(open(os.path.join(ROOT, "results", "m7", "hipars_numbers.json")))
+claim("HiPARS 1k range", f"{_H['sweep_range'][0]:.0f}--{_H['sweep_range'][1]:.0f}\\%", "(v6's are 34--92\\% higher)")
+check("HiPARS wins every 1k cell", _H["sweep"] == [0, 0, 576], str(_H["sweep"]))
+check("v6 wins every 10k-24k cell vs HiPARS", _H["scal_big"] == [36, 0, 0], str(_H["scal_big"]))
+
 # ---------------- write ----------------
 L = ["# QEC paper claims check", "", f"{len(RES)} claims, {len(FAILS)} failures", "", "| claim | value | ok |", "|---|---|---|"]
 L += [f"| {n} | `{v}` | {'yes' if ok else '**NO**'} |" for n, v, ok in RES]

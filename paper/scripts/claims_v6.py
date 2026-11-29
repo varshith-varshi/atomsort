@@ -106,3 +106,17 @@ if os.path.exists(_HG) and os.path.exists(_SG):
     pl = [r for r in _H if r["model"] == "P" and r["psca|wtl"] == "loss"][0]
     claim("W10", "Sec. v6", f"($+{float(pl['psca|rel']):.1f}\\%$ [{float(pl['psca|lo']):.1f}, {float(pl['psca|hi']):.1f}]",
           [f"{float(pl['psca|rel']):.1f}", f"{float(pl['psca|lo']):.1f}", f"{float(pl['psca|hi']):.1f}"], _HG + f" ({pl['profile']})", doc=_TX)
+
+    # ---- HiPARS (results/m7, test set 2)
+    _HN = os.path.join(RES, "m7", "hipars_numbers.json")
+    if os.path.exists(_HN):
+        _J = _json6 = __import__("json").load(open(_HN))
+        sw = _J["sweep"]; rg = _J["sweep_range"]; bg = _J["scal_big"]; bgr = _J["scal_big_range"]; sm = _J["scal_small"]
+        claim("H6R1", "README HiPARS 1k", f"| ~1k atoms, 576 timing cells | {sw[0]} / {sw[1]} / {sw[2]} | +{rg[0]:.1f} … +{rg[1]:.1f} %",
+              [f"{rg[0]:.1f}", f"{rg[1]:.1f}"], "results/m7/hipars_numbers.json", doc="README.md")
+        claim("H6R2", "README HiPARS 1k-5.5k", f"| 1k–5.5k atoms, 72 cells | {sm[0]} / {sm[1]} / {sm[2]} |", [str(sm[2])], "hipars_numbers.json", doc="README.md")
+        claim("H6R3", "README HiPARS 10k+", f"| 10k–24k atoms, 36 cells | {bg[0]} / {bg[1]} / {bg[2]} | {_m(bgr[0])} … {_m(bgr[1])} %",
+              [_m(bgr[0]), _m(bgr[1])], "hipars_numbers.json", doc="README.md")
+        claim("H6W1", "paper HiPARS", f"v6 loses {rg[0]:.0f}--{rg[1]:.0f}\\% more atoms than HiPARS", [f"{rg[0]:.0f}", f"{rg[1]:.0f}"], "hipars_numbers.json", doc="paper/main.tex")
+        claim("H6W2", "paper HiPARS", f"v6 wins all 36 cells by {abs(bgr[1]):.0f}--{abs(bgr[0]):.0f}\\%", [f"{abs(bgr[1]):.0f}", f"{abs(bgr[0]):.0f}"], "hipars_numbers.json", doc="paper/main.tex")
+        claim("H6W3", "paper HiPARS", f"(v6 wins {sm[0]}, ties {sm[1]} and loses {sm[2]} of the 72 cells", [str(sm[0]), str(sm[2])], "hipars_numbers.json", doc="paper/main.tex")

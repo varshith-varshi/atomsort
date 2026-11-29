@@ -15,6 +15,8 @@ Ours:
 from .base import REGISTRY, register, get_planner  # noqa: F401
 from . import planners as _planners  # noqa: F401  (registers everything)
 from . import psca as _psca  # noqa: F401  (PSCA reference, Tian et al. 2023)
+from . import atlas as _atlas  # noqa: F401  (ATLAS reference, Savola & Paler 2025)
+from . import waterloo as _waterloo  # noqa: F401  (red-rec, bird, batching; Waterloo 2023-2025)
 
 
 def load_all():

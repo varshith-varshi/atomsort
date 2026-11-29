@@ -86,6 +86,21 @@ the selector keeps v5's slow lr1 there), one P-model cell at ~5k atoms (+1.7 % v
 psca-multi, and closed-loop fill success at U, p = 0.5 on fast timings. Test set 1 (an earlier selector, which lost to
 v5 at loading 0.6) is kept as history in `results/m6/V6_BENCHMARK_test1.md`.
 
+**Reference #19: HiPARS (Winklmann & Schulz 2025), authors' code — reproduction 29 % slower than the paper's reported
+time; different hardware model.** HiPARS carries atoms through the gaps between rows and columns of stored atoms, which
+our move model does not allow; its plans are evaluated with our loss and time models (P model only). Full report:
+[`results/m7/HIPARS_BENCHMARK.md`](results/m7/HIPARS_BENCHMARK.md).
+
+| test set 2, P model | v6 vs HiPARS (W/T/L) | Δ charged loss v6 vs HiPARS |
+|---|---|---|
+| ~1k atoms, 576 timing cells | 0 / 0 / 576 | +33.6 … +92.0 % (HiPARS picks up ~356 atoms vs v6's ~959) |
+| 1k–5.5k atoms, 72 cells | 4 / 2 / 30 | |
+| 10k–24k atoms, 36 cells | 36 / 0 / 0 | −77.0 … −35.5 % (HiPARS plans for 0.5–2.3 s) |
+
+**Future work** (not benchmarked; status in `results/m7/NEW_REFERENCES_STATUS.md`): ATLAS (re-implemented and
+reproduced), bird and red-rec (re-implemented; red-rec does not yet reproduce its 1024-atom result), aro and Zhang et al.
+2026 (not implemented); the U-model selector gap at loading 0.55 above 10k atoms; moves through gaps between stored atoms.
+
 ### AtomSort v5 (previous version, kept for reference)
 
 Metric: **charged loss** = expected atoms lost while executing the plan + atoms lost to vacuum decay while the
