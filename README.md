@@ -64,7 +64,27 @@ Live demo: open `demo/index.html` in a browser (no server needed), or
 
 ## Results (simulation, honest summary)
 
-### AtomSort v6 (current) — test set 2, 1k–20k atoms
+### AtomSort v7 (current) — test set 3
+
+Full report: [`results/m7/V7_REPORT.md`](results/m7/V7_REPORT.md) (tables: `results/m7/V7_BENCHMARK.md`). v7 adds an
+optional **gap-transport hardware model** (AOD traps travel in the gaps between static rows and columns; idea credited
+to HiPARS, our own implementation), the **GT3 planner** for it (one pick-up per hole, compiled, ≈ 5 ms at 1,000 atoms),
+and selector changes. Tuned on dev only, evaluated once on fresh seeds `v7_test3`.
+
+| hardware with gap transport (P model) | v7 vs HiPARS* | v7 vs v6 / psca-multi / Tetris |
+|---|---|---|
+| ~1k atoms (12 cells) | 0 / 0 / 12 (+0.9 … +8.3 %) | wins all (v6: −27 … −43 %) |
+| 1k–5.5k atoms (36 cells) | 21 / 2 / 13 (−24.8 … +8.3 %) | wins all |
+| 10k–24k atoms (36 cells) | **36 / 0 / 0 (−75.4 … −35.3 %)** | psca-multi and Tetris: wins all |
+| odd shapes (12 cells) | 4 / 0 / 8 (−9.6 … +13.0 %) | wins all |
+
+\* HiPARS: authors' code; reproduction 29 % slower than the paper's reported time.
+
+Without gap transport, v7 equals v6 at ~1k atoms and beats psca-multi in 142 of 144 size-series cells; the U-model
+selector fix works at ~11k atoms but not at 16k–22k (psca-multi still +11.9 / +19.7 % at loading 0.55, fast timing).
+v7 still loses to HiPARS at ~1k atoms on gap hardware.
+
+### AtomSort v6 (previous) — test set 2, 1k–20k atoms
 
 Full report: [`results/m6/V6_REPORT.md`](results/m6/V6_REPORT.md) (tables: `results/m6/V6_BENCHMARK.md`; what changed:
 `results/m6/WHAT_CHANGED_v5_to_v6.md`). v6 adds a line planner (PSCA-style two phases with a hole-first row order, one

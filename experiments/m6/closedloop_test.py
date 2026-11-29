@@ -26,11 +26,14 @@ SET = "test"                       # "test" (test set 1) or "test2"; set by --se
 
 
 def _tag():
-    return "_test1" if SET == "test" else ""
+    return {"test": "_test1", "test2": "", "test3": "_test3"}[SET]
 PLANNERS = ["v6", "v5", "psca-multi", "tetris", "tetris-repair"]
 
 
 def fn_for(name, prof):
+    if name == "v7":
+        from atomsort.v7.planner import plan_v7
+        return lambda o, t, c: plan_v7(o, t, c, prof)
     if name == "v6":
         return lambda o, t, c: plan_v6(o, t, c, prof)
     if name == "v5":
@@ -49,7 +52,7 @@ def run(job):
     for pn in PROFS:
         prof = named[pn]
         cfg = V2Config(uniform_displacement=(model == "U"), **prof.planner_overrides())
-        for name in PLANNERS:
+        for name in PLANNERS + (["v7"] if which == "test3" else []):
             f = fn_for(name, prof)
             for k in range(reps):
                 rng = np.random.default_rng([seed, k, PROFS.index(pn), 7])          # same MC draws for every planner
@@ -67,7 +70,7 @@ def report():
     G = defaultdict(lambda: defaultdict(dict))
     for r in rows:
         t = idle[(r["model"], float(r["p"]), int(r["seed"]))]
-        key = {"v6": f"e2e_v6@{r['profile']}", "v5": f"e2e_v5@{r['profile']}"}.get(r["planner"], r["planner"])
+        key = {"v6": f"e2e_v6@{r['profile']}", "v5": f"e2e_v5@{r['profile']}", "v7": f"e2e_v7@{r['profile']}"}.get(r["planner"], r["planner"])
         ch = int(r["atoms"]) * (1 - math.exp(-float(t[key]) / 1e3 / 30.0))
         G[(r["model"], float(r["p"]), r["profile"])][r["planner"]][(int(r["seed"]), int(r["rep"]))] = \
             (int(r["total_lost"]) + ch, int(r["success"]))
@@ -88,14 +91,19 @@ def report():
             e, lo, hi = _boot_rel(lost("v6"), lost(n))
             return f"{100 * e:+.1f} [{100 * lo:+.1f}, {100 * hi:+.1f}]"
 
+        def rel7(n):
+            e, lo, hi = _boot_rel(lost("v7"), lost(n))
+            return f"{100 * e:+.1f} [{100 * lo:+.1f}, {100 * hi:+.1f}]"
+
         def sd(n):
             d = succ("v6") - succ(n)
             bs = [d[rng.integers(0, len(d), len(d))].mean() for _ in range(2000)]
             return f"{d.mean():+.2f} [{np.percentile(bs, 2.5):+.2f}, {np.percentile(bs, 97.5):+.2f}]"
 
+        extra = (f" v7 vs v6: {rel7('v6')} ; v7 fill {succ('v7').mean():.2f} |" if "v7" in g else "")
         L.append(f"| {k[0]} | {k[1]} | {k[2]} | {rel('v5')} | {rel('psca-multi')} | {rel(bt)} | "
                  f"{succ('v6').mean():.2f} / {succ('v5').mean():.2f} / {succ('psca-multi').mean():.2f} / {succ(bt).mean():.2f} | "
-                 f"{sd('psca-multi')} | {sd('v5')} |")
+                 f"{sd('psca-multi')} | {sd('v5')} |" + extra)
     open(os.path.join(OUT, f"v6_closedloop{_tag()}.md"), "w").write("\n".join(L) + "\n")
     print("\n".join(L))
 
