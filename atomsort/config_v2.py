@@ -24,6 +24,12 @@ class V2Config(Config):
     allow_multisegment: bool = False     # False = original model (X1 disabled)
     max_segments: int = 6
     s_corner: float = 0.999              # extra survival per corner (conservative, see docstring)
+    # v7 hardware option "G": gap transport (AOD traps travel in the gaps between static rows/columns; idea credited
+    # to HiPARS, Winklmann & Schulz 2025).  Off by default (= the original model).  See atomsort/model/gap.py.
+    gap_transport: bool = False
+    gap_min_spacing: float = 4e-6        # [m] smallest static-trap pitch at which a half-site lane is safe (ASSUMPTION)
+    gap_clearance_sites: float = 0.5     # min distance of a moving tweezer to stationary atoms on a gap move
+    gap_empty_onto_occupied: bool = False  # may an EMPTY tweezer come down onto a stored atom (HiPARS default: yes)
 
 
 ORIGINAL = V2Config()

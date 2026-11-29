@@ -30,7 +30,7 @@ OUT = os.path.join(os.path.dirname(__file__), "..", "..", "results", "m6")
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", choices=["dev", "test", "test2"], required=True)
+    ap.add_argument("--set", choices=["dev", "test", "test2", "test3"], required=True)
     ap.add_argument("--what", required=True)
     ap.add_argument("--reps", type=int, default=3)
     ap.add_argument("--no-e2e", action="store_true")
@@ -52,6 +52,13 @@ def main(argv=None):
             fn(); fn()
         for name in ("lr1", "tetris", "tetris-repair", "psca-multi", "tetris-rr3", "endres", "shuttle", "hungarian"):
             get_planner(name)(o, t, cfg)
+        if a.set == "test3":
+            from atomsort.v7.planner import plan_v7, GT3_S, GT3_L
+            from atomsort.v7.gt3 import plan_gt3
+            for pn in NAMED + ["psca_atlas"]:
+                plan_v7(o, t, cfg, named[pn]); plan_v7(o, t, cfg, named[pn])
+                gcfg = V2Config(uniform_displacement=False, gap_transport=True, gap_empty_onto_occupied=True, **named[pn].planner_overrides())
+                plan_gt3(o, t, gcfg, **GT3_S); plan_gt3(o, t, gcfg, **GT3_L)
         for job in jobs(a.set, a.what):
             _, m, N, p, seed, shape = job
             if m != model:
@@ -90,6 +97,16 @@ def main(argv=None):
                     row[f"e2e_v5@{pn}"], _ = med(lambda: plan_v5(occ, tgt, cfg, named[pn]), a.reps)   # non-rect too (v5 with its S1 fix)
                     if have_v6:
                         row[f"e2e_v6@{pn}"], _ = med(lambda: plan_v6(occ, tgt, cfg, named[pn]), a.reps)
+                    if a.set == "test3":
+                        from atomsort.v7.planner import plan_v7
+                        row[f"e2e_v7@{pn}"], _ = med(lambda: plan_v7(occ, tgt, cfg, named[pn]), a.reps)
+                        if not cfg.uniform_displacement:
+                            from atomsort.v7.planner import GT3_S, GT3_L
+                            from atomsort.v7.gt3 import plan_gt3
+                            gcfg = V2Config(uniform_displacement=False, gap_transport=True, gap_empty_onto_occupied=True,
+                                            **named[pn].planner_overrides())
+                            row[f"gt3s@{pn}"], _ = med(lambda: plan_gt3(occ, tgt, gcfg, **GT3_S), a.reps)
+                            row[f"gt3l@{pn}"], _ = med(lambda: plan_gt3(occ, tgt, gcfg, **GT3_L), a.reps)
             rows.append(row)
             if len(rows) % 50 == 0:
                 print(f"    {len(rows)} rows ({time.time() - t0:.0f}s)", flush=True)

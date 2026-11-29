@@ -29,6 +29,7 @@ import numpy as np
 
 from ..model.legality import apply_move
 from ..model.v2_moves import PathMove, apply_path_move
+from ..model.gap import GapMove, apply_gap_move
 
 
 @dataclass(frozen=True)
@@ -99,6 +100,15 @@ def digest(occ, moves, target, cfg) -> PlanDigest:
             for d in mv.seg_lengths:
                 seg_d.append(d); seg_m.append(k)
             cur, ids = apply_path_move(cur, mv, ids)
+        elif isinstance(mv, GapMove):
+            who = ids[np.ix_(mv.rows, mv.cols)]
+            dd = mv.tweezer_dists()
+            sel = who >= 0
+            H[who[sel]] += 2 * lsh + dd[sel] * lst
+            nmv[who[sel]] += 1; dist[who[sel]] += dd[sel]
+            for d in mv.seg_dists():
+                seg_d.append(d); seg_m.append(k)
+            cur, ids = apply_gap_move(cur, mv, ids)
         else:
             who = ids[np.ix_(mv.rows, mv.cols)]
             dd = mv.tweezer_dists()

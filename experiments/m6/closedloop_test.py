@@ -106,7 +106,7 @@ def main(argv=None):
     ap.add_argument("--seeds", type=int, default=20)
     ap.add_argument("--reps", type=int, default=10)
     ap.add_argument("--report", action="store_true")
-    ap.add_argument("--set", choices=["test", "test2"], default="test")
+    ap.add_argument("--set", choices=["test", "test2", "test3"], default="test")
     a = ap.parse_args(argv)
     global SET
     SET = a.set

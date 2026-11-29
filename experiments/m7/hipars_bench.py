@@ -111,7 +111,7 @@ def gen(procs):
               f"({time.time() - t0:.0f}s)", flush=True)
 
 
-def idle_time():
+def idle_time(which="test2"):
     """Idle-machine planning time (median of 3): one thread (headline, as all other planners) and all threads."""
     from experiments.m6.sets import jobs, make_instance
     from experiments.m3.idle_timing import loadavg
@@ -126,7 +126,7 @@ def idle_time():
         except OSError:
             pass
         for what in ("heldout", "targets", "scaling"):
-            for job in [j for j in jobs("test2", what) if j[1] == "P"]:
+            for job in [j for j in jobs(which, what) if j[1] == "P"]:
                 _, m, N, p, seed, shape = job
                 occ, tgt = make_instance(what, m, N, p, seed, shape)
                 plan(lib, occ, tgt)
@@ -135,7 +135,7 @@ def idle_time():
                     t0 = time.perf_counter(); plan(lib, occ, tgt); ts.append((time.perf_counter() - t0) * 1e3)
                 rows.append(dict(set=what, N=N, p=p, seed=seed, shape=shape or "", threads=threads, ms=float(np.median(ts))))
             print(f"  threads={threads} {what} done, load {loadavg()}", flush=True)
-    with open(os.path.join(OUT, "idle_test2_hipars.csv"), "w", newline="") as fh:
+    with open(os.path.join(OUT, f"idle_{which}_hipars.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 
 
@@ -144,7 +144,7 @@ if __name__ == "__main__":
     if a == "gen":
         gen(int(sys.argv[3]) if len(sys.argv) > 3 else 8)
     elif a == "time":
-        idle_time()
+        idle_time(sys.argv[2] if len(sys.argv) > 2 else "test2")
     elif a == "report":
         from experiments.m7.hipars_report import main as rep
         rep()

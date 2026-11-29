@@ -30,6 +30,10 @@ def main():
     if "v6_test2" in S:
         sets["v6_test2"] = range(S["v6_test2"]["heldout_N46"]["seed_min"], S["v6_test2"]["heldout_N46"]["seed_min"] + 200)
         sets["v6_test2_scaling"] = range(S["v6_test2"]["scaling"]["seed_min"], S["v6_test2"]["scaling"]["seed_min"] + 30)
+    if "v7_test3" in S:
+        sets["v7_test3"] = range(S["v7_test3"]["heldout_N46"]["seed_min"], S["v7_test3"]["heldout_N46"]["seed_min"] + 200)
+        sets["v7_test3_scaling"] = range(S["v7_test3"]["scaling"]["seed_min"], S["v7_test3"]["scaling"]["seed_min"] + 30)
+        sets["v7_dev"] = range(530000, 530020)
     for N in sorted(set(S["cells"]["N"]) | set(S["scaling_cells_M3"]["N"])):
         for p in S["cells"]["p"]:
             hs = {k: {grid_hash(s, N, p) for s in v} for k, v in sets.items()}

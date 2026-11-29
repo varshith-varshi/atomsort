@@ -156,5 +156,51 @@
    ]
   },
   "generator": "same as M3 (experiments.m3.gen_candidates.instance) for heldout/scaling; same as M4 targets"
+ },
+ "v7_test3": {
+  "status": "v7 TEST SET 3 (final v7 numbers): registered 2026-11-29 BEFORE the v7 policy and GT3 planner were evaluated on it; never used for development or tuning (v7 dev used seeds 530000+ and the v6 dev sets)",
+  "heldout_N46": {
+   "seed_min": 700000,
+   "seeds_per_cell": 200,
+   "cells": "models U,P x p 0.5,0.55,0.6, ratio 0.6"
+  },
+  "scaling": {
+   "seed_min": 710000,
+   "N": [
+    46,
+    71,
+    100,
+    141,
+    173,
+    200
+   ],
+   "atoms_at_p0.5": "1k, 2.5k, 5k, 10k, 15k, 20k",
+   "seeds_per_cell": {
+    "46": 30,
+    "71": 30,
+    "100": 30,
+    "141": 20,
+    "173": 15,
+    "200": 12
+   },
+   "p": [
+    0.5,
+    0.55,
+    0.6
+   ]
+  },
+  "targets": {
+   "seed_min": 720000,
+   "seeds_per_shape": 30,
+   "p": 0.55,
+   "shapes": [
+    "square28",
+    "rect20x40",
+    "zones2",
+    "ring",
+    "checker"
+   ]
+  },
+  "generator": "same as M3 (experiments.m3.gen_candidates.instance) for heldout/scaling; same as M4 targets"
  }
 }
