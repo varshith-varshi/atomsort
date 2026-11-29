@@ -12,7 +12,7 @@ from experiments.m3.gen_candidates import instance
 HERE = os.path.dirname(__file__)
 SEEDS = json.load(open(os.path.join(HERE, "..", "seedsets.json")))
 TEST = SEEDS["v6_test"]
-TESTS = {"test": SEEDS["v6_test"], "test2": SEEDS.get("v6_test2", SEEDS["v6_test"])}
+TESTS = {"test": SEEDS["v6_test"], "test2": SEEDS.get("v6_test2", SEEDS["v6_test"]), "test3": SEEDS.get("v7_test3")}
 SHAPES = ["square28", "rect20x40", "zones2", "ring", "checker"]
 SCALING_N = [46, 71, 100, 141, 173, 200]      # ~1k, 2.5k, 5k, 10k, 15k, 20k atoms at p = 0.5
 

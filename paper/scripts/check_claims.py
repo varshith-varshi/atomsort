@@ -178,6 +178,10 @@ if os.path.exists(extra):
 extra_v6 = os.path.join(ROOT, "paper", "scripts", "claims_v6.py")
 if os.path.exists(extra_v6):
     exec(open(extra_v6).read())
+# v7 (test set 3): README, V7_REPORT, both papers
+extra_v7 = os.path.join(ROOT, "paper", "scripts", "claims_v7.py")
+if os.path.exists(extra_v7):
+    exec(open(extra_v7).read())
 # PSCA reference benchmark (results/m4/PSCA_*.md); snippets are checked against those reports, not main.tex
 extra_psca = os.path.join(ROOT, "paper", "scripts", "claims_psca.py")
 if os.path.exists(extra_psca):

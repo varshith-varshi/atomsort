@@ -98,7 +98,7 @@ def run(job):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", choices=["dev", "test", "test2"], required=True)
+    ap.add_argument("--set", choices=["dev", "test", "test2", "test3"], required=True)
     ap.add_argument("--what", required=True)
     ap.add_argument("--procs", type=int, default=8)
     ap.add_argument("--only-lp", action="store_true", help="re-plan only the v6 line-planner variants into the existing pkl")

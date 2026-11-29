@@ -1,0 +1,9 @@
+{
+ "v6_policy": "policy_v6rule.json",
+ "gap_rule": {
+  "n_s": 6000,
+  "n_l": 0,
+  "k_l": 4
+ },
+ "_doc": "v7 policy; gap_rule tuned in experiments/m7/tune_gap.py (DEV only)"
+}

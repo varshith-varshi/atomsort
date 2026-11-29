@@ -251,7 +251,7 @@ def ablation():
 def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", choices=["test", "test2"], default="test")
+    ap.add_argument("--set", choices=["test", "test2", "test3"], default="test")
     a = ap.parse_args(argv)
     global SET
     SET = a.set

@@ -58,7 +58,14 @@ def decide(feat, rect, pol, v5pol):
     if not rect:
         return (lp, "non-rectangular target, kappa >= k_shape") if feat["kappa"] >= _inf(p["k_shape"]) else \
             ("core", "non-rectangular target, kappa < k_shape")
-    if pol.get("_version", 1) >= 2:
+    if pol.get("_version", 1) >= 3:
+        # v7 fix: three loading bands f < f1 <= f < f2 <= f, each with its own thresholds
+        band = 0 if feat["fill"] < p["f1"] else (1 if feat["fill"] < p["f2"] else 2)
+        n_big = _inf(p["n_big"][band]); k_lp = _inf(p["k_lp"][band]); k_max = _inf(p.get("k_max", [None] * 3)[band])
+        if feat["n_atoms"] >= n_big and feat["kappa"] <= k_max:
+            return lp, "n_atoms >= n_big (band), kappa <= k_max"
+        n_big = math.inf
+    elif pol.get("_version", 1) >= 2:
         hi = feat["fill"] >= p["f_split"]
         n_big = _inf(p["n_big_hi"] if hi else p["n_big_lo"])
         k_lp = _inf(p["k_lp_hi"] if hi else p["k_lp_lo"])

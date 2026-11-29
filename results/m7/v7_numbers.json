@@ -1,0 +1,314 @@
+{
+ "A|sweep|U|v6": [
+  0,
+  576,
+  0
+ ],
+ "A|sweep|U|v6|pe": [
+  0,
+  576,
+  0
+ ],
+ "A|sweep|U|psca": [
+  576,
+  0,
+  0
+ ],
+ "A|sweep|U|psca|pe": [
+  576,
+  0,
+  0
+ ],
+ "A|sweep|U|best17": [
+  576,
+  0,
+  0
+ ],
+ "A|sweep|U|best17|pe": [
+  576,
+  0,
+  0
+ ],
+ "A|sweep|P|v6": [
+  0,
+  576,
+  0
+ ],
+ "A|sweep|P|v6|pe": [
+  0,
+  576,
+  0
+ ],
+ "A|sweep|P|psca": [
+  575,
+  0,
+  1
+ ],
+ "A|sweep|P|psca|pe": [
+  575,
+  0,
+  1
+ ],
+ "A|sweep|P|best17": [
+  576,
+  0,
+  0
+ ],
+ "A|sweep|P|best17|pe": [
+  576,
+  0,
+  0
+ ],
+ "A|scal|U|small|v6": [
+  4,
+  32,
+  0
+ ],
+ "A|scal|U|small|v6|range": [
+  -7.4,
+  0.0
+ ],
+ "A|scal|U|small|psca": [
+  36,
+  0,
+  0
+ ],
+ "A|scal|U|small|psca|range": [
+  -21.7,
+  -7.2
+ ],
+ "A|scal|U|small|bestref": [
+  36,
+  0,
+  0
+ ],
+ "A|scal|U|small|bestref|range": [
+  -19.1,
+  -7.2
+ ],
+ "A|scal|U|big|v6": [
+  1,
+  35,
+  0
+ ],
+ "A|scal|U|big|v6|range": [
+  -14.2,
+  0.0
+ ],
+ "A|scal|U|big|psca": [
+  34,
+  0,
+  2
+ ],
+ "A|scal|U|big|psca|range": [
+  -20.0,
+  19.7
+ ],
+ "A|scal|U|big|bestref": [
+  34,
+  0,
+  2
+ ],
+ "A|scal|U|big|bestref|range": [
+  -20.0,
+  19.7
+ ],
+ "A|scal|P|small|v6": [
+  0,
+  36,
+  0
+ ],
+ "A|scal|P|small|v6|range": [
+  0.0,
+  0.0
+ ],
+ "A|scal|P|small|psca": [
+  36,
+  0,
+  0
+ ],
+ "A|scal|P|small|psca|range": [
+  -7.2,
+  -1.9
+ ],
+ "A|scal|P|small|bestref": [
+  36,
+  0,
+  0
+ ],
+ "A|scal|P|small|bestref|range": [
+  -7.2,
+  -1.9
+ ],
+ "A|scal|P|big|v6": [
+  0,
+  36,
+  0
+ ],
+ "A|scal|P|big|v6|range": [
+  0.0,
+  0.0
+ ],
+ "A|scal|P|big|psca": [
+  36,
+  0,
+  0
+ ],
+ "A|scal|P|big|psca|range": [
+  -6.7,
+  -1.2
+ ],
+ "A|scal|P|big|bestref": [
+  36,
+  0,
+  0
+ ],
+ "A|scal|P|big|bestref|range": [
+  -6.7,
+  -1.2
+ ],
+ "B|heldout|all|hipars": [
+  0,
+  0,
+  12
+ ],
+ "B|heldout|all|hipars|range": [
+  0.9,
+  8.3
+ ],
+ "B|heldout|all|v6": [
+  12,
+  0,
+  0
+ ],
+ "B|heldout|all|v6|range": [
+  -43.1,
+  -27.3
+ ],
+ "B|heldout|all|psca-multi": [
+  12,
+  0,
+  0
+ ],
+ "B|heldout|all|psca-multi|range": [
+  -46.6,
+  -30.3
+ ],
+ "B|heldout|all|tetris": [
+  12,
+  0,
+  0
+ ],
+ "B|heldout|all|tetris|range": [
+  -52.0,
+  -37.1
+ ],
+ "B|scaling|1k\u20135.5k atoms|hipars": [
+  21,
+  2,
+  13
+ ],
+ "B|scaling|1k\u20135.5k atoms|hipars|range": [
+  -24.8,
+  8.3
+ ],
+ "B|scaling|1k\u20135.5k atoms|v6": [
+  36,
+  0,
+  0
+ ],
+ "B|scaling|1k\u20135.5k atoms|v6|range": [
+  -43.0,
+  -2.0
+ ],
+ "B|scaling|1k\u20135.5k atoms|psca-multi": [
+  36,
+  0,
+  0
+ ],
+ "B|scaling|1k\u20135.5k atoms|psca-multi|range": [
+  -46.5,
+  -4.2
+ ],
+ "B|scaling|1k\u20135.5k atoms|tetris": [
+  36,
+  0,
+  0
+ ],
+ "B|scaling|1k\u20135.5k atoms|tetris|range": [
+  -51.5,
+  -14.6
+ ],
+ "B|scaling|10k\u201324k atoms|hipars": [
+  36,
+  0,
+  0
+ ],
+ "B|scaling|10k\u201324k atoms|hipars|range": [
+  -75.4,
+  -35.3
+ ],
+ "B|scaling|10k\u201324k atoms|v6": [
+  4,
+  32,
+  0
+ ],
+ "B|scaling|10k\u201324k atoms|v6|range": [
+  -30.1,
+  0.0
+ ],
+ "B|scaling|10k\u201324k atoms|psca-multi": [
+  36,
+  0,
+  0
+ ],
+ "B|scaling|10k\u201324k atoms|psca-multi|range": [
+  -31.2,
+  -1.2
+ ],
+ "B|scaling|10k\u201324k atoms|tetris": [
+  36,
+  0,
+  0
+ ],
+ "B|scaling|10k\u201324k atoms|tetris|range": [
+  -38.2,
+  -9.2
+ ],
+ "B|targets|all|hipars": [
+  4,
+  0,
+  8
+ ],
+ "B|targets|all|hipars|range": [
+  -9.6,
+  13.0
+ ],
+ "B|targets|all|v6": [
+  12,
+  0,
+  0
+ ],
+ "B|targets|all|v6|range": [
+  -51.4,
+  -13.1
+ ],
+ "B|targets|all|psca-multi": [
+  12,
+  0,
+  0
+ ],
+ "B|targets|all|psca-multi|range": [
+  -55.0,
+  -15.2
+ ],
+ "B|targets|all|tetris": [
+  6,
+  0,
+  0
+ ],
+ "B|targets|all|tetris|range": [
+  -58.1,
+  -40.1
+ ]
+}

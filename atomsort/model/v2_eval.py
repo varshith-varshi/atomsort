@@ -10,19 +10,26 @@ import numpy as np
 from .legality import check_move, apply_move
 from .timing import move_time
 from .v2_moves import PathMove, check_path_move, apply_path_move
+from .gap import GapMove, check_gap_move, apply_gap_move
 
 
 def v2_check(occ, mv, cfg):
+    if isinstance(mv, GapMove):
+        return check_gap_move(occ, mv, cfg)
     return check_path_move(occ, mv, cfg) if isinstance(mv, PathMove) else check_move(occ, mv, cfg)
 
 
 def v2_apply(occ, mv, cfg, ids=None):
+    if isinstance(mv, GapMove):
+        return apply_gap_move(occ, mv, ids)
     if isinstance(mv, PathMove):
         return apply_path_move(occ, mv, ids)
     return apply_move(occ, mv, cfg, check=False, ids=ids)
 
 
 def v2_move_time(mv, cfg):
+    if isinstance(mv, GapMove):
+        return cfg.t_pick + cfg.t_drop + sum(2 * math.sqrt(d * cfg.spacing / cfg.a_max) for d in mv.seg_dists())
     if isinstance(mv, PathMove):
         return cfg.t_pick + cfg.t_drop + sum(2 * math.sqrt(d * cfg.spacing / cfg.a_max) for d in mv.seg_lengths)
     return move_time(mv, cfg)
@@ -92,7 +99,7 @@ def v2_execute_stochastic(occ, moves, cfg, rng=None):
                 surv = rng.random(sub.shape) < p
                 cur[np.ix_(R, C)] = sub & surv
                 if (sub & surv).any():
-                    cur = apply_move(cur, mv, cfg, check=False)
+                    cur = apply_gap_move(cur, mv) if isinstance(mv, GapMove) else apply_move(cur, mv, cfg, check=False)
         t = v2_move_time(mv, cfg)
         T += t
         cur &= rng.random(cur.shape) < math.exp(-t / cfg.tau_vacuum)
