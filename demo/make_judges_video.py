@@ -4,7 +4,7 @@ Hackathon demo video for judges (Build 2036 submission): what the AtomSort simul
   .venv/bin/python demo/make_judges_video.py        -> demo/atomsort_judges_demo.mp4 (1920x1080, 25 fps, ~2.5 min)
 
 Scenes: title -> the problem (random loading) -> AtomSort stage walkthrough (32x32, P model, fast timing) ->
-AtomSort v5 vs Tetris on the same 46x46 array on a common hardware clock (Darmstadt-like timing) -> closed loop
+AtomSort v6 vs Tetris on the same 46x46 array on a common hardware clock (Darmstadt-like timing) -> closed loop
 (sort, re-image, repair until defect-free or 3 rounds) -> results -> honest limits -> how to try it.
 Every scene is a real planner run; atom losses are one seeded draw of the paper's loss model (atomsort/v5/demo_trace.py),
 so a scene shows one possible run, not an average. Averages come only from the benchmark (results card).
@@ -25,6 +25,7 @@ from matplotlib.animation import FFMpegWriter
 from make_video import Board, plan_pair, headline_numbers, DEEP, TEAL, MINT, BG, LOSS, FPS
 from atomsort.config_v2 import V2Config
 from atomsort.v5.planner import plan_v5
+from atomsort.v6.planner import plan_v6
 from atomsort.v5.demo_trace import trace
 from atomsort.v4.closedloop import acquire
 from experiments.m1.report_timemodel_check import profiles
@@ -89,9 +90,9 @@ def scene_problem(writer, fig):
 
 def scene_walkthrough(writer, fig):
     occ, tgt, pair = plan_pair(32, 0.5, 777, "spec")
-    tr = pair["AtomSort v5"]["tr"]
+    tr = pair["AtomSort v6"]["tr"]
     fig.clf(); fig.set_facecolor(BG); chapter(fig, 2, "How AtomSort sorts")
-    ax = fig.add_axes([0.03, 0.08, 0.5, 0.8]); b = Board(ax, occ, tgt, "AtomSort v5 · same array · fast hardware timing")
+    ax = fig.add_axes([0.03, 0.08, 0.5, 0.8]); b = Board(ax, occ, tgt, "AtomSort v6 · same array · fast hardware timing")
     info = fig.text(0.58, 0.80, "", color=DEEP, fontsize=36, fontweight="bold")
     sub = fig.text(0.58, 0.70, "", color=TEAL, fontsize=25, linespacing=1.4)
     cnt = fig.text(0.58, 0.40, "", color=DEEP, fontsize=27, family="DejaVu Sans Mono", linespacing=1.6)
@@ -129,8 +130,8 @@ def scene_versus(writer, fig):
     fig.text(0.47, 0.918, "Same loaded array (46 × 46, ~1060 atoms), same hardware clock (Darmstadt-like timing)",
              ha="center", color=DEEP, fontsize=22, fontweight="bold")
     boards, txts = {}, {}
-    for i, name in enumerate(("AtomSort v5", "Tetris (strongest published reference)")):
-        key = "AtomSort v5" if i == 0 else "Tetris"
+    for i, name in enumerate(("AtomSort v6", "Tetris (strongest published reference)")):
+        key = "AtomSort v6" if i == 0 else "Tetris"
         ax = fig.add_axes([0.02 + 0.5 * i, 0.17, 0.46, 0.68])
         ch = pair[key]["chosen"]
         boards[key] = Board(ax, occ, tgt, name + (f"  (selector chose {ch})" if i == 0 and ch not in ("", "core") else ""))
@@ -154,11 +155,11 @@ def scene_versus(writer, fig):
             txts[n].set_text(f"lost {bd.lost:3d}   moves {ks[n]:3d}/{len(tr['moves'])}   "
                              f"{min(clock, tr['moves'][-1]['t']):6.1f} ms" + ("  done" if done else ""))
         clock_t.set_text(f"hardware clock {clock:6.1f} ms   ·   expected loss on this array (exact, averaged over "
-                         f"random losses): AtomSort {pair['AtomSort v5']['ev']['exp_losses_plan']:.1f}, "
+                         f"random losses): AtomSort {pair['AtomSort v6']['ev']['exp_losses_plan']:.1f}, "
                          f"Tetris {pair['Tetris']['ev']['exp_losses_plan']:.1f} atoms")
         writer.grab_frame()
     # one honest caption card for this array
-    a, t = pair["AtomSort v5"]["ev"]["exp_losses_plan"], pair["Tetris"]["ev"]["exp_losses_plan"]
+    a, t = pair["AtomSort v6"]["ev"]["exp_losses_plan"], pair["Tetris"]["ev"]["exp_losses_plan"]
     card(writer, fig, "One array is one draw", [
         (f"On this array the expected loss is {a:.1f} (AtomSort) vs {t:.1f} (Tetris) atoms: almost the same.", "white", 26),
         ("The live counters above are one random draw of losses on top of that.", PALE, 24),
@@ -188,7 +189,7 @@ def scene_closed_loop(writer, fig):
             head.set_text(f"Round {rnd}: camera image"); sub.set_text(f"{holes} target sites are empty.\nPlan the repair.")
             cnt.set_text(f"round        {rnd}\natoms lost   {total_lost:4d}")
             b.render(); writer.grab_frame()
-        pl = plan_v5(meas, tgt, cfg, prof)
+        pl = plan_v6(meas, tgt, cfg, prof)
         tr = trace(true, pl.moves, cfg, prof, rng=[777, rnd, 11])
         moves = tr["moves"]; T_end = moves[-1]["t"] if moves else 0.0
         n = int((9 if rnd == 1 else 5) * FPS); per = max(T_end, 1e-9) / n; k, clock = 0, 0.0
@@ -226,21 +227,22 @@ def main():
         scene_walkthrough(writer, fig)
         scene_versus(writer, fig)
         scene_closed_loop(writer, fig)
-        card(writer, fig, "Results (1200 unseen arrays)", [
-            ("Atoms lost by AtomSort v5 relative to the best of 17 reference planners (loading 0.5 to 0.6)", "white", 26),
-            (f"fast hardware:          U {h[('spec', 'U')][0]:+.0f} … {h[('spec', 'U')][1]:+.0f} %     P {h[('spec', 'P')][0]:+.0f} … {h[('spec', 'P')][1]:+.0f} %", MINT, 28),
-            (f"Darmstadt-like:         U {h[('darmstadt', 'U')][0]:+.0f} … {h[('darmstadt', 'U')][1]:+.0f} %     P {h[('darmstadt', 'P')][0]:+.0f} … {h[('darmstadt', 'P')][1]:+.0f} %", MINT, 28),
-            (f"slow (Barredo 2016):    U {h[('barredo', 'U')][0]:+.0f} … {h[('barredo', 'U')][1]:+.0f} %     P {h[('barredo', 'P')][0]:+.0f} … {h[('barredo', 'P')][1]:+.0f} %", MINT, 28),
-            ("vs those 17: lower in all 576 timing settings per move model · median planning time 3.1 ms", PALE, 24),
-            ("Reference #18, PSCA (Loh lab 2023): paper-faithful version beaten in every setting (−28 to −49 %)", "white", 24),
-            ("but a minimal-transfer PSCA variant beats v5 in 330 of 576 P-model settings", "#ffb4ae", 24),
-            ("U = all tones move together, P = each tone moves separately · paired 95 % CIs within ±0.9 points", PALE, 20)],
+        hp = headline_numbers("psca|rel")
+        card(writer, fig, "Results (fresh test set, never tuned on)", [
+            ("Atoms lost by AtomSort v6 relative to PSCA, the strongest of 18 reference planners (~1000 atoms, loading 0.5–0.6)", "white", 21),
+            (f"fast hardware:          U {hp[('spec', 'U')][0]:+.0f} … {hp[('spec', 'U')][1]:+.0f} %     P {hp[('spec', 'P')][0]:+.0f} … {hp[('spec', 'P')][1]:+.0f} %", MINT, 28),
+            (f"Darmstadt-like:         U {hp[('darmstadt', 'U')][0]:+.0f} … {hp[('darmstadt', 'U')][1]:+.0f} %     P {hp[('darmstadt', 'P')][0]:+.0f} … {hp[('darmstadt', 'P')][1]:+.0f} %", MINT, 28),
+            (f"slow (Barredo 2016):    U {hp[('barredo', 'U')][0]:+.0f} … {hp[('barredo', 'U')][1]:+.0f} %     P {hp[('barredo', 'P')][0]:+.0f} … {hp[('barredo', 'P')][1]:+.0f} %", MINT, 28),
+            (f"vs the best of the 17 earlier planners: {min(v[0] for v in h.values()):+.0f} to {max(v[1] for v in h.values()):+.0f} % · lower in all 576 timing settings per model", PALE, 24),
+            ("10k–20k atoms, P model: lower loss than PSCA in all 36 settings (−1 to −7 %), than v5 by 5–26 %", "white", 24),
+            ("Planning 37× faster than v5 at 20,000 atoms (1.10 s → 30 ms)", "white", 24),
+            ("U = all tones move together, P = each tone moves separately · paired 95 % CIs within ±0.6 points", PALE, 20)],
              11.0)
         card(writer, fig, "Honest limits", [
             ("Simulation only: not yet validated on hardware", "white", 28),
-            ("P model: a minimal-transfer PSCA variant loses fewer atoms than v5 in most slow-hardware settings", PALE, 24),
-            ("and above ~2 700 atoms (by up to 23 %)", PALE, 24),
-            ("Fill success is not significantly better than the best reference at 200 trials", PALE, 24),
+            ("U model, loading 0.55, 10k–20k atoms, fast hardware: PSCA loses up to 22 % fewer atoms", PALE, 24),
+            ("PSCA is also better on 5 of 30 odd-shaped target settings", PALE, 24),
+            ("Closed loop, U model, loading 0.5, fast hardware: fills defect-free less often than v5 (0.13 vs 0.23)", PALE, 24),
             ("With 10× better pick-up survival, Tetris wins in many settings", PALE, 24)], 8.0)
         card(writer, fig, "Try it", [
             ("github.com/varshith-varshi/atomsort  ·  open source (MIT)", "white", 28),

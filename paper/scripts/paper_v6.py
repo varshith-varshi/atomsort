@@ -103,7 +103,8 @@ def main():
          r"set & timing & model & atoms & psca-multi & +hole order, min.\ movers & LP2 w/o hole order & LP2 w/o min.\ movers & LP2 & LP3 exact merge & LP3 & LP4 \\",
          r"\hline"]
     for r in A:
-        L.append(f"{'1k' if r['set'] == 'heldout' else '10k--20k'} & {names[r['timing']]} & {r['model']} & {r['atoms']:.0f} & " +
+        lab = ("1k (held-out cells)" if r["set"] == "heldout" else "1k (size set)") if r["atoms"] < 3000 else "10k--20k"
+        L.append(f"{lab} & {names[r['timing']]} & {r['model']} & {r['atoms']:.0f} & " +
                  " & ".join(f"{r[n]:.1f}" for n in ("psca-multi", "lp-pscaexec", "lp2-rm0", "lp2-w0", "lp2", "lp3-exact", "lp3", "lp4")) + r" \\")
         N[f"abl|{r['set']}|{r['timing']}|{r['model']}"] = {n: round(r[n], 2) for n in
                                                             ("psca-multi", "lp-pscaexec", "lp2-rm0", "lp2-w0", "lp2", "lp3-exact", "lp3", "lp4")}
@@ -120,7 +121,8 @@ def main():
         for fld, lab, col in (("e2e_v5_ms", "v5", "#7f7f7f"), ("e2e_v6_ms", "v6", "#c40000"), ("ms|psca-multi", "psca-multi", "#1f77b4"),
                               ("ms|tetris", "Tetris", "#2ca02c")):
             ax[0].plot(x, [r[fld] for r in rs], marker=mk, color=col, ls="-" if m == "P" else "--", label=f"{lab} ({m})")
-    ax[0].set_xscale("log"); ax[0].set_yscale("log"); ax[0].set_xlabel("atoms"); ax[0].set_ylabel("planning time (ms), spec timing, p = 0.5")
+    from matplotlib.ticker import NullFormatter
+    ax[0].set_xscale("log"); ax[0].set_yscale("log"); ax[0].xaxis.set_minor_formatter(NullFormatter()); ax[0].set_xlabel("atoms"); ax[0].set_ylabel("planning time (ms), spec timing, p = 0.5")
     ax[0].legend(fontsize=6, ncol=2)
     for k, (lab, title) in enumerate((("v5", "v6 vs v5"), ("psca", "v6 vs psca-multi"))):
         a = ax[k + 1]
@@ -130,6 +132,8 @@ def main():
             e = [[r[f"{lab}|rel"] - r[f"{lab}|lo"] for r in rs], [r[f"{lab}|hi"] - r[f"{lab}|rel"] for r in rs]]
             a.errorbar(x, y, yerr=e, marker="o", ms=3, capsize=2, color=col, label=f"{m}, {pn}")
         a.axhline(0, color="k", lw=0.8); a.set_xscale("log"); a.set_xlabel("atoms")
+        from matplotlib.ticker import NullFormatter
+        a.xaxis.set_minor_formatter(NullFormatter())
         a.set_ylabel(f"Δ charged loss (%), {title}"); a.legend(fontsize=7)
     fig.savefig(os.path.join(FIG, "fig_v6_scaling.pdf")); fig.savefig(os.path.join(M6, "fig_v6_scaling.png"), dpi=130)
     json.dump(N, open(os.path.join(GEN, "numbers_v6.json"), "w"), indent=1, sort_keys=True)

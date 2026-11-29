@@ -1,6 +1,6 @@
 # QEC paper claims check
 
-63 claims, 0 failures
+68 claims, 0 failures
 
 | claim | value | ok |
 |---|---|---|
@@ -56,6 +56,7 @@
 | AOYAMA-ST overtakes (timing) | `from SCEN $d=15$ on` | yes |
 | sensitivity loss05: identical failing shots | `` | yes |
 | sensitivity fpga: identical failing shots | `` | yes |
+| sensitivity fpga282: identical failing shots | `` | yes |
 | sensitivity loss2: identical failing shots | `` | yes |
 | sensitivity gap100: identical failing shots | `` | yes |
 | sensitivity stream: identical failing shots | `` | yes |
@@ -67,3 +68,7 @@
 | sensitivity loss05 = $-1.9\%$ | `$-1.9\%$` | yes |
 | sensitivity stream = $-2.0\%$ | `$-2.0\%$` | yes |
 | sensitivity base | `base $-4.4\%$` | yes |
+| v6 plan time U | `29.8\,ms (uniform displacement)` | yes |
+| v6 plan time P | `4.2\,ms (per-tone` | yes |
+| v6 speed-ups | `37.4 and 5.5 times faster` | yes |
+| v6 vs v5 P 10k-24k | `5.0--25.8\%` | yes |

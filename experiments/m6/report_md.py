@@ -26,12 +26,14 @@ def render(D, OUT, NUM, tag=""):
     L = [("# AtomSort v6 — TEST SET 1 (round-1 selector; the run that revealed the selector issue)" if tag else
           "# AtomSort v6 — final benchmark on TEST SET 2 (1k–20k atoms)"), "",
          "Scope: arrays of ~1,000 to ~20,000 atoms, the frontier of current experiments; design choices were optimised for "
-         "10k–20k. All numbers below come from the TEST seeds (`experiments/seedsets.json` → `v6_test`, registered before "
-         "any v6 run and not looked at during development). v6 was developed and tuned only on the DEV sets (the former "
+         "10k–20k. All numbers below come from the TEST seeds (`experiments/seedsets.json` → `" + ("v6_test" if tag else "v6_test2") + "`, registered before "
+         "the run and not looked at during development). v6 was developed and tuned only on the DEV sets (the former "
          "held-out sets and a 10k–20k frontier dev set); v5 is the frozen baseline (git tag `v5-baseline-psca`).", "",
          "Metric: charged loss E_ch = expected atoms lost while sorting + atoms lost to vacuum while planning (τ = 30 s), "
          "with idle-machine planning times. Δ = v6 relative to the planner named (negative: v6 loses fewer atoms), paired "
-         "bootstrap 95% CI. W/T/L = CI below 0 / spanning 0 / above 0. Simulation only.", "",
+         "bootstrap 95% CI. W/T/L = CI below 0 / spanning 0 / above 0. Where v6 picks the same plan as v5, the two differ only "
+         "by v6's selector overhead (microseconds; |Δ| < 0.01 %), which the paired CI still resolves as a 'loss'; the summary "
+         "therefore also gives counts with |Δ| < 0.1 % treated as a tie. Simulation only.", "",
          "What v6 is: v5 plus a new line planner (LP: row phase that sends atoms preferentially to rows with target holes, "
          "collapsed to one order-preserving move per line; minimal-movers column map; compiled executor that merges "
          "nested lines; optional orientation choice) and a retuned selector that picks among OUR planners only (v5 core, "
@@ -46,18 +48,25 @@ def render(D, OUT, NUM, tag=""):
             c = cnt(G192, lab, m)
             NUM[f"sweep|{lab}|{m}"] = [c["win"], c["tie"], c["loss"]]
         cu = cnt(G192, "v5", m); cp = cnt(G192, "psca", m); cb = cnt(G192, "bestref", m)
+        pe = Counter(("tie" if abs(r["v5|rel"]) < 0.1 else r["v5|wtl"]) for r in G192 if r["model"] == m)
+        NUM[f"sweep|v5|{m}|pe"] = [pe["win"], pe["tie"], pe["loss"]]
         L.append(f"- **{m} model, 1k atoms, timing sweep (192 settings × 3 loadings):** v6 vs v5 W/T/L "
-                 f"{cu['win']}/{cu['tie']}/{cu['loss']}; vs psca-multi {cp['win']}/{cp['tie']}/{cp['loss']}; vs the best "
+                 f"{cu['win']}/{cu['tie']}/{cu['loss']} (counting |Δ| < 0.1 % as a tie: {pe['win']}/{pe['tie']}/{pe['loss']}); vs psca-multi {cp['win']}/{cp['tie']}/{cp['loss']}; vs the best "
                  f"reference in each cell (incl. psca-multi) {cb['win']}/{cb['tie']}/{cb['loss']}.")
     big = [r for r in S if r["N"] >= 141]
-    for m in "UP":
+    if not S:
+        L.append("- **1k–20k scaling set: not evaluated for test set 1** (its idle timing was stopped because it overlapped "
+                 "the test-set-2 planning jobs, so the timings were not idle; the headline scaling results are from test set 2).")
+    for m in "UP" if S else ():
         rs = [r for r in big if r["model"] == m]
         for lab in ("v5", "psca", "bestref"):
             c = Counter(r[f"{lab}|wtl"] for r in rs)
             NUM[f"frontier|{lab}|{m}"] = [c["win"], c["tie"], c["loss"]]
         cv, cp_ = Counter(r["v5|wtl"] for r in rs), Counter(r["psca|wtl"] for r in rs)
+        pv = Counter(("tie" if abs(r["v5|rel"]) < 0.1 else r["v5|wtl"]) for r in rs)
+        NUM[f"frontier|v5|{m}|pe"] = [pv["win"], pv["tie"], pv["loss"]]
         L.append(f"- **{m} model, 10k–20k atoms (4 timings × 3 sizes × 3 loadings = {len(rs)} cells):** v6 vs v5 "
-                 f"{cv['win']}/{cv['tie']}/{cv['loss']}, Δ {min(r['v5|rel'] for r in rs):+.1f} … {max(r['v5|rel'] for r in rs):+.1f} %; "
+                 f"{cv['win']}/{cv['tie']}/{cv['loss']} (|Δ| < 0.1 % as tie: {pv['win']}/{pv['tie']}/{pv['loss']}), Δ {min(r['v5|rel'] for r in rs):+.1f} … {max(r['v5|rel'] for r in rs):+.1f} %; "
                  f"vs psca-multi {cp_['win']}/{cp_['tie']}/{cp_['loss']}, Δ {min(r['psca|rel'] for r in rs):+.1f} … "
                  f"{max(r['psca|rel'] for r in rs):+.1f} %.")
     sp = [r for r in S if "speedup_med" in r and r["timing"] == "spec" and r["p"] == 0.5]

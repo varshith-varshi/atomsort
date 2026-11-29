@@ -3,7 +3,7 @@ M5: render the demo video (MP4, 1920x1080, ~80 s) and a GIF (960 px) for project
 
   .venv/bin/python demo/make_video.py            -> demo/atomsort_demo.mp4, demo/atomsort_demo.gif
 
-Sections: title (4 s) -> AtomSort stage walkthrough (P model, Darmstadt-like timing, 32x32) -> AtomSort v5 vs Tetris on
+Sections: title (4 s) -> AtomSort stage walkthrough (P model, Darmstadt-like timing, 32x32) -> AtomSort v6 vs Tetris on
 the same loaded 46x46 array on a common hardware clock -> results card (numbers read from results/m3/heldout_grid.csv,
 NEW held-out set) -> limits card. Plans are the real planners; losses are one seeded draw of the paper's loss model.
 """
@@ -20,6 +20,7 @@ from matplotlib.animation import FFMpegWriter
 from atomsort.config_v2 import V2Config
 from atomsort.eval.benchmark import get_planner
 from atomsort.v5.planner import plan_v5
+from atomsort.v6.planner import plan_v6
 from atomsort.v5.demo_trace import trace
 from atomsort.v5.timemodel import digest, CompactDigest
 from experiments.m1.report_timemodel_check import profiles
@@ -79,7 +80,7 @@ def plan_pair(N, p, seed, prof_name, model="P"):
     occ, tgt = instance(p, seed, N, 0.6)
     cfg = V2Config(uniform_displacement=(model == "U"), **prof.planner_overrides())
     out = {}
-    for name, f in (("AtomSort v5", lambda: plan_v5(occ, tgt, cfg, prof)), ("Tetris", lambda: get_planner("tetris")(occ, tgt, cfg))):
+    for name, f in (("AtomSort v6", lambda: plan_v6(occ, tgt, cfg, prof)), ("Tetris", lambda: get_planner("tetris")(occ, tgt, cfg))):
         import time
         f(); f()                                   # warm-up (numba compilation/cache load is not planning time)
         t0 = time.perf_counter(); pl = f(); tp = time.perf_counter() - t0
@@ -100,13 +101,14 @@ def card(writer, fig, lines, secs, big=None):
         writer.grab_frame()
 
 
-def headline_numbers():
-    path = os.path.join(HERE, "..", "results", "m3", "heldout_grid.csv")
+def headline_numbers(col="best17|rel"):
+    """v6 vs the given reference column on test set 2 (results/m6/v6_heldout_grid.csv), min/max over loadings."""
+    path = os.path.join(HERE, "..", "results", "m6", "v6_heldout_grid.csv")
     rows = [r for r in csv.DictReader(open(path)) if r["named"] == "True"]
     out = {}
     for nm in ("spec", "darmstadt", "barredo"):
         for m in "UP":
-            v = [float(r["v5|rel"]) for r in rows if r["profile"] == nm and r["model"] == m]
+            v = [float(r[col]) for r in rows if r["profile"] == nm and r["model"] == m]
             out[(nm, m)] = (min(v), max(v))
     return out
 
@@ -121,9 +123,9 @@ def main():
                            ("simulation · real planners · paper loss model", MINT, 22)], 4.0, big="AtomSort")
         # --- stage walkthrough
         occ, tgt, pair = plan_pair(32, 0.5, 777, "spec")
-        tr = pair["AtomSort v5"]["tr"]
+        tr = pair["AtomSort v6"]["tr"]
         fig.clf(); fig.set_facecolor(BG)
-        ax = fig.add_axes([0.03, 0.06, 0.5, 0.82]); b = Board(ax, occ, tgt, "AtomSort v5 · 32×32 · P model · fast (spec) timing")
+        ax = fig.add_axes([0.03, 0.06, 0.5, 0.82]); b = Board(ax, occ, tgt, "AtomSort v6 · 32×32 · P model · fast (spec) timing")
         info = fig.text(0.58, 0.80, "", color=DEEP, fontsize=34, fontweight="bold")
         sub = fig.text(0.58, 0.72, "", color=TEAL, fontsize=24)
         cnt = fig.text(0.58, 0.45, "", color=DEEP, fontsize=26, family="DejaVu Sans Mono", linespacing=1.6)
@@ -159,7 +161,7 @@ def main():
         fig.text(0.5, 0.955, "Same loaded array, same hardware (Darmstadt-like, P model, 46×46, ~1060 atoms)",
                  ha="center", color=DEEP, fontsize=26, fontweight="bold")
         boards, txts = {}, {}
-        for i, name in enumerate(("AtomSort v5", "Tetris")):
+        for i, name in enumerate(("AtomSort v6", "Tetris")):
             ax = fig.add_axes([0.02 + 0.5 * i, 0.16, 0.46, 0.72])
             ch = pair[name]["chosen"]
             boards[name] = Board(ax, occ, tgt, name + (f" (selector chose {ch})" if ch not in ("", "core", "tetris") else ""))
@@ -183,7 +185,7 @@ def main():
                 txts[n].set_text(f"lost {bd.lost:3d}   moves {ks[n]:3d}/{len(tr['moves'])}   "
                                  f"{min(clock, tr['moves'][-1]['t']):6.1f} ms" + ("  ✓" if done else ""))
             clock_t.set_text(f"hardware clock {clock:6.1f} ms   ·   expected loss (analytic): AtomSort "
-                             f"{pair['AtomSort v5']['ev']['exp_losses_plan']:.1f}, Tetris {pair['Tetris']['ev']['exp_losses_plan']:.1f} atoms")
+                             f"{pair['AtomSort v6']['ev']['exp_losses_plan']:.1f}, Tetris {pair['Tetris']['ev']['exp_losses_plan']:.1f} atoms")
             writer.grab_frame()
         # --- results + limits
         h = headline_numbers()

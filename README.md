@@ -38,14 +38,14 @@ import numpy as np
 from atomsort.config_v2 import V2Config
 from atomsort.model import random_occupancy, centered_square
 from atomsort.model.v2_eval import v2_validate
-from atomsort.v5.planner import plan_v5
+from atomsort.v6.planner import plan_v6
 from atomsort.v5.timemodel import TimeProfile, digest, CompactDigest
 
 occ = random_occupancy(46, 0.55, rng=1)                 # random loading, 46 x 46 sites
 tgt = centered_square(46, 28)                           # 28 x 28 target
 cfg = V2Config(uniform_displacement=False)              # P model: one displacement per AOD tone
 hw  = TimeProfile(t_pick=175e-6, t_drop=175e-6, a_max=891.0)   # your hardware's move timing
-plan = plan_v5(occ, tgt, cfg, hw)                       # AtomSort v5 (adapts to the timing)
+plan = plan_v6(occ, tgt, cfg, hw)                       # AtomSort v6 (adapts to the timing; 1st call compiles)
 print(plan.info["chosen"], len(plan.moves), v2_validate(occ, plan.moves, cfg, tgt)["legal"])
 print(CompactDigest.of(digest(occ, plan.moves, tgt, cfg)).evaluate(hw, plan.info["plan_time_s"]))
 ```
@@ -63,6 +63,30 @@ Live demo: open `demo/index.html` in a browser (no server needed), or
 `demo/index.html?N=46&p=0.5&model=P&prof=darmstadt&speed=1&auto=1`. Video: `demo/atomsort_demo.mp4`.
 
 ## Results (simulation, honest summary)
+
+### AtomSort v6 (current) — test set 2, 1k–20k atoms
+
+Full report: [`results/m6/V6_REPORT.md`](results/m6/V6_REPORT.md) (tables: `results/m6/V6_BENCHMARK.md`; what changed:
+`results/m6/WHAT_CHANGED_v5_to_v6.md`). v6 adds a line planner (PSCA-style two phases with a hole-first row order, one
+order-preserving move per line, a compiled executor that merges nested lines, and a rows-or-columns-first choice) and a
+loading-aware selector tuned on development sets only with a 1 % per-cell guard against v5. Evaluated once on fresh
+test seeds (`v6_test2`), idle-machine planning times, paired bootstrap 95 % CIs. 18 reference planners: the 17 below
+plus PSCA (`psca-multi`, its strongest reading).
+
+| | U model | P model |
+|---|---|---|
+| ~1k atoms, 576 timing cells: W/T/L vs psca-multi | 576 / 0 / 0 | 571 / 4 / 1 |
+| ~1k atoms: W/T/L vs best of the 17 earlier references | 576 / 0 / 0 | 576 / 0 / 0 |
+| 10k–20k atoms, 36 cells: Δ charged loss vs v5 | −32.4 … 0.0 % (W/T/L 12/24/0 with \|Δ\| < 0.1 % as tie) | −25.8 … −5.0 % (36/0/0) |
+| 10k–20k atoms: W/T/L vs psca-multi | 32 / 1 / 3 (Δ −20.0 … +22.1 %) | 36 / 0 / 0 (Δ −7.0 … −1.0 %) |
+| planning time at 20,045 atoms (v5 → v6) | 1104.6 → 29.8 ms (**×37.4**) | 23.4 → 4.2 ms (×5.5) |
+
+Where v6 still loses: U model at loading 0.55 with 10k–20k atoms on fast timing (psca-multi better by up to 22 %:
+the selector keeps v5's slow lr1 there), one P-model cell at ~5k atoms (+1.7 % vs v5), five odd-shape cells vs
+psca-multi, and closed-loop fill success at U, p = 0.5 on fast timings. Test set 1 (an earlier selector, which lost to
+v5 at loading 0.6) is kept as history in `results/m6/V6_BENCHMARK_test1.md`.
+
+### AtomSort v5 (previous version, kept for reference)
 
 Metric: **charged loss** = expected atoms lost while executing the plan + atoms lost to vacuum decay while the
 planner runs (τ = 30 s). Δ = AtomSort v5 vs the best of 17 reference planners (always Tetris or Tetris + repair),
@@ -108,13 +132,14 @@ atomsort/model/        rules of the game: moves, legality checker, time & loss m
 atomsort/planners/     v1–v3 planners and all reference planners (Tetris, Hungarian, Endres, ...)
 atomsort/external/     atommovr adapter
 atomsort/v4/           frozen real-time planner (tag v4-baseline), hardware profiles, API/CLI, closed loop
-atomsort/v5/           time profiles, S2 batching, overhead-aware policy + selector (production: plan_v5)
+atomsort/v5/           time profiles, S2 batching, overhead-aware policy + selector (plan_v5, frozen: tag v5-baseline-psca)
+atomsort/v6/           line planner (LP2/LP3/LP4, compiled), loading-aware selector (production: plan_v6)
 experiments/           one folder per milestone (config + scripts); seedsets.json = dev/held-out split
 results/               tables and figures (large intermediates are regenerated, not committed)
 demo/                  interactive page + video
 docs/                  literature, idea bank, code tour, how-it-works, results explained, judge Q&A, changelog
 paper/                 LaTeX paper, generators and reference checks
-tests/                 legality, regression (frozen v4 numbers), v5 modules; run by CI
+tests/                 legality, regression (frozen v4 numbers), v5 and v6 modules (incl. 10k/20k legality); run by CI
 ```
 
 Start with [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) and [docs/CODE_TOUR.md](docs/CODE_TOUR.md).

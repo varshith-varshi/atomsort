@@ -1,17 +1,24 @@
 {
  "U": {
-  "k_shape": 0.5,
-  "n_big": 1500,
-  "k_lp": 1,
+  "k_shape": 2,
   "n_eng": 1500,
+  "f_split": 0.525,
+  "k_lp_lo": 0.25,
+  "k_lp_hi": null,
+  "n_big_lo": 1500,
+  "n_big_hi": null,
   "n_orient": null
  },
  "P": {
   "k_shape": 0.5,
-  "n_big": 1500,
-  "k_lp": 0.25,
   "n_eng": 0,
+  "f_split": 0.575,
+  "k_lp_lo": 0.25,
+  "k_lp_hi": 4,
+  "n_big_lo": 1500,
+  "n_big_hi": 4000,
   "n_orient": null
  },
- "_doc": "v6 S1 parameters (experiments/m6/tune_selector.py, DEV sets only). None = infinity."
+ "_doc": "v6 S1 parameters, round 2 (experiments/m6/tune_selector2.py, DEV sets only; loading-aware with a 1 % per-cell guard against v5). None = infinity.",
+ "_version": 2
 }

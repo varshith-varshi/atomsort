@@ -87,10 +87,12 @@ def main(argv=None):
                 row["gate6"], _ = med(lambda: decide(features(occ, tgt, cfg, named["darmstadt"]), is_rect(tgt), pol6, pol5), a.reps)
             if not a.no_e2e:
                 for pn in NAMED + ["psca_atlas"]:
-                    row[f"e2e_v5@{pn}"], _ = med(lambda: plan_v5(occ, tgt, cfg, named[pn]), a.reps) if rect else (float("nan"), None)
+                    row[f"e2e_v5@{pn}"], _ = med(lambda: plan_v5(occ, tgt, cfg, named[pn]), a.reps)   # non-rect too (v5 with its S1 fix)
                     if have_v6:
                         row[f"e2e_v6@{pn}"], _ = med(lambda: plan_v6(occ, tgt, cfg, named[pn]), a.reps)
             rows.append(row)
+            if len(rows) % 50 == 0:
+                print(f"    {len(rows)} rows ({time.time() - t0:.0f}s)", flush=True)
         print(f"  {a.set} {a.what} {model} done ({time.time() - t0:.0f}s, load {loadavg()})", flush=True)
     meta.update(end=time.ctime(), load_end=loadavg(), seconds=time.time() - t0)
     keys = []

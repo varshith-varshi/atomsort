@@ -177,6 +177,16 @@ for v, txt in [("fpga", "zero software latency"), ("gap100", "reservoir 100\\,\\
 claim("sensitivity base", f"base ${pc(T('fast_acloss', 9, 'BATCH2D'), T('fast_acloss', 9, 'PAR')):.1f}\\%$",
       "(BATCH2D vs PAR, base $-4.4\\%$, failing shots identical in every variant)")
 
+# ---------------- AtomSort v6 section (results/m6, test set 2) ----------------
+import csv as _csv
+_S = list(_csv.DictReader(open(os.path.join(ROOT, "results", "m6", "v6_scaling_grid.csv"))))
+_sp = {m: [r for r in _S if r["timing"] == "spec" and r["p"] == "0.5" and r["model"] == m and r["N"] == "200"][0] for m in "UP"}
+claim("v6 plan time U", f"{float(_sp['U']['e2e_v6_ms']):.1f}\\,ms (uniform displacement)", "v6 plans in 29.8\\,ms (uniform displacement) and 4.2\\,ms (per-tone displacement)")
+claim("v6 plan time P", f"{float(_sp['P']['e2e_v6_ms']):.1f}\\,ms (per-tone", "v6 plans in 29.8\\,ms (uniform displacement) and 4.2\\,ms (per-tone displacement)")
+claim("v6 speed-ups", f"{float(_sp['U']['speedup_med']):.1f} and {float(_sp['P']['speedup_med']):.1f} times faster", "37.4 and 5.5 times faster than v5")
+_big = [float(r["v5|rel"]) for r in _S if r["model"] == "P" and int(r["N"]) >= 141]
+claim("v6 vs v5 P 10k-24k", f"{abs(max(_big)):.1f}--{abs(min(_big)):.1f}\\%", "its expected assembly loss is 5.0--25.8\\% below v5's")
+
 # ---------------- write ----------------
 L = ["# QEC paper claims check", "", f"{len(RES)} claims, {len(FAILS)} failures", "", "| claim | value | ok |", "|---|---|---|"]
 L += [f"| {n} | `{v}` | {'yes' if ok else '**NO**'} |" for n, v, ok in RES]

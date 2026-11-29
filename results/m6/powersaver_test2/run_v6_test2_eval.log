@@ -1,0 +1,127 @@
+    50 rows (112s)
+    100 rows (224s)
+    150 rows (338s)
+    200 rows (460s)
+    250 rows (548s)
+    300 rows (642s)
+    350 rows (732s)
+    400 rows (822s)
+    450 rows (892s)
+    500 rows (961s)
+    550 rows (1030s)
+    600 rows (1100s)
+  test2 heldout U done (1100s, load (1.86, 2.2, 4.04))
+    650 rows (1169s)
+    700 rows (1239s)
+    750 rows (1308s)
+    800 rows (1378s)
+    850 rows (1429s)
+    900 rows (1483s)
+    950 rows (1536s)
+    1000 rows (1588s)
+    1050 rows (1629s)
+    1100 rows (1669s)
+    1150 rows (1710s)
+    1200 rows (1751s)
+  test2 heldout P done (1751s, load (1.97, 2.27, 3.13))
+wrote {'start': 'Sun Nov 29 02:04:57 2026', 'load_start': (2.88, 6.92, 8.46), 'cpu': 'x86_64', 'reps': 3, 'v6_policy': True, 'note': "slow references (tetris*, hungarian, endres, shuttle) are timed with 1 repetition above 10,000 atoms; started when the 1-min load was < 4 (the desktop's browsers keep it at ~3.5; 16 hardware threads, timing is 1 process)", 'end': 'Sun Nov 29 02:34:08 2026', 'load_end': (1.97, 2.27, 3.13), 'seconds': 1751.1073575019836}
+    50 rows (19s)
+    100 rows (30s)
+    150 rows (35s)
+  test2 targets U done (35s, load (2.05, 2.26, 3.09))
+    200 rows (43s)
+    250 rows (47s)
+    300 rows (49s)
+  test2 targets P done (49s, load (2.12, 2.26, 3.08))
+wrote {'start': 'Sun Nov 29 02:34:09 2026', 'load_start': (1.97, 2.27, 3.13), 'cpu': 'x86_64', 'reps': 3, 'v6_policy': True, 'note': "slow references (tetris*, hungarian, endres, shuttle) are timed with 1 repetition above 10,000 atoms; started when the 1-min load was < 4 (the desktop's browsers keep it at ~3.5; 16 hardware threads, timing is 1 process)", 'end': 'Sun Nov 29 02:34:58 2026', 'load_end': (2.12, 2.26, 3.08), 'seconds': 49.1902916431427}
+    50 rows (6394s)
+    100 rows (9284s)
+    150 rows (10484s)
+    200 rows (11090s)
+    250 rows (11353s)
+    300 rows (11530s)
+    350 rows (11619s)
+    400 rows (11668s)
+  test2 scaling U done (11677s, load (1.57, 1.99, 2.02))
+    450 rows (12946s)
+    500 rows (13870s)
+    550 rows (14308s)
+    600 rows (14542s)
+    650 rows (14618s)
+    700 rows (14706s)
+    750 rows (14739s)
+    800 rows (14765s)
+  test2 scaling P done (14771s, load (2.41, 2.17, 1.97))
+wrote {'start': 'Sun Nov 29 02:34:59 2026', 'load_start': (2.12, 2.26, 3.08), 'cpu': 'x86_64', 'reps': 3, 'v6_policy': True, 'note': "slow references (tetris*, hungarian, endres, shuttle) are timed with 1 repetition above 10,000 atoms; started when the 1-min load was < 4 (the desktop's browsers keep it at ~3.5; 16 hardware threads, timing is 1 process)", 'end': 'Sun Nov 29 06:41:11 2026', 'load_end': (2.41, 2.17, 1.97), 'seconds': 14771.255645036697}
+  20/120 (47s)
+  40/120 (81s)
+  60/120 (104s)
+  80/120 (125s)
+  100/120 (143s)
+  120/120 (157s)
+## 7. Closed loop with imaging errors (test set, ~1,000 atoms)
+
+First 20 test arrays per cell × 10 Monte Carlo repetitions, common random numbers; imaging errors 0.1 %; up to 3 rearrangement rounds; charged = all atoms lost over the rounds + first-round planning charge (idle end-to-end time). Fill success = fraction of runs ending defect-free; CIs over (array, repetition) pairs.
+
+| model | p | timing | Δ lost v6 vs v5 | Δ vs psca-multi | Δ vs best Tetris | fill success v6 / v5 / psca-multi / Tetris best | success v6 − psca-multi [CI] | success v6 − v5 [CI] |
+|---|---|---|---|---|---|---|---|---|
+| P | 0.5 | barredo | -18.7 [-21.9, -15.3] | -10.1 [-13.6, -6.7] | -18.6 [-22.1, -15.0] | 0.10 / 0.06 / 0.06 / 0.17 | +0.05 [-0.01, +0.10] | +0.05 [+0.00, +0.10] |
+| P | 0.5 | darmstadt | -9.2 [-12.4, -5.5] | -7.6 [-10.7, -4.2] | -13.5 [-16.8, -10.0] | 0.17 / 0.17 / 0.09 / 0.17 | +0.08 [+0.01, +0.14] | -0.01 [-0.08, +0.07] |
+| P | 0.5 | spec | -2.1 [-6.5, +2.5] | -7.2 [-10.6, -3.4] | -13.5 [-17.0, -9.5] | 0.20 / 0.21 / 0.12 / 0.15 | +0.07 [+0.00, +0.15] | -0.02 [-0.10, +0.07] |
+| P | 0.55 | barredo | -20.0 [-23.1, -16.8] | -12.7 [-16.2, -9.2] | -20.4 [-23.8, -17.0] | 0.17 / 0.12 / 0.07 / 0.17 | +0.10 [+0.04, +0.17] | +0.06 [-0.01, +0.12] |
+| P | 0.55 | darmstadt | -5.8 [-9.9, -1.5] | -9.9 [-13.5, -6.2] | -13.6 [-17.3, -9.8] | 0.22 / 0.17 / 0.12 / 0.13 | +0.10 [+0.01, +0.17] | +0.04 [-0.03, +0.12] |
+| P | 0.55 | spec | -1.3 [-5.5, +3.1] | -9.4 [-13.2, -5.4] | -16.5 [-20.5, -12.4] | 0.26 / 0.18 / 0.12 / 0.17 | +0.13 [+0.06, +0.21] | +0.07 [-0.01, +0.17] |
+| P | 0.6 | barredo | -11.5 [-15.2, -7.6] | -12.1 [-15.6, -8.8] | -12.5 [-16.1, -8.4] | 0.23 / 0.14 / 0.10 / 0.14 | +0.14 [+0.07, +0.21] | +0.09 [+0.01, +0.16] |
+| P | 0.6 | darmstadt | -0.1 [-0.3, +0.1] | -4.7 [-8.8, -0.5] | -5.7 [-9.6, -1.7] | 0.23 / 0.23 / 0.15 / 0.16 | +0.07 [+0.00, +0.15] | +0.00 [+0.00, +0.00] |
+| P | 0.6 | spec | +0.0 [-0.0, +0.1] | -18.4 [-22.4, -14.2] | -20.3 [-24.2, -16.3] | 0.30 / 0.31 / 0.17 / 0.16 | +0.13 [+0.05, +0.21] | -0.01 [-0.01, +0.00] |
+| U | 0.5 | barredo | -8.6 [-11.1, -6.2] | -13.8 [-16.1, -11.5] | -18.2 [-20.5, -16.1] | 0.04 / 0.03 / 0.04 / 0.03 | +0.01 [-0.04, +0.04] | +0.01 [-0.03, +0.04] |
+| U | 0.5 | darmstadt | -6.6 [-9.7, -3.3] | -8.2 [-11.3, -4.9] | -17.3 [-20.1, -14.5] | 0.07 / 0.15 / 0.06 / 0.10 | +0.01 [-0.03, +0.07] | -0.08 [-0.14, -0.03] |
+| U | 0.5 | spec | +8.6 [+4.3, +13.1] | -5.1 [-8.9, -1.3] | -11.2 [-14.8, -7.7] | 0.13 / 0.23 / 0.09 / 0.17 | +0.04 [-0.02, +0.10] | -0.10 [-0.17, -0.02] |
+| U | 0.55 | barredo | -2.1 [-2.8, -1.4] | -12.7 [-15.3, -10.2] | -13.5 [-16.2, -10.8] | 0.05 / 0.04 / 0.03 / 0.03 | +0.02 [-0.02, +0.06] | +0.01 [-0.03, +0.04] |
+| U | 0.55 | darmstadt | +0.1 [-0.4, +0.7] | -11.8 [-14.9, -8.7] | -13.7 [-16.6, -10.6] | 0.15 / 0.17 / 0.08 / 0.11 | +0.07 [+0.01, +0.13] | -0.02 [-0.05, +0.01] |
+| U | 0.55 | spec | -0.0 [-0.2, +0.2] | -18.7 [-22.2, -15.4] | -17.6 [-21.0, -14.0] | 0.25 / 0.25 / 0.08 / 0.17 | +0.17 [+0.11, +0.24] | +0.00 [+0.00, +0.00] |
+| U | 0.6 | barredo | -0.0 [-0.0, -0.0] | -19.7 [-21.9, -17.2] | -10.7 [-13.4, -7.7] | 0.10 / 0.10 / 0.03 / 0.10 | +0.07 [+0.03, +0.12] | +0.00 [+0.00, +0.00] |
+| U | 0.6 | darmstadt | -0.0 [-0.0, +0.0] | -17.2 [-20.0, -14.5] | -15.1 [-18.4, -11.7] | 0.14 / 0.14 / 0.10 / 0.14 | +0.04 [-0.02, +0.10] | +0.00 [+0.00, +0.00] |
+| U | 0.6 | spec | -0.0 [-0.1, -0.0] | -16.4 [-20.1, -12.6] | -17.8 [-21.3, -14.0] | 0.23 / 0.23 / 0.18 / 0.17 | +0.06 [-0.02, +0.13] | +0.00 [+0.00, +0.00] |
+data written; tables in write_md()
+# AtomSort v6 — final benchmark on TEST SET 2 (1k–20k atoms)
+
+Scope: arrays of ~1,000 to ~20,000 atoms, the frontier of current experiments; design choices were optimised for 10k–20k. All numbers below come from the TEST seeds (`experiments/seedsets.json` → `v6_test2`, registered before the run and not looked at during development). v6 was developed and tuned only on the DEV sets (the former held-out sets and a 10k–20k frontier dev set); v5 is the frozen baseline (git tag `v5-baseline-psca`).
+
+Metric: charged loss E_ch = expected atoms lost while sorting + atoms lost to vacuum while planning (τ = 30 s), with idle-machine planning times. Δ = v6 relative to the planner named (negative: v6 loses fewer atoms), paired bootstrap 95% CI. W/T/L = CI below 0 / spanning 0 / above 0. Simulation only.
+
+What v6 is: v5 plus a new line planner (LP: row phase that sends atoms preferentially to rows with target holes, collapsed to one order-preserving move per line; minimal-movers column map; compiled executor that merges nested lines; optional orientation choice) and a retuned selector that picks among OUR planners only (v5 core, lr1, LP2, LP3, LP4). Tetris and psca-multi are never chosen by v6.
+
+## Summary
+
+- **U model, 1k atoms, timing sweep (192 settings × 3 loadings):** v6 vs v5 W/T/L 189/0/387; vs psca-multi 575/1/0; vs the best reference in each cell (incl. psca-multi) 575/1/0.
+- **P model, 1k atoms, timing sweep (192 settings × 3 loadings):** v6 vs v5 W/T/L 394/167/15; vs psca-multi 539/36/1; vs the best reference in each cell (incl. psca-multi) 539/36/1.
+- **U model, 10k–20k atoms (4 timings × 3 sizes × 3 loadings = 36 cells):** v6 vs v5 12/0/24, Δ -48.8 … +0.0 %; vs psca-multi 27/1/8, Δ -18.6 … +64.9 %.
+- **P model, 10k–20k atoms (4 timings × 3 sizes × 3 loadings = 36 cells):** v6 vs v5 36/0/0, Δ -28.2 … -11.2 %; vs psca-multi 36/0/0, Δ -6.6 … -0.6 %.
+- **Planning speed (same machine, same arrays, end-to-end, idle medians, spec timing, p = 0.5):** P 1067 atoms: v5 10.9 ms → v6 1.4 ms (×7.5); P 2514 atoms: v5 92.4 ms → v6 2.3 ms (×39.4); P 4989 atoms: v5 10.3 ms → v6 3.6 ms (×2.8); P 9974 atoms: v5 21.3 ms → v6 6.2 ms (×3.5); P 14942 atoms: v5 41.1 ms → v6 9.4 ms (×4.4); P 20045 atoms: v5 60.8 ms → v6 11.3 ms (×5.5); U 1067 atoms: v5 15.9 ms → v6 7.8 ms (×1.9); U 2514 atoms: v5 58.9 ms → v6 8.2 ms (×6.9); U 4989 atoms: v5 172.4 ms → v6 16.2 ms (×10.7); U 9974 atoms: v5 521.4 ms → v6 33.4 ms (×16.0); U 14942 atoms: v5 1389.2 ms → v6 47.5 ms (×28.1); U 20045 atoms: v5 2454.9 ms → v6 59.2 ms (×41.0).
+
+## 1. ~1,000 atoms (N = 46), named hardware timings
+
+| timing | model | p | E_ch v6 | v5 | psca-multi | best of the 17 (which) | Δ vs v5 | Δ vs psca-multi | Δ vs best of the 17 |
+|---|---|---|---|---|---|---|---|---|---|
+| barredo | P | 0.5 | 18.43 | 21.73 | 19.49 | 22.22 (tetris-repair) | -15.2 [-15.4, -14.9] | -5.4 [-5.8, -5.1] | -17.1 [-17.3, -16.8] |
+| barredo | P | 0.55 | 16.82 | 19.78 | 17.60 | 20.19 (tetris-repair) | -15.0 [-15.4, -14.5] | -4.4 [-4.8, -4.1] | -16.7 [-17.1, -16.4] |
+| barredo | P | 0.6 | 15.28 | 15.89 | 15.81 | 17.63 (tetris-repair) | -3.8 [-4.6, -3.0] | -3.4 [-3.8, -3.0] | -13.3 [-13.8, -12.8] |
+| barredo | U | 0.5 | 37.92 | 41.22 | 44.21 | 47.07 (tetris-repair) | -8.0 [-8.5, -7.5] | -14.2 [-14.6, -13.8] | -19.4 [-19.8, -19.1] |
+| barredo | U | 0.55 | 36.59 | 36.59 | 41.18 | 42.17 (tetris-repair) | +0.0 [+0.0, +0.0] | -11.1 [-11.7, -10.6] | -13.2 [-13.6, -12.8] |
+| barredo | U | 0.6 | 30.35 | 30.35 | 37.52 | 36.70 (tetris-repair) | +0.0 [+0.0, +0.0] | -19.1 [-19.6, -18.6] | -17.3 [-18.1, -16.5] |
+| darmstadt | P | 0.5 | 16.53 | 19.38 | 17.57 | 19.91 (tetris-repair) | -14.7 [-14.9, -14.4] | -5.9 [-6.3, -5.6] | -17.0 [-17.3, -16.7] |
+| darmstadt | P | 0.55 | 15.01 | 17.05 | 15.72 | 17.93 (tetris-repair) | -12.0 [-12.5, -11.5] | -4.5 [-4.9, -4.1] | -16.3 [-16.7, -15.9] |
+| darmstadt | P | 0.6 | 13.58 | 13.59 | 13.99 | 15.44 (tetris-repair) | -0.0 [-0.1, +0.0] | -2.9 [-3.4, -2.4] | -12.0 [-12.8, -11.3] |
+| darmstadt | U | 0.5 | 24.92 | 27.67 | 27.92 | 30.54 (tetris-repair) | -9.9 [-10.3, -9.5] | -10.7 [-11.1, -10.3] | -18.4 [-18.7, -18.0] |
+| darmstadt | U | 0.55 | 23.54 | 23.54 | 25.63 | 27.31 (tetris-repair) | +0.0 [+0.0, +0.0] | -8.1 [-8.7, -7.6] | -13.8 [-14.4, -13.2] |
+| darmstadt | U | 0.6 | 19.52 | 19.52 | 23.15 | 23.53 (tetris-repair) | +0.0 [+0.0, +0.0] | -15.7 [-16.1, -15.3] | -17.0 [-17.7, -16.3] |
+| spec | P | 0.5 | 15.61 | 16.83 | 16.64 | 18.74 (tetris-repair) | -7.3 [-7.6, -6.9] | -6.2 [-6.5, -5.9] | -16.7 [-17.0, -16.4] |
+| spec | P | 0.55 | 14.10 | 14.33 | 14.80 | 16.74 (tetris-repair) | -1.6 [-2.0, -1.2] | -4.7 [-5.1, -4.4] | -15.8 [-16.2, -15.4] |
+| spec | P | 0.6 | 12.22 | 12.21 | 13.09 | 14.24 (tetris-repair) | +0.0 [+0.0, +0.1] | -6.7 [-7.0, -6.3] | -14.2 [-14.9, -13.6] |
+| spec | U | 0.5 | 17.71 | 18.21 | 18.89 | 21.22 (tetris-repair) | -2.8 [-3.1, -2.4] | -6.3 [-6.6, -5.9] | -16.5 [-16.8, -16.2] |
+| spec | U | 0.55 | 15.75 | 15.75 | 16.93 | 18.90 (tetris-repair) | +0.0 [+0.0, +0.0] | -6.9 [-7.3, -6.6] | -16.7 [-17.2, -16.1] |
+| spec | U | 0.6 | 13.60 | 13.60 | 15.04 | 16.09 (tetris-repair) | +0.0 [+0.0, +0.0] | -9.6 [-9.9, -9.2] | -15.5 [-16.1, -14.8] |
+
+v6's choices on these arrays (share of array × named timing): U spec: core 402, lp2 198; U darmstadt: core 356, lp2 198, lr1 46; U barredo: core 258, lp2 198, lr1 144; P spec: core 201, lp4 399; P darmstadt: core 199, lp4 399, lr1 2; P barredo: lp4 600.
+V6_TEST2_DONE

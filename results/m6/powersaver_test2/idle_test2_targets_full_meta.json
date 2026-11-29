@@ -1,0 +1,19 @@
+{
+ "start": "Sun Nov 29 02:34:09 2026",
+ "load_start": [
+  1.97,
+  2.27,
+  3.13
+ ],
+ "cpu": "x86_64",
+ "reps": 3,
+ "v6_policy": true,
+ "note": "slow references (tetris*, hungarian, endres, shuttle) are timed with 1 repetition above 10,000 atoms; started when the 1-min load was < 4 (the desktop's browsers keep it at ~3.5; 16 hardware threads, timing is 1 process)",
+ "end": "Sun Nov 29 02:34:58 2026",
+ "load_end": [
+  2.12,
+  2.26,
+  3.08
+ ],
+ "seconds": 49.1902916431427
+}

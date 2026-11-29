@@ -203,14 +203,14 @@ def targets(pol5, pol6):
                     f = feat(r, prof)
                     ch, _ = decide(f, rect, pol6, pol5)
                     if ch == "core":
-                        cd, ms = r["cands"][f"v5core@{pn}"], t.get(f"e2e_v6@{pn}", 0.0)
+                        cd, ms = r["cands"][f"v5core@{pn}"], t[f"e2e_v6@{pn}"]
                     elif ch == "lr1":
-                        cd, ms = r["cands"][f"v5@{pn}"], t.get(f"e2e_v6@{pn}", 0.0)
+                        cd, ms = r["cands"][f"v5@{pn}"], t[f"e2e_v6@{pn}"]
                     else:
                         cd, ms = r["cands"][ch], t[ch] + t["gate6"]
                     V["v6"].append(ev(cd, prof, ms))
                     if f"v5@{pn}" in r["cands"]:
-                        V["v5"].append(ev(r["cands"][f"v5@{pn}"], prof, t.get(f"e2e_v5@{pn}", 0.0)))
+                        V["v5"].append(ev(r["cands"][f"v5@{pn}"], prof, t[f"e2e_v5@{pn}"]))   # no silent 0-ms default
                     else:
                         err5 += 1
                     V["psca-multi"].append(ev(r["cands"]["psca-multi"], prof, t["psca-multi"]))
@@ -230,6 +230,8 @@ def ablation():
     _, named = profiles()
     out = []
     for what in ("heldout", "scaling"):
+        if not os.path.exists(os.path.join(OUT, f"idle_{SET}_{what}_full.csv")):
+            continue
         res, T = load(what)
         for pn in ("spec", "barredo"):
             prof = named[pn]
@@ -255,7 +257,8 @@ def main(argv=None):
     SET = a.set
     pol5, pol6 = load_v5(), load_v6()
     H, Hn, picks = heldout(pol5, pol6)
-    S = scaling(pol5, pol6)
+    have_s = os.path.exists(os.path.join(OUT, f"idle_{SET}_scaling_full.csv"))
+    S = scaling(pol5, pol6) if have_s else []
     G = targets(pol5, pol6)
     A = ablation()
     pickle.dump(dict(H=H, Hn=Hn, picks=picks, S=S, G=G, A=A), open(os.path.join(OUT, f"v6_report_data{tag()}.pkl"), "wb"))
@@ -266,7 +269,7 @@ def main(argv=None):
 def write_md():
     D = pickle.load(open(os.path.join(OUT, f"v6_report_data{tag()}.pkl"), "rb"))
     from experiments.m6.report_md import render
-    render(D, OUT, NUM)
+    render(D, OUT, NUM, tag())
 
 
 if __name__ == "__main__":

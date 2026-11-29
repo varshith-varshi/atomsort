@@ -47,7 +47,7 @@ This paper asks a concrete question: how much of a QEC cycle does replacement co
 \emph{Metric.} For memories, logical error per second rewards slow cycles because neutral-atom errors are dominated by operations, not idling~\cite{ac2026toric}. We therefore report the pair (logical error per cycle $\varepsilon$, cycle time $T$) and test error differences with an exact McNemar test on shots that share all random numbers.
 
 %=====================================================================
-\section{Policies}
+\section{Policies}\label{sec:policies}
 %=====================================================================
 Policies see the detected empty sites after each cycle and return which to refill and how long that takes. Baselines: no replacement; ancilla-only; ORACLE (instant, free: the theory assumption); IDEAL-MOVES (real software and overhead, zero move time: a bound for any move scheduler); SEQ (one move per atom~\cite{muniz2025}); PAR (one step per target row~\cite{bluvstein2025}); AOYAMA (one row$\times$column block per cycle chosen by the method of~\cite{aoyama2026}; a line-by-line port of the authors' code, identical on 299 of 300 random instances); LAZY-2 (refill every second cycle).
 
@@ -99,6 +99,11 @@ SCEN & 11 & 5.15 & 5.97 & 7.46 & 7.30 & 6.25 & 7.03 & 6.79 & $-6.9\%$ & 18.2\% \
 \end{figure*}
 
 %=====================================================================
+\section{Initial assembly: the final AtomSort planner}\label{sec:atomsort}
+%=====================================================================
+The memory experiment above starts from a filled register; filling it from a stochastically loaded array is the job of the companion AOD rearrangement planner (AtomSort, same repository), which charges its own planning time as vacuum loss. Its final version in this work, v6, differs from the version available when this study began (v5) in three ways that matter for large registers. (i) A line planner with the two-phase structure of parallel sort-and-compression planners: rows with the most empty target sites are filled first, every row and column moves in one order-preserving AOD move, and a compiled executor merges nested lines when all tones must share one displacement. (ii) A selector that also reads the loading fraction from the image and was tuned on development data only, with a guard that keeps it within 1\% of v5 in every development cell. (iii) Planning time that grows as $n^{0.81}$ instead of $n^{1.75}$ in the uniform-displacement model. On a fresh test set at 20\,000 atoms, v6 plans in 29.8\,ms (uniform displacement) and 4.2\,ms (per-tone displacement), 37.4 and 5.5 times faster than v5, and at 10\,000--24\,000 atoms in the per-tone model its expected assembly loss is 5.0--25.8\% below v5's. These numbers concern assembly only. The replacement steps simulated here use their own scheduler (BATCH2D and BDB, Sec.~\ref{sec:policies}) and do not call AtomSort, so none of the results above change; the planning times above are small next to the cycle times of Table~\ref{tab:main}.
+
+%=====================================================================
 \section{Limitations}
 %=====================================================================
 \begin{itemize}
@@ -117,7 +122,7 @@ SCEN & 11 & 5.15 & 5.97 & 7.46 & 7.30 & 6.25 & 7.03 & 6.79 & $-6.9\%$ & 18.2\% \
 On published neutral-atom hardware, the time spent replacing lost atoms during repeated error correction is real (6--31\% of the cycle) but harmless to the logical error per cycle, and it is dominated by latency and overheads that no move scheduler touches. Refilling every vacancy every cycle, as current experiments do, is the right policy: every deferral we tried costs significantly more logical error than it saves in time, and damage-aware priorities add nothing. What remains is a clock-rate optimisation whose value depends on hardware: about 1\% today, and 5--25\% for fast cycles with many vacancies per cycle, where batching vacancies into the fewest legal AOD steps is the lever. A natural next step is a block planner in the spirit of~\cite{aoyama2026} that never re-places occupied data atoms, which would combine the speed of block moves with the safety of vacancy-only refill.
 
 \section*{Code and data availability}
-Code, raw results and scripts: \textcolor{red}{[TODO: GitHub URL, repository not yet created]}, branch \texttt{qec} (commit \texttt{2395e0eb2e1d}; results in \texttt{results/q3} and \texttt{results/q4}).
+Code, raw results and scripts: \url{https://github.com/varshith-varshi/atomsort} (QEC co-simulator: commit \texttt{2395e0eb2e1d}, results in \texttt{results/q3} and \texttt{results/q4}; AtomSort v6: tag \texttt{v6}, results in \texttt{results/m6}).
 
 \bibliography{refs_qec}
 \end{document}

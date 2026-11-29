@@ -7,7 +7,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 PY=.venv/bin/python
-test -f atomsort/v6/policy.json || { echo "policy.json missing: tune first"; exit 1; }
+export ATOMSORT_V6_POLICY="$PWD/atomsort/v6/policy_round1.json"   # test set 1 = round-1 policy (policy.json is now round 2)
+test -f "$ATOMSORT_V6_POLICY" || { echo "policy.json missing: tune first"; exit 1; }
 for w in heldout targets scaling; do $PY -m experiments.m6.gen_set --set test --what $w --procs 8; done
 while awk '{exit !($1 >= 4.0)}' /proc/loadavg; do sleep 20; done
 for w in heldout targets scaling; do $PY -m experiments.m6.idle_set --set test --what $w --reps 3; done
