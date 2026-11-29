@@ -1,0 +1,96 @@
+{
+"named|barredo|P|0.55|best17": -16.37441020512163,
+"named|barredo|P|0.55|psca": -4.753535061455752,
+"named|barredo|P|0.55|v5": -15.195762001000803,
+"named|barredo|P|0.5|best17": -17.077644887540906,
+"named|barredo|P|0.5|psca": -5.560111963457437,
+"named|barredo|P|0.5|v5": -15.168619008428802,
+"named|barredo|P|0.6|best17": -13.290194404951846,
+"named|barredo|P|0.6|psca": -3.1959041781916637,
+"named|barredo|P|0.6|v5": -3.0742957554906734,
+"named|barredo|U|0.55|best17": -14.681416820654514,
+"named|barredo|U|0.55|psca": -13.17672433390484,
+"named|barredo|U|0.55|v5": -2.543198538373249,
+"named|barredo|U|0.5|best17": -19.444281862136453,
+"named|barredo|U|0.5|psca": -14.231399881836026,
+"named|barredo|U|0.5|v5": -8.026572012212723,
+"named|barredo|U|0.6|best17": -9.273966454054072,
+"named|barredo|U|0.6|psca": -11.333297781480146,
+"named|barredo|U|0.6|v5": 9.889152888922991,
+"named|darmstadt|P|0.55|best17": -15.996674476405312,
+"named|darmstadt|P|0.55|psca": -4.893853290579931,
+"named|darmstadt|P|0.55|v5": -12.007940530063173,
+"named|darmstadt|P|0.5|best17": -16.93044857426352,
+"named|darmstadt|P|0.5|psca": -6.0261947834375365,
+"named|darmstadt|P|0.5|v5": -14.625010962561099,
+"named|darmstadt|P|0.6|best17": -12.491399623555138,
+"named|darmstadt|P|0.6|psca": -3.334377169995284,
+"named|darmstadt|P|0.6|v5": 0.5411017093239436,
+"named|darmstadt|U|0.55|best17": -14.531592042395868,
+"named|darmstadt|U|0.55|psca": -9.719518734622934,
+"named|darmstadt|U|0.55|v5": -0.6308880227418167,
+"named|darmstadt|U|0.5|best17": -18.336886564967106,
+"named|darmstadt|U|0.5|psca": -10.976234947569981,
+"named|darmstadt|U|0.5|v5": -9.891546006656432,
+"named|darmstadt|U|0.6|best17": -9.366046156657195,
+"named|darmstadt|U|0.6|psca": -8.02274834635076,
+"named|darmstadt|U|0.6|v5": 9.582122916791338,
+"named|spec|P|0.55|best17": -15.377806306881753,
+"named|spec|P|0.55|psca": -4.964546483543677,
+"named|spec|P|0.55|v5": -0.9258153855408611,
+"named|spec|P|0.5|best17": -16.643573402607494,
+"named|spec|P|0.5|psca": -6.281571945199069,
+"named|spec|P|0.5|v5": -6.6005943593640355,
+"named|spec|P|0.6|best17": -11.306833239681948,
+"named|spec|P|0.6|psca": -3.4148975601170224,
+"named|spec|P|0.6|v5": 4.002267760100818,
+"named|spec|U|0.55|best17": -16.701753931786907,
+"named|spec|U|0.55|psca": -8.018746814998254,
+"named|spec|U|0.55|v5": 0.0025085015924731697,
+"named|spec|U|0.5|best17": -14.597843942215775,
+"named|spec|U|0.5|psca": -4.779067543251363,
+"named|spec|U|0.5|v5": 0.0019784549737830682,
+"named|spec|U|0.6|best17": -15.874774509057099,
+"named|spec|U|0.6|psca": -10.249124792364215,
+"named|spec|U|0.6|v5": 0.0032774904707910247,
+"sweep|bestref|P": [
+575,
+0,
+1
+],
+"sweep|bestref|U": [
+572,
+4,
+0
+],
+"sweep|psca|P": [
+575,
+0,
+1
+],
+"sweep|psca|U": [
+572,
+4,
+0
+],
+"sweep|v5|P": [
+470,
+20,
+86
+],
+"sweep|v5|P|pe": [
+470,
+23,
+83
+],
+"sweep|v5|U": [
+250,
+13,
+313
+],
+"sweep|v5|U|pe": [
+250,
+161,
+165
+]
+}

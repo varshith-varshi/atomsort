@@ -1,9 +1,160 @@
 {
-  "_doc": "Seed sets for v5 (created 2026-11-27, Milestone 1, BEFORE any v5 tuning). Instance generator is unchanged: rng = numpy default_rng([seed, N, int(p*1000), int(ratio*1000)]), random_occupancy(N, p, rng), centered_square target (eval/v3_bench.run_instance). Rule: tune only on new_dev; report final v5 numbers only on new_heldout; old_heldout is evaluation-only (headline, M1 sensitivity), never used for tuning.",
-  "old_dev":     {"seed_min": 0,      "seed_max": 999,    "status": "used for v1-v4 development"},
-  "old_heldout": {"seed_min": 100000, "seed_max": 100199, "status": "v4 headline; evaluation only, never tune"},
-  "new_dev":     {"seed_min": 200000, "seeds_per_cell": 60,  "status": "v5 tuning (T2 thresholds, S1 selector)"},
-  "new_heldout": {"seed_min": 300000, "seeds_per_cell": 200, "status": "v5 final numbers; touched once per approved idea"},
-  "cells": {"models": ["U", "P"], "N": [46], "p": [0.5, 0.55, 0.6], "ratio": 0.6},
-  "scaling_cells_M3": {"N": [32, 46, 70, 100, 120], "p": [0.5, 0.55, 0.6], "seeds_per_cell_dev": 10, "seeds_per_cell_heldout": 30, "seed_offset_dev": 210000, "seed_offset_heldout": 310000, "note": "instance rng includes N, so scaling instances never coincide with the N=46 ones"}
+ "_doc": "Seed sets for v5 (created 2026-11-27, Milestone 1, BEFORE any v5 tuning). Instance generator is unchanged: rng = numpy default_rng([seed, N, int(p*1000), int(ratio*1000)]), random_occupancy(N, p, rng), centered_square target (eval/v3_bench.run_instance). Rule: tune only on new_dev; report final v5 numbers only on new_heldout; old_heldout is evaluation-only (headline, M1 sensitivity), never used for tuning.",
+ "old_dev": {
+  "seed_min": 0,
+  "seed_max": 999,
+  "status": "used for v1-v4 development"
+ },
+ "old_heldout": {
+  "seed_min": 100000,
+  "seed_max": 100199,
+  "status": "v4 headline; evaluation only, never tune"
+ },
+ "new_dev": {
+  "seed_min": 200000,
+  "seeds_per_cell": 60,
+  "status": "v5 tuning (T2 thresholds, S1 selector)"
+ },
+ "new_heldout": {
+  "seed_min": 300000,
+  "seeds_per_cell": 200,
+  "status": "v5 final numbers; touched once per approved idea"
+ },
+ "cells": {
+  "models": [
+   "U",
+   "P"
+  ],
+  "N": [
+   46
+  ],
+  "p": [
+   0.5,
+   0.55,
+   0.6
+  ],
+  "ratio": 0.6
+ },
+ "scaling_cells_M3": {
+  "N": [
+   32,
+   46,
+   70,
+   100,
+   120
+  ],
+  "p": [
+   0.5,
+   0.55,
+   0.6
+  ],
+  "seeds_per_cell_dev": 10,
+  "seeds_per_cell_heldout": 30,
+  "seed_offset_dev": 210000,
+  "seed_offset_heldout": 310000,
+  "note": "instance rng includes N, so scaling instances never coincide with the N=46 ones"
+ },
+ "v6_dev": {
+  "status": "v6 development (2026-11-28): ALL former evaluation sets are now dev and may be tuned on",
+  "sets": {
+   "heldout_N46": "300000+ (200/cell)",
+   "scaling": "310000+ (30/cell)",
+   "targets": "320000+ (30/shape)",
+   "profile_large_N": "510000+ (results/m6/profile_runs.jsonl)",
+   "frontier_dev": "530000+ (N = 141, 173, 200; 10/cell): 10k-20k atoms, for tuning in the target range"
+  }
+ },
+ "v6_test": {
+  "status": "v6 FINAL numbers only; created 2026-11-28 BEFORE any v6 run on them; not looked at during development | used once (test set 1, round-1 selector); reported as the run that revealed the selector issue",
+  "heldout_N46": {
+   "seed_min": 400000,
+   "seeds_per_cell": 200,
+   "cells": "models U,P x p 0.5,0.55,0.6, ratio 0.6"
+  },
+  "scaling": {
+   "seed_min": 410000,
+   "N": [
+    46,
+    71,
+    100,
+    141,
+    173,
+    200
+   ],
+   "atoms_at_p0.5": "1k, 2.5k, 5k, 10k, 15k, 20k",
+   "seeds_per_cell": {
+    "46": 30,
+    "71": 30,
+    "100": 30,
+    "141": 20,
+    "173": 15,
+    "200": 12
+   },
+   "p": [
+    0.5,
+    0.55,
+    0.6
+   ],
+   "changed": "2026-11-28, before any test-set run: scope changed to 1k-20k atoms (50k-100k dropped)"
+  },
+  "targets": {
+   "seed_min": 420000,
+   "seeds_per_shape": 30,
+   "p": 0.55,
+   "shapes": [
+    "square28",
+    "rect20x40",
+    "zones2",
+    "ring",
+    "checker"
+   ]
+  },
+  "generator": "same as M3 (experiments.m3.gen_candidates.instance) for heldout/scaling; same as M4 targets"
+ },
+ "v6_test2": {
+  "status": "v6 TEST SET 2 (final numbers): created 2026-11-29 after test set 1 revealed the round-1 selector issue and BEFORE the round-2 policy was evaluated on anything; never used for development or tuning",
+  "heldout_N46": {
+   "seed_min": 600000,
+   "seeds_per_cell": 200,
+   "cells": "models U,P x p 0.5,0.55,0.6, ratio 0.6"
+  },
+  "scaling": {
+   "seed_min": 610000,
+   "N": [
+    46,
+    71,
+    100,
+    141,
+    173,
+    200
+   ],
+   "atoms_at_p0.5": "1k, 2.5k, 5k, 10k, 15k, 20k",
+   "seeds_per_cell": {
+    "46": 30,
+    "71": 30,
+    "100": 30,
+    "141": 20,
+    "173": 15,
+    "200": 12
+   },
+   "p": [
+    0.5,
+    0.55,
+    0.6
+   ]
+  },
+  "targets": {
+   "seed_min": 620000,
+   "seeds_per_shape": 30,
+   "p": 0.55,
+   "shapes": [
+    "square28",
+    "rect20x40",
+    "zones2",
+    "ring",
+    "checker"
+   ]
+  },
+  "generator": "same as M3 (experiments.m3.gen_candidates.instance) for heldout/scaling; same as M4 targets"
+ }
 }

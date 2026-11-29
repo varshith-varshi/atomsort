@@ -180,16 +180,16 @@ text(s, 0.45, 1.6, 5.2, 3.5, [
     [("Prototype: open Python/Numba planner, strict physics checker, closed-loop simulator, browser demo and a "
       "reproducible benchmark (simulation only).", {"color": GREY})],
 ], size=12, space_after=9, label="Brief")
-stats = [("−15 to −17 %", "atoms lost vs the best of 17 reference planners (fast hardware, U model)"),
-         ("560 / 576", "U-model timing settings won vs all 18 references incl. PSCA (P model: 226 won, 330 lost)"),
-         ("3.1 ms", "median planning time per ~1000-atom array (one CPU core)")]
+stats = [("−13 to −19 %", "atoms lost vs the best of 17 earlier reference planners (~1000 atoms, three hardware timings)"),
+         ("576 / 576", "U-model timing settings won vs all 18 references incl. PSCA (P model: 571 won, 4 tied, 1 lost)"),
+         ("×37 faster", "planning than v5 at 20,000 atoms (1.10 s → 30 ms, one CPU core)")]
 for i, (big, small) in enumerate(stats):
     y = 1.6 + i * 1.18
     box(s, 6.0, y, 3.55, 1.05, label="Stat card")
     text(s, 6.18, y + 0.08, 3.25, 0.45, [big], size=20, bold=True, color=RED_T, label="Stat value")
     text(s, 6.18, y + 0.52, 3.25, 0.5, [small], size=9.5, color=GREY, label="Stat label")
-notes(s, "Numbers: results/m3/M3_FIXES_HELDOUT.md, 1200 held-out arrays, paired bootstrap 95% CIs within ±0.9 points. "
-         "PSCA (Loh lab 2023) is being added as reference #18.")
+notes(s, "Numbers: AtomSort v6 on fresh test set 2 (results/m6/V6_REPORT.md, V6_BENCHMARK.md), 1200 arrays at ~1000 atoms "
+         "and 822 arrays at 1k-20k atoms, paired bootstrap 95% CIs. PSCA (Loh lab 2023) is reference #18.")
 
 # ============================================================== 3. opportunity
 s = S[2]
@@ -204,7 +204,7 @@ cols = [("Different", "How it differs from existing planners",
           "Plans in milliseconds from the camera image, re-plans after each image"]),
         ("USP", "Unique selling point",
          ["Every plan is replayed through a strict physics checker before it is used",
-          "Honest benchmark: 1200 never-tuned-on arrays, 18 references, 192 timing settings",
+          "Honest benchmark: fresh test seeds, 18 references, 192 timing settings, 1k–20k atoms",
           "Exports an AOD RF tone schedule (JSON/CSV) a lab can play"])]
 for i, (tag, head, items) in enumerate(cols):
     x = 0.45 + i * 3.08
@@ -219,9 +219,9 @@ for i, (tag, head, items) in enumerate(cols):
 s = S[3]
 set_title(s, "Features of the solution")
 feats = [("Loss-aware planning", "Optimises expected atoms lost, including vacuum decay while planning and sorting"),
-         ("Hardware-aware (T2)", "Told the AOD ramp, acceleration and lifetime; tunes supply-chain length to them"),
+         ("Line planner (v6)", "Hole-first rows, one AOD move per line, compiled: 30 ms at 20,000 atoms"),
          ("Parallel batching (S2)", "Merges independent single-atom relays into shared row × column AOD moves"),
-         ("Strategy selector (S1)", "Picks our core, lr1 or Tetris per array from cheap features in ~µs"),
+         ("Strategy selector", "Picks line planner, core or lr1 per array from hardware timing, size and loading"),
          ("Strict legality checker", "No crossing tones, no accidental pick-ups, no flying over atoms"),
          ("Closed loop + imaging", "Bayesian occupancy tracker; re-image and repair; tone-schedule export")]
 for i, (h, b) in enumerate(feats):
@@ -236,7 +236,7 @@ for i, (h, b) in enumerate(feats):
 s = S[4]
 set_title(s, "Process flow: one rearrangement cycle")
 steps = [("Image", "camera → occupancy grid"), ("Features", "atoms, holes, hardware κ"),
-         ("Select", "core / lr1 / Tetris"), ("Plan", "row-column supply + relays"),
+         ("Select", "line planner / core / lr1"), ("Plan", "line moves or relay repair"),
          ("Batch + check", "merge moves, legality check"), ("Execute", "AOD tone schedule")]
 w, gap, y = 1.36, 0.19, 1.95
 for i, (h, b) in enumerate(steps):
@@ -257,7 +257,7 @@ text(s, 2.6, 3.42, 4.8, 0.3, [[("Re-image → repair remaining holes (up to 3 ro
      color=RED_T, align=PP_ALIGN.CENTER, label="Loop label")
 text(s, 0.45, 4.0, 9.1, 1.2, [
     dict(runs=[("Shaded steps are AtomSort; ", {"bold": True}), ("the rest is the lab's existing camera and AOD hardware.", {})], bullet=True),
-    dict(runs=[("Planning budget: ", {"bold": True}), ("median 3.1 ms per ~1000-atom array; every millisecond is charged as vacuum loss.", {})], bullet=True),
+    dict(runs=[("Planning budget: ", {"bold": True}), ("median 3.5 ms (U) / 0.7 ms (P) per ~1000-atom array, 30 ms at 20,000 atoms; every millisecond is charged as vacuum loss.", {})], bullet=True),
     dict(runs=[("Use case: ", {"bold": True}), ("a quantum-computing lab runs this before every experimental shot to get a defect-free register.", {})], bullet=True),
 ], size=10.5, space_after=4, label="Flow notes")
 
@@ -277,8 +277,8 @@ text(s, 0.45, 4.62, 9.1, 0.6, [[("demo/index.html", {"bold": True}),
 s = S[6]
 set_title(s, "Architecture")
 lay = [("Inputs", ["Camera occupancy grid", "Target mask (any shape)", "Hardware profile: ramps, a_max, τ"], 0.45),
-       ("AtomSort v5 planner", ["S1 selector (features → planner)", "T2 policy (κ → chain length, window)",
-                                "Core v4-rt: row-column supply + A* relay repair", "S2 parallel relay batching"], 3.25),
+       ("AtomSort v6 planner", ["Selector (κ, atoms, loading → planner)", "Line planner: hole-first rows, one move per line",
+                                "Compiled executor, nested-line merging", "v5 core: A* relay repair + S2 batching"], 3.25),
        ("Outputs", ["AOD move list", "RF tone schedule (JSON/CSV)", "Expected loss + P(defect-free)"], 6.55)]
 for title_, items, x in lay:
     w_ = 3.0 if x == 3.25 else 2.6
@@ -355,13 +355,13 @@ s = S[10]
 set_title(s, "Performance report / benchmarking")
 cd = CategoryChartData()
 cd.categories = ["Fast (spec)", "Darmstadt-like", "Barredo 2016-like"]
-cd.add_series("U model", (-16.9, -13.6, -12.9))
-cd.add_series("P model", (-15.0, -5.1, -2.0))
+cd.add_series("U model", (-8.0, -8.8, -11.5))
+cd.add_series("P model", (-4.8, -4.7, -4.5))
 gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(0.45), Inches(1.55), Inches(5.6), Inches(3.3), cd)
 name(gf, "Benchmark chart")
 ch = gf.chart
 ch.has_title = True
-ch.chart_title.text_frame.text = "vs best of 17 reference planners (%, p = 0.55)"
+ch.chart_title.text_frame.text = "vs PSCA, the strongest of 18 references (%, p = 0.55)"
 tr = ch.chart_title.text_frame.paragraphs[0].runs[0]; tr.font.size = Pt(11); tr.font.bold = True; tr.font.name = FONT; tr.font.color.rgb = DARK
 ch.has_legend = True; ch.legend.position = XL_LEGEND_POSITION.BOTTOM; ch.legend.include_in_layout = False
 ch.legend.font.size = Pt(9); ch.legend.font.name = FONT
@@ -372,31 +372,31 @@ pl = ch.plots[0]; pl.gap_width = 70; pl.overlap = -10
 pl.has_data_labels = True
 dl = pl.data_labels; dl.number_format = '0.0"%"'; dl.number_format_is_linked = False
 dl.font.size = Pt(9); dl.font.name = FONT; dl.font.color.rgb = DARK; dl.position = XL_LABEL_POSITION.OUTSIDE_END
-va = ch.value_axis; va.maximum_scale = 0; va.minimum_scale = -20; va.has_major_gridlines = True
+va = ch.value_axis; va.maximum_scale = 0; va.minimum_scale = -14; va.has_major_gridlines = True
 va.major_gridlines.format.line.color.rgb = LINE; va.tick_labels.font.size = Pt(9); va.tick_labels.font.name = FONT
 va.format.line.fill.background()
 ca = ch.category_axis; ca.tick_labels.font.size = Pt(9); ca.tick_labels.font.name = FONT
 from pptx.enum.chart import XL_TICK_LABEL_POSITION
 ca.tick_label_position = XL_TICK_LABEL_POSITION.HIGH
-text(s, 0.45, 4.88, 5.6, 0.35, ["Negative = AtomSort v5 loses fewer atoms. 1200 held-out arrays, CIs within ±0.9 points."],
+text(s, 0.45, 4.88, 5.6, 0.35, ["Negative = AtomSort v6 loses fewer atoms. Fresh test set, ~1000 atoms, CIs within ±0.6 points."],
      size=9, color=GREY, label="Chart caption")
-cards = [("−28 to −49 %", "vs paper-faithful PSCA (Loh lab 2023, DOP 7), reference #18: every timing setting"),
-         ("U: 560 / 576", "settings won vs the best PSCA variant; P model only 226 won, 20 tied"),
-         ("Where we lose", "P model: a minimal-transfer PSCA variant wins 330 of 576 settings, up to 23 % at large arrays")]
+cards = [("−1 to −7 %", "vs PSCA at 10k–20k atoms in the P model: all 36 settings won (vs v5: −5 to −26 %)"),
+         ("×37 faster", "than v5 at 20,000 atoms; planning time grows as N^0.81 instead of N^1.75"),
+         ("Where we lose", "U model, loading 0.55, 10k–20k atoms, fast hardware: PSCA up to 22 % better")]
 for i, (big, small) in enumerate(cards):
     y = 1.55 + i * 1.12
     box(s, 6.25, y, 3.3, 1.0, label="Result card")
     text(s, 6.4, y + 0.06, 3.0, 0.4, [big], size=16 if i < 2 else 13, bold=True, color=RED_T if i < 2 else DARK, label="Result value")
     text(s, 6.4, y + 0.46, 3.0, 0.52, [small], size=9, color=GREY, label="Result label")
-notes(s, "Source: results/m3/M3_FIXES_HELDOUT.md and heldout_grid.csv (v5|rel at p = 0.55); SCALING.md; closedloop_check.md. "
-         "Reference #18: results/m4/PSCA_BENCHMARK.md (sweep: psca_sweep_grid.csv; scaling: psca_scaling_grid.csv).")
+notes(s, "Source: results/m6/V6_BENCHMARK.md (test set 2): section 1 (psca|rel at p = 0.55), section 2 (10k-20k), "
+         "section 3 (planning speed). Earlier versions: results/m3 (v5), results/m4/PSCA_BENCHMARK.md (reference #18).")
 
 # ============================================================== 12. future
 s = S[11]
 set_title(s, "Additional details / future development")
-fut = [("Now", "P-model gap", "Learn from PSCA's minimal transfers: it beats v5 in 330 of 576 P-model settings"),
-       ("Next", "Lab validation", "Calibrate loss and timing on a real AOD system; play the exported tone schedule"),
-       ("Then", "Quality gaps", "Odd-shaped targets on slow hardware: PSCA loses fewer atoms (zones 15.5 vs 35.8, rings 18.9 vs 28.0, checkerboards 6.5 vs 10.2). P model above ~2 500 atoms"),
+fut = [("Now", "New references", "Benchmark 11 newer planners (ATLAS, HiPARS, aro, red-rec, bird, Zhang 2026, ...)"),
+       ("Next", "v7 and on", "Close the gaps: U model at loading 0.55 on 10k–20k atoms, odd-shaped targets vs PSCA"),
+       ("Then", "Lab validation", "Calibrate loss and timing on a real AOD system; play the exported tone schedule"),
        ("Later", "QEC co-design", "Atom-loss replacement inside error-correction cycles (Stim co-simulator built)")]
 for i, (when, h, b) in enumerate(fut):
     x = 0.45 + i * 2.32
@@ -427,8 +427,8 @@ for i, (h, b) in enumerate(links):
 s = S[13]
 set_title(s, "Honest limitations")
 lim = [("Simulation only", "Loss and time models are literature-based approximations; heating build-up and tone-count-dependent loss are not modelled."),
-       ("Small margin on slow hardware", "P model, loading ≤ 0.55, 175–300 µs ramps: 2–5 % better; in the closed loop on Barredo timing it is a tie."),
-       ("Beaten in the P model", "A minimal-transfer PSCA variant (Loh lab 2023) loses fewer atoms than v5 in 330 of 576 P-model timing settings."),
+       ("Beaten in one regime", "U model, loading 0.55, 10k–20k atoms, fast timing: PSCA loses up to 22 % fewer atoms (the selector keeps a slow planner)."),
+       ("Odd shapes, closed loop", "PSCA is better on 5 of 30 odd-shape settings; closed-loop fill success is below v5's at U, p = 0.5, fast timing."),
        ("Needs costly hand-offs", "With 10× better pick-up survival (0.999) Tetris wins in many settings.")]
 for i, (h, b) in enumerate(lim):
     r, c = divmod(i, 2)

@@ -18,3 +18,6 @@ paper/arxiv_bundle.tar.gz
 
 # organisers' Build 2036 template (not ours to redistribute); needed only by submission/build_deck.py
 submission/Build2036_template.pptx
+
+# downloaded reference papers (publishers' copyright; local reading copies only, never committed)
+papers/

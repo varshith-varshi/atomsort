@@ -1,0 +1,11 @@
+start 2.83 4.03 5.77 2/3499 2312896
+  dev heldout U done (8s, load (2.86, 4.0, 5.74))
+  dev heldout P done (10s, load (2.86, 4.0, 5.74))
+wrote dev heldout {'start': 'Sat Nov 28 21:12:35 2026', 'load_start': (2.83, 4.03, 5.77), 'cpu': 'x86_64', 'reps': 3, 'end': 'Sat Nov 28 21:12:45 2026', 'load_end': (2.86, 4.0, 5.74), 'seconds': 9.975414514541626}
+  dev scaling U done (61s, load (3.07, 3.83, 5.57))
+  dev scaling P done (65s, load (3.07, 3.82, 5.55))
+wrote dev scaling {'start': 'Sat Nov 28 21:12:45 2026', 'load_start': (2.86, 4.0, 5.74), 'cpu': 'x86_64', 'reps': 3, 'end': 'Sat Nov 28 21:13:50 2026', 'load_end': (3.07, 3.82, 5.55), 'seconds': 64.56431913375854}
+  dev targets U done (2s, load (3.07, 3.82, 5.55))
+  dev targets P done (2s, load (3.22, 3.84, 5.55))
+wrote dev targets {'start': 'Sat Nov 28 21:13:50 2026', 'load_start': (3.07, 3.82, 5.55), 'cpu': 'x86_64', 'reps': 3, 'end': 'Sat Nov 28 21:13:52 2026', 'load_end': (3.22, 3.84, 5.55), 'seconds': 2.3682570457458496}
+IDLE_DEV_DONE

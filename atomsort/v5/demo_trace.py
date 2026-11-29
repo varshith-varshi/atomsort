@@ -11,7 +11,8 @@ import math
 import numpy as np
 
 STAGES = {"res-supply": "reservoir supply", "cols": "column compression", "seg": "relay repair",
-          "seg-batch": "relay repair (batched)", "rows": "row balancing (Tetris-style)", "": "move"}
+          "seg-batch": "relay repair (batched)", "rows": "row balancing (Tetris-style)",
+          "v6-rows": "row phase (line planner)", "v6-cols": "column compression", "": "move"}
 
 
 def stage_of(tag):

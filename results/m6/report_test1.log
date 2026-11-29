@@ -1,0 +1,41 @@
+data written; tables in write_md()
+# AtomSort v6 — TEST SET 1 (round-1 selector; the run that revealed the selector issue)
+
+Scope: arrays of ~1,000 to ~20,000 atoms, the frontier of current experiments; design choices were optimised for 10k–20k. All numbers below come from the TEST seeds (`experiments/seedsets.json` → `v6_test`, registered before the run and not looked at during development). v6 was developed and tuned only on the DEV sets (the former held-out sets and a 10k–20k frontier dev set); v5 is the frozen baseline (git tag `v5-baseline-psca`).
+
+Metric: charged loss E_ch = expected atoms lost while sorting + atoms lost to vacuum while planning (τ = 30 s), with idle-machine planning times. Δ = v6 relative to the planner named (negative: v6 loses fewer atoms), paired bootstrap 95% CI. W/T/L = CI below 0 / spanning 0 / above 0. Where v6 picks the same plan as v5, the two differ only by v6's selector overhead (microseconds; |Δ| < 0.01 %), which the paired CI still resolves as a 'loss'; the summary therefore also gives counts with |Δ| < 0.1 % treated as a tie. Simulation only.
+
+What v6 is: v5 plus a new line planner (LP: row phase that sends atoms preferentially to rows with target holes, collapsed to one order-preserving move per line; minimal-movers column map; compiled executor that merges nested lines; optional orientation choice) and a retuned selector that picks among OUR planners only (v5 core, lr1, LP2, LP3, LP4). Tetris and psca-multi are never chosen by v6.
+
+## Summary
+
+- **U model, 1k atoms, timing sweep (192 settings × 3 loadings):** v6 vs v5 W/T/L 250/13/313 (counting |Δ| < 0.1 % as a tie: 250/161/165); vs psca-multi 572/4/0; vs the best reference in each cell (incl. psca-multi) 572/4/0.
+- **P model, 1k atoms, timing sweep (192 settings × 3 loadings):** v6 vs v5 W/T/L 470/20/86 (counting |Δ| < 0.1 % as a tie: 470/23/83); vs psca-multi 575/0/1; vs the best reference in each cell (incl. psca-multi) 575/0/1.
+- **1k–20k scaling set: not evaluated for test set 1** (its idle timing was stopped because it overlapped the test-set-2 planning jobs, so the timings were not idle; the headline scaling results are from test set 2).
+
+## 1. ~1,000 atoms (N = 46), named hardware timings
+
+| timing | model | p | E_ch v6 | v5 | psca-multi | best of the 17 (which) | Δ vs v5 | Δ vs psca-multi | Δ vs best of the 17 |
+|---|---|---|---|---|---|---|---|---|---|
+| barredo | P | 0.5 | 18.41 | 21.71 | 19.50 | 22.21 (tetris-repair) | -15.2 [-15.4, -14.9] | -5.6 [-5.9, -5.2] | -17.1 [-17.4, -16.8] |
+| barredo | P | 0.55 | 16.78 | 19.79 | 17.62 | 20.07 (tetris-repair) | -15.2 [-15.7, -14.7] | -4.8 [-5.2, -4.4] | -16.4 [-16.7, -16.0] |
+| barredo | P | 0.6 | 15.29 | 15.78 | 15.80 | 17.64 (tetris) | -3.1 [-3.9, -2.2] | -3.2 [-3.6, -2.8] | -13.3 [-13.8, -12.8] |
+| barredo | U | 0.5 | 37.89 | 41.20 | 44.18 | 47.03 (tetris-repair) | -8.0 [-8.6, -7.5] | -14.2 [-14.7, -13.8] | -19.4 [-19.9, -19.0] |
+| barredo | U | 0.55 | 35.75 | 36.69 | 41.18 | 41.91 (tetris-repair) | -2.5 [-3.2, -1.9] | -13.2 [-13.6, -12.8] | -14.7 [-15.3, -14.1] |
+| barredo | U | 0.6 | 33.22 | 30.23 | 37.47 | 36.62 (tetris-repair) | +9.9 [+9.2, +10.6] | -11.3 [-11.7, -10.9] | -9.3 [-10.0, -8.5] |
+| darmstadt | P | 0.5 | 16.52 | 19.35 | 17.58 | 19.89 (tetris-repair) | -14.6 [-14.9, -14.4] | -6.0 [-6.4, -5.6] | -16.9 [-17.2, -16.6] |
+| darmstadt | P | 0.55 | 14.96 | 17.01 | 15.73 | 17.81 (tetris-repair) | -12.0 [-12.6, -11.4] | -4.9 [-5.3, -4.5] | -16.0 [-16.4, -15.6] |
+| darmstadt | P | 0.6 | 13.52 | 13.44 | 13.98 | 15.45 (tetris) | +0.5 [-0.0, +1.1] | -3.3 [-3.8, -2.9] | -12.5 [-13.1, -11.9] |
+| darmstadt | U | 0.5 | 24.83 | 27.55 | 27.89 | 30.40 (tetris-repair) | -9.9 [-10.3, -9.5] | -11.0 [-11.4, -10.6] | -18.3 [-18.7, -18.0] |
+| darmstadt | U | 0.55 | 23.13 | 23.28 | 25.62 | 27.06 (tetris-repair) | -0.6 [-1.3, +0.0] | -9.7 [-10.1, -9.4] | -14.5 [-15.1, -14.0] |
+| darmstadt | U | 0.6 | 21.25 | 19.39 | 23.11 | 23.45 (tetris-repair) | +9.6 [+9.0, +10.1] | -8.0 [-8.4, -7.7] | -9.4 [-10.1, -8.6] |
+| spec | P | 0.5 | 15.61 | 16.71 | 16.65 | 18.72 (tetris-repair) | -6.6 [-7.0, -6.2] | -6.3 [-6.6, -5.9] | -16.6 [-16.9, -16.3] |
+| spec | P | 0.55 | 14.07 | 14.20 | 14.81 | 16.63 (tetris-repair) | -0.9 [-1.3, -0.5] | -5.0 [-5.4, -4.6] | -15.4 [-15.8, -15.0] |
+| spec | P | 0.6 | 12.64 | 12.15 | 13.08 | 14.25 (tetris) | +4.0 [+3.6, +4.4] | -3.4 [-3.8, -3.0] | -11.3 [-11.9, -10.7] |
+| spec | U | 0.5 | 17.96 | 17.96 | 18.86 | 21.03 (tetris-repair) | +0.0 [+0.0, +0.0] | -4.8 [-5.1, -4.4] | -14.6 [-15.0, -14.2] |
+| spec | U | 0.55 | 15.55 | 15.55 | 16.91 | 18.67 (tetris-repair) | +0.0 [+0.0, +0.0] | -8.0 [-8.3, -7.7] | -16.7 [-17.2, -16.2] |
+| spec | U | 0.6 | 13.47 | 13.47 | 15.00 | 16.01 (tetris-repair) | +0.0 [+0.0, +0.0] | -10.2 [-10.6, -9.9] | -15.9 [-16.4, -15.3] |
+
+v6's choices on these arrays (share of array × named timing): U spec: core 600; U darmstadt: lp2 600; U barredo: lp2 600; P spec: lp4 600; P darmstadt: lp4 600; P barredo: lp4 600.
+
+## 2. 1k–20k atoms (N = 46 … 200), four named timings
